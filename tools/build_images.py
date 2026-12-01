@@ -2,11 +2,13 @@
 """Optimise les logos et photos de campus fournis dans les dossiers zip.
 
 Usage :
-    python3 tools/build_images.py <dossier_commerce> <dossier_communication>
+    python3 tools/build_images.py <dossier_commerce> <dossier_communication> [<dossier_universites>]
 
 <dossier_commerce>       : dossier "Ecole de commerce" (un sous-dossier par école)
 <dossier_communication>  : dossier contenant un sous-dossier par école de communication
                            (chaque archive dézippée dans son propre dossier)
+<dossier_universites>    : dossier contenant un sous-dossier par université / IAE,
+                           nommé comme l'archive zip (voir UNIV_FOLDERS)
 
 Sortie : assets/img/ecoles/<id>-logo.webp, <id>-campus-N.webp (+ -thumb)
          data/images.json (manifeste lu par tools/build_data.py)
@@ -71,6 +73,56 @@ FOLDERS = {
     "supdepub": ("communication", "Sup de Pub"),
 }
 
+# Universités et IAE : id ATLAS -> nom du dossier (= nom de l'archive zip)
+UNIV_FOLDERS = {
+    "cnam": "CNAN",
+    "grenoble-iae": "Grenoble IAE – INP",
+    "iae-aix": "IAE Aix-Marseille",
+    "iae-amiens": "IAE Amiens – UPJV",
+    "iae-bordeaux": "IAE Bordeaux",
+    "iae-bretagne-inp": "IAE Bretagne INP",
+    "iae-bretagne-sud": "IAE Bretagne Sud",
+    "iae-caen": "IAE Caen",
+    "iae-clermont": "IAE Clermont Auvergne",
+    "iae-dijon": "IAE Dijon",
+    "iae-lille": "IAE Lille",
+    "iae-metz": "IAE Metz",
+    "iae-montpellier": "IAE Montpellier",
+    "iae-nancy": "IAE Nancy",
+    "iae-nice": "IAE Nice",
+    "iae-orleans": "IAE Orléans",
+    "iae-paris-est": "IAE Paris-Est",
+    "iae-paris-sorbonne": "IAE Paris-Sorbonne",
+    "iae-perpignan": "IAE Perpignan",
+    "iae-poitiers": "IAE Poitiers",
+    "iae-reunion": "IAE Réunion",
+    "iae-rouen": "IAE Rouen Normandie",
+    "iae-saint-etienne": "IAE Saint-Étienne",
+    "iae-savoie": "IAE Savoie Mont Blanc",
+    "iae-toulon": "IAE Toulon",
+    "iae-tours": "IAE Tours Val de Loire",
+    "iae-valenciennes": "IAE Valenciennes",
+    "igr-iae-rennes": "IGR-IAE Rennes",
+    "ism-iae-versailles": "ISM-IAE Versailles Saint-Quentin-en-Yvelines",
+    "upjv": "IUT d’Amiens – UPJV",
+    "tsm": "Toulouse School of Management (TSM)",
+    "bordeaux-montaigne": "Université Bordeaux Montaigne",
+    "lyon2": "Université Lumière Lyon 2",
+    "paris-nanterre": "Université Paris Nanterre",
+    "assas": "Université Paris-Panthéon-Assas – IFP",
+    "paris-saclay": "Université Paris-Saclay",
+    "rennes2": "Université Rennes 2",
+    "sorbonne-nouvelle": "Université Sorbonne Nouvelle",
+    "univ-reunion": "Université de La Réunion",
+    "iaelyon": "iaelyon School of Management",
+}
+
+# Fichiers de logo qui ne s'appellent pas « Logo » (début du nom, sans accents)
+LOGO_FILES = {
+    "igr-iae-rennes": "photo.png",
+    "rennes2": "universit",
+}
+
 # Ordre d'affichage préféré des photos (mot-clé dans le nom de fichier)
 PREFERRED = {
     "audencia": "nantes",
@@ -109,6 +161,21 @@ def find_folder(base, name):
             candidates.append(dirpath)
     candidates.sort(key=len)
     return candidates[0] if candidates else None
+
+
+def find_univ_folder(base, name):
+    """Dossier d'une université : on compare le nom de l'archive, puis on descend
+    jusqu'au sous-dossier qui contient les fichiers."""
+    target = norm(name)
+    for d in os.listdir(base):
+        if norm(d) == target and os.path.isdir(os.path.join(base, d)):
+            found = []
+            for dirpath, _, filenames in os.walk(os.path.join(base, d)):
+                if "__MACOSX" not in dirpath and any(not f.startswith(".") for f in filenames):
+                    found.append(dirpath)
+            found.sort(key=len)
+            return found[0] if found else None
+    return None
 
 
 def is_image(path):
@@ -167,21 +234,27 @@ def save_photo(src, dst, max_w):
 
 
 def main():
-    if len(sys.argv) != 3:
+    if len(sys.argv) not in (3, 4):
         print(__doc__)
         sys.exit(1)
     bases = {"commerce": sys.argv[1], "communication": sys.argv[2]}
+    if len(sys.argv) == 4:
+        bases["universite"] = sys.argv[3]
     os.makedirs(OUT, exist_ok=True)
     manifest = {}
-    for sid, (kind, folder) in FOLDERS.items():
-        path = find_folder(bases[kind], folder)
+    jobs = list(FOLDERS.items())
+    if "universite" in bases:
+        jobs += [(sid, ("universite", folder)) for sid, folder in UNIV_FOLDERS.items()]
+    for sid, (kind, folder) in jobs:
+        path = find_univ_folder(bases[kind], folder) if kind == "universite" else find_folder(bases[kind], folder)
         if not path:
             print("!! dossier introuvable :", sid, folder)
             continue
         files = sorted(os.path.join(path, f) for f in os.listdir(path)
                        if os.path.isfile(os.path.join(path, f)))
         images = [f for f in files if is_image(f)]
-        logos = [f for f in images if os.path.basename(f).lower().startswith("logo")]
+        logo_key = LOGO_FILES.get(sid, "logo")
+        logos = [f for f in images if norm(os.path.basename(f)).startswith(logo_key)]
         photos = [f for f in images if f not in logos]
         entry = {"logo": None, "photos": []}
         if logos:

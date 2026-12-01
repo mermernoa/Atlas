@@ -42,8 +42,8 @@ tools/                   scripts Python qui régénèrent les fichiers ci-dessus
 
 1. **Formations** : exporter l'onglet « Liste nationale » du Google Sheet et remplacer `lignes` dans `data/formations-source.json` (mêmes colonnes).
 2. **Logos / photos** : déposer les dossiers d'écoles puis lancer
-   `python3 tools/build_images.py <dossier écoles de commerce> <dossier écoles de communication>`
-   (ajouter l'école dans `FOLDERS` si elle est nouvelle).
+   `python3 tools/build_images.py <dossier écoles de commerce> <dossier écoles de communication> <dossier universités/IAE>`
+   (ajouter l'école dans `FOLDERS` ou `UNIV_FOLDERS` si elle est nouvelle, et son résumé dans `data/resumes-source.json`).
 3. **Régénérer les données du site** : `python3 tools/build_data.py`
    - une nouvelle école doit être déclarée dans `SCHOOLS` ou `IAE` (nom, type, villes, alias du tableur) ;
    - les mentions du type « à vérifier / non confirmé » du tableur sont retirées automatiquement ;

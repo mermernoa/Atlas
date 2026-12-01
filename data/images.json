@@ -608,5 +608,485 @@
    }
   ],
   "logoRatio": 1.0
+ },
+ "cnam": {
+  "logo": "assets/img/ecoles/cnam-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/cnam-campus-1.webp",
+    "thumb": "assets/img/ecoles/cnam-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.333
+   }
+  ],
+  "logoRatio": 4.577
+ },
+ "grenoble-iae": {
+  "logo": "assets/img/ecoles/grenoble-iae-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/grenoble-iae-campus-1.webp",
+    "thumb": "assets/img/ecoles/grenoble-iae-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 3.836
+   }
+  ],
+  "logoRatio": 2.4
+ },
+ "iae-aix": {
+  "logo": "assets/img/ecoles/iae-aix-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-aix-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-aix-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.478
+   }
+  ],
+  "logoRatio": 1.0
+ },
+ "iae-amiens": {
+  "logo": "assets/img/ecoles/iae-amiens-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-amiens-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-amiens-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.982
+   }
+  ],
+  "logoRatio": 1.079
+ },
+ "iae-bordeaux": {
+  "logo": "assets/img/ecoles/iae-bordeaux-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-bordeaux-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-bordeaux-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.778
+   }
+  ],
+  "logoRatio": 1.818
+ },
+ "iae-bretagne-inp": {
+  "logo": "assets/img/ecoles/iae-bretagne-inp-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-bretagne-inp-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-bretagne-inp-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.855
+   }
+  ],
+  "logoRatio": 2.211
+ },
+ "iae-bretagne-sud": {
+  "logo": "assets/img/ecoles/iae-bretagne-sud-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-bretagne-sud-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-bretagne-sud-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 2.294
+   }
+  ],
+  "logoRatio": 1.111
+ },
+ "iae-caen": {
+  "logo": "assets/img/ecoles/iae-caen-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-caen-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-caen-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.914
+   }
+  ],
+  "logoRatio": 2.049
+ },
+ "iae-clermont": {
+  "logo": "assets/img/ecoles/iae-clermont-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-clermont-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-clermont-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.2
+   }
+  ],
+  "logoRatio": 1.182
+ },
+ "iae-dijon": {
+  "logo": "assets/img/ecoles/iae-dijon-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-dijon-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-dijon-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.195
+   }
+  ],
+  "logoRatio": 1.027
+ },
+ "iae-lille": {
+  "logo": "assets/img/ecoles/iae-lille-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-lille-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-lille-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 3.3
+   }
+  ],
+  "logoRatio": 1.05
+ },
+ "iae-metz": {
+  "logo": "assets/img/ecoles/iae-metz-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-metz-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-metz-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.914
+   }
+  ],
+  "logoRatio": 1.0
+ },
+ "iae-montpellier": {
+  "logo": "assets/img/ecoles/iae-montpellier-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-montpellier-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-montpellier-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.525
+   }
+  ],
+  "logoRatio": 0.905
+ },
+ "iae-nancy": {
+  "logo": "assets/img/ecoles/iae-nancy-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-nancy-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-nancy-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.499
+   }
+  ],
+  "logoRatio": 1.777
+ },
+ "iae-nice": {
+  "logo": "assets/img/ecoles/iae-nice-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-nice-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-nice-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.57
+   }
+  ],
+  "logoRatio": 1.032
+ },
+ "iae-orleans": {
+  "logo": "assets/img/ecoles/iae-orleans-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-orleans-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-orleans-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 2.043
+   }
+  ],
+  "logoRatio": 1.468
+ },
+ "iae-paris-est": {
+  "logo": "assets/img/ecoles/iae-paris-est-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-paris-est-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-paris-est-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.499
+   }
+  ],
+  "logoRatio": 1.055
+ },
+ "iae-paris-sorbonne": {
+  "logo": "assets/img/ecoles/iae-paris-sorbonne-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-paris-sorbonne-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-paris-sorbonne-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.916
+   }
+  ],
+  "logoRatio": 1.636
+ },
+ "iae-perpignan": {
+  "logo": "assets/img/ecoles/iae-perpignan-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-perpignan-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-perpignan-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.501
+   }
+  ],
+  "logoRatio": 1.087
+ },
+ "iae-poitiers": {
+  "logo": "assets/img/ecoles/iae-poitiers-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-poitiers-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-poitiers-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.333
+   }
+  ],
+  "logoRatio": 1.705
+ },
+ "iae-reunion": {
+  "logo": "assets/img/ecoles/iae-reunion-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-reunion-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-reunion-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 3.763
+   }
+  ],
+  "logoRatio": 1.068
+ },
+ "iae-rouen": {
+  "logo": "assets/img/ecoles/iae-rouen-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-rouen-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-rouen-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.781
+   }
+  ],
+  "logoRatio": 0.745
+ },
+ "iae-saint-etienne": {
+  "logo": "assets/img/ecoles/iae-saint-etienne-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-saint-etienne-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-saint-etienne-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.779
+   }
+  ],
+  "logoRatio": 1.005
+ },
+ "iae-savoie": {
+  "logo": "assets/img/ecoles/iae-savoie-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-savoie-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-savoie-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.501
+   }
+  ],
+  "logoRatio": 1.935
+ },
+ "iae-toulon": {
+  "logo": "assets/img/ecoles/iae-toulon-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-toulon-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-toulon-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 0.931
+   }
+  ],
+  "logoRatio": 3.5
+ },
+ "iae-tours": {
+  "logo": "assets/img/ecoles/iae-tours-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-tours-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-tours-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 2.335
+   }
+  ],
+  "logoRatio": 2.917
+ },
+ "iae-valenciennes": {
+  "logo": "assets/img/ecoles/iae-valenciennes-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iae-valenciennes-campus-1.webp",
+    "thumb": "assets/img/ecoles/iae-valenciennes-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.0
+   }
+  ],
+  "logoRatio": 4.038
+ },
+ "igr-iae-rennes": {
+  "logo": "assets/img/ecoles/igr-iae-rennes-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/igr-iae-rennes-campus-1.webp",
+    "thumb": "assets/img/ecoles/igr-iae-rennes-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.376
+   }
+  ],
+  "logoRatio": 2.692
+ },
+ "ism-iae-versailles": {
+  "logo": "assets/img/ecoles/ism-iae-versailles-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/ism-iae-versailles-campus-1.webp",
+    "thumb": "assets/img/ecoles/ism-iae-versailles-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.5
+   }
+  ],
+  "logoRatio": 1.0
+ },
+ "upjv": {
+  "logo": "assets/img/ecoles/upjv-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/upjv-campus-1.webp",
+    "thumb": "assets/img/ecoles/upjv-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.634
+   }
+  ],
+  "logoRatio": 0.873
+ },
+ "tsm": {
+  "logo": "assets/img/ecoles/tsm-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/tsm-campus-1.webp",
+    "thumb": "assets/img/ecoles/tsm-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.586
+   }
+  ],
+  "logoRatio": 0.836
+ },
+ "bordeaux-montaigne": {
+  "logo": "assets/img/ecoles/bordeaux-montaigne-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/bordeaux-montaigne-campus-1.webp",
+    "thumb": "assets/img/ecoles/bordeaux-montaigne-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 2.087
+   }
+  ],
+  "logoRatio": 3.415
+ },
+ "lyon2": {
+  "logo": "assets/img/ecoles/lyon2-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/lyon2-campus-1.webp",
+    "thumb": "assets/img/ecoles/lyon2-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 4.795
+   }
+  ],
+  "logoRatio": 1.0
+ },
+ "paris-nanterre": {
+  "logo": "assets/img/ecoles/paris-nanterre-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/paris-nanterre-campus-1.webp",
+    "thumb": "assets/img/ecoles/paris-nanterre-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.905
+   }
+  ],
+  "logoRatio": 1.777
+ },
+ "assas": {
+  "logo": "assets/img/ecoles/assas-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/assas-campus-1.webp",
+    "thumb": "assets/img/ecoles/assas-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.958
+   }
+  ],
+  "logoRatio": 1.145
+ },
+ "paris-saclay": {
+  "logo": "assets/img/ecoles/paris-saclay-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/paris-saclay-campus-1.webp",
+    "thumb": "assets/img/ecoles/paris-saclay-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.5
+   }
+  ],
+  "logoRatio": 2.165
+ },
+ "rennes2": {
+  "logo": "assets/img/ecoles/rennes2-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/rennes2-campus-1.webp",
+    "thumb": "assets/img/ecoles/rennes2-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.506
+   }
+  ],
+  "logoRatio": 0.986
+ },
+ "sorbonne-nouvelle": {
+  "logo": "assets/img/ecoles/sorbonne-nouvelle-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/sorbonne-nouvelle-campus-1.webp",
+    "thumb": "assets/img/ecoles/sorbonne-nouvelle-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.777
+   }
+  ],
+  "logoRatio": 3.022
+ },
+ "univ-reunion": {
+  "logo": "assets/img/ecoles/univ-reunion-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/univ-reunion-campus-1.webp",
+    "thumb": "assets/img/ecoles/univ-reunion-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.779
+   }
+  ],
+  "logoRatio": 4.773
+ },
+ "iaelyon": {
+  "logo": "assets/img/ecoles/iaelyon-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iaelyon-campus-1.webp",
+    "thumb": "assets/img/ecoles/iaelyon-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.333
+   }
+  ],
+  "logoRatio": 1.0
  }
 }

@@ -53,6 +53,7 @@ CITIES = OrderedDict([
     ("annecy", ("Annecy", 45.8992, 6.1294, "Auvergne-Rhône-Alpes")),
     ("chambery", ("Chambéry", 45.5646, 5.9178, "Auvergne-Rhône-Alpes")),
     ("valence", ("Valence", 44.9334, 4.8924, "Auvergne-Rhône-Alpes")),
+    ("bourg", ("Bourg-en-Bresse", 46.2052, 5.2255, "Auvergne-Rhône-Alpes")),
     ("clermont", ("Clermont-Ferrand", 45.7772, 3.0870, "Auvergne-Rhône-Alpes")),
     ("marseille", ("Marseille", 43.2965, 5.3698, "Provence-Alpes-Côte d'Azur")),
     ("aix", ("Aix-en-Provence", 43.5297, 5.4474, "Provence-Alpes-Côte d'Azur")),
@@ -242,7 +243,7 @@ SCHOOLS = [
      ["paris", "lille", "arras", "amiens", "rouen", "evreux", "lyon", "strasbourg", "guadeloupe", "martinique"],
      ["Cnam", "Cnam Auvergne-Rhône-Alpes", "Cnam Grand Est", "Cnam Guadeloupe", "Cnam Hauts-de-France",
       "Cnam Martinique", "Cnam Normandie", "Cnam — CFA Île-de-France", "CNAM Amiens"]),
-    ("upjv", "Université de Picardie Jules Verne", "UPJV", "universite", ["amiens"], ["IUT d’Amiens – UPJV"]),
+    ("upjv", "IUT d'Amiens – UPJV", "IUT d'Amiens", "universite", ["amiens"], ["IUT d’Amiens – UPJV"]),
     ("paris-nanterre", "Université Paris Nanterre", "Paris Nanterre", "universite", ["paris"], ["Université Paris Nanterre"]),
     ("assas", "Université Paris-Panthéon-Assas – IFP", "Paris-Panthéon-Assas", "universite", ["paris"],
      ["Université Paris-Panthéon-Assas – IFP"]),
@@ -531,6 +532,29 @@ RESUME_FILES = {
     "isit": "ISIT", "istc": "ISTC #U2013 Lille", "lisaa": "LISAA Paris", "mbs": "MBS", "narratiiv": "Narratiiv",
     "neoma": "Néoma", "rennes": "Rennes bs", "supdecom": "SUP#U2019DE COM", "skema": "Skema",
     "supdepub": "Sup de Pub", "gem": "gem",
+    # Universités et IAE (dossier « Université / IAE »)
+    "cnam": "CNAN", "grenoble-iae": "Grenoble IAE – INP", "iae-aix": "IAE Aix-Marseille",
+    "iae-amiens": "IAE Amiens – UPJV", "iae-bordeaux": "IAE Bordeaux", "iae-bretagne-inp": "IAE Bretagne INP",
+    "iae-bretagne-sud": "IAE Bretagne Sud", "iae-caen": "IAE Caen", "iae-clermont": "IAE Clermont Auvergne",
+    "iae-dijon": "IAE Dijon", "iae-lille": "IAE Lille", "iae-metz": "IAE Metz", "iae-montpellier": "IAE Montpellier",
+    "iae-nancy": "IAE Nancy", "iae-nice": "IAE Nice", "iae-orleans": "IAE Orléans", "iae-paris-est": "IAE Paris-Est",
+    "iae-paris-sorbonne": "IAE Paris-Sorbonne", "iae-perpignan": "IAE Perpignan", "iae-poitiers": "IAE Poitiers",
+    "iae-reunion": "IAE Réunion", "iae-rouen": "IAE Rouen Normandie", "iae-saint-etienne": "IAE Saint-Étienne",
+    "iae-savoie": "IAE Savoie Mont Blanc", "iae-toulon": "IAE Toulon", "iae-tours": "IAE Tours Val de Loire",
+    "iae-valenciennes": "IAE Valenciennes", "igr-iae-rennes": "IGR-IAE Rennes",
+    "ism-iae-versailles": "ISM-IAE Versailles Saint-Quentin-en-Yvelines", "upjv": "IUT d’Amiens – UPJV",
+    "tsm": "Toulouse School of Management (TSM)", "bordeaux-montaigne": "Université Bordeaux Montaigne",
+    "lyon2": "Université Lumière Lyon 2", "paris-nanterre": "Université Paris Nanterre",
+    "assas": "Université Paris-Panthéon-Assas – IFP", "paris-saclay": "Université Paris-Saclay",
+    "rennes2": "Université Rennes 2", "sorbonne-nouvelle": "Université Sorbonne Nouvelle",
+    "univ-reunion": "Université de La Réunion", "iaelyon": "iaelyon School of Management",
+}
+
+# Campus mentionnés dans les résumés mais absents du tableur
+EXTRA_CAMPUS = {
+    "grenoble-iae": ["grenoble"],
+    "iae-savoie": ["chambery"],
+    "iaelyon": ["bourg"],
 }
 
 # Corrections ponctuelles des résumés (doublons, mentions « à confirmer »)
@@ -539,6 +563,7 @@ RESUME_FIXES = [
     (r"L'alternance fait partie des possibilités de professionnalisation du programme, mais ses modalités exactes en M1 et M2 sont à confirmer auprès de l'école\.",
      "L'alternance fait partie des possibilités de professionnalisation du programme."),
     (r"L’admission se fait via le concours ECRICOME Tremplin Bac\+3\.", "L’admission après un Bac+3 se fait en admissions parallèles."),
+    (r"\s*INP, UGA\)\+1\s*", " "),
     (r"\s*\.$", "."),
 ]
 
@@ -677,6 +702,9 @@ def main():
     # Compléments écoles
     for sid, s in schools.items():
         fs = [f for f in formations if f["ecole"] == sid]
+        for c in reversed(EXTRA_CAMPUS.get(sid, [])):
+            if c not in s["villes"]:
+                s["villes"].insert(0 if c == "grenoble" else len(s["villes"]), c)
         s["nbFormations"] = len(fs)
         s["resume"] = summary_for(sid, s["nom"], s["type"], resumes)
         img = images.get(sid, {})
