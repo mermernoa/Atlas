@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mon carnet de bord — ATLAS</title>
+  <meta name="description" content="Votre carnet de bord ATLAS : écoles favorites, suivi des candidatures, comparateur de formations, checklist et notes.">
+  <meta name="theme-color" content="#244536">
+  <link rel="icon" href="assets/img/logo-atlas.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sanchez-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/atlas.css">
+  <style>
+    .fav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(360px, 100%), 1fr)); gap: 16px; }
+    .fav-card { position: relative; display: flex; flex-direction: column; gap: 12px; padding: 18px; border-radius: var(--r-m); background: var(--creme-clair); border: 1px solid #e2d5bb; box-shadow: var(--ombre-1); animation: pop .4s var(--ease-out); }
+    .fav-card__top { display: flex; gap: 14px; align-items: center; }
+    .fav-card h3 { font-size: 1.08rem; }
+    .fav-card small { color: var(--encre-douce); font-size: .8rem; }
+    .fav-card textarea { width: 100%; min-height: 64px; border-radius: 10px; border: 1px dashed #cdb98f; background: #fbf6ea; font-family: var(--f-script); font-size: 1.25rem; line-height: 1.3; padding: 6px 10px; resize: vertical; outline: none; color: #2b2b2b; }
+    .fav-card__foot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+    .status-dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+    .compare th:first-child { width: 150px; }
+    .section-tools { display: flex; gap: 10px; flex-wrap: wrap; }
+    @media print {
+      .site-header, .site-footer, .dates-tab, .section-tools, .no-print { display: none !important; }
+      body::before { display: none; }
+      .page-hero { background: none; color: #000; }
+    }
+  </style>
+</head>
+<body data-page="carnet">
+  <div id="site-header"></div>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>Mon carnet de bord</span></nav>
+        <div class="profile-head">
+          <div class="avatar" id="avatar" aria-hidden="true"></div>
+          <div>
+            <p class="eyebrow eyebrow--clair" style="margin-bottom:4px">Mon carnet de bord</p>
+            <label class="sr-only" for="prenom">Votre prénom</label>
+            <input class="name-input" id="prenom" type="text" maxlength="40" placeholder="Votre prénom…" autocomplete="given-name">
+            <p style="color:rgba(245,240,230,.75);margin:10px 0 0;font-size:.92rem">Vos favoris, vos candidatures et vos notes restent enregistrés sur cet appareil, dans votre navigateur.</p>
+          </div>
+          <svg class="progress-ring" viewBox="0 0 120 120" id="ring" aria-label="Progression de la checklist"></svg>
+        </div>
+        <div class="section-tools no-print" style="margin-top:26px">
+          <button class="btn btn--terra" type="button" data-open-carnet>Ouvrir le carnet d'exploration</button>
+          <button class="btn btn--ghost-clair" type="button" id="print">Imprimer mon carnet</button>
+        </div>
+      </div>
+      <div class="hero__edge" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c120-18 240 14 360 6s240-30 360-20 240 34 360 26 240-24 360-18v32H0z" fill="currentColor"/></svg></div>
+    </section>
+
+    <section class="section section--tight" style="padding-top:48px">
+      <div class="wrap">
+        <div class="dash-grid" id="stats"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="ecoles">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Mes destinations</p><h2>Mes écoles <span class="script">favorites</span></h2></div><a class="btn btn--ghost no-print" href="index.html#carte">Ajouter depuis la carte</a></div>
+        <div class="fav-grid" id="fav-ecoles"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="formations">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Mes pistes</p><h2>Mes formations <span class="script">repérées</span></h2></div><a class="btn btn--ghost no-print" href="formations.html">Parcourir les formations</a></div>
+        <div class="fav-grid" id="fav-formations"></div>
+      </div>
+    </section>
+
+    <section class="section section--parchemin topo-bg" id="comparateur">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Comparateur</p><h2>Comparer <span class="script">mes favoris</span></h2><p class="lead">Sélectionnez jusqu'à trois formations de votre carnet pour les comparer côte à côte.</p></div></div>
+        <div class="compare-pick no-print" id="pick"></div>
+        <div id="compare-out"></div>
+      </div>
+    </section>
+
+    <section class="section" id="checklist">
+      <div class="wrap split" style="align-items:start">
+        <div>
+          <p class="eyebrow">Étape par étape</p>
+          <h2>Ma checklist <span class="script">de candidature</span></h2>
+          <p class="lead" style="margin-top:14px">Cochez au fur et à mesure. Notez vos scores au TOEIC et au Tage Mage pour les garder sous la main.</p>
+          <p class="no-print" style="margin-top:20px"><a class="btn btn--ghost" href="tests.html">Tout savoir sur le TOEIC et le Tage Mage</a></p>
+        </div>
+        <ul class="checklist" id="check"></ul>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="notes" style="padding-bottom:96px">
+      <div class="wrap">
+        <div class="section-head"><div><p class="eyebrow">Carnet de route</p><h2>Mes <span class="script">notes</span></h2></div>
+          <button class="btn btn--ghost no-print" type="button" id="wipe" style="--bg:#a1452a;color:#a1452a;border-color:#a1452a">Vider mon carnet</button></div>
+        <label class="sr-only" for="notes-area">Mes notes</label>
+        <textarea class="notes-area" id="notes-area" placeholder="Journées portes ouvertes, contacts, impressions après un salon, questions à poser…"></textarea>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/carnet.js"></script>
+</body>
+</html>

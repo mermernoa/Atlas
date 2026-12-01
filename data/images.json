@@ -1,0 +1,612 @@
+{
+ "audencia": {
+  "logo": "assets/img/ecoles/audencia-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/audencia-campus-1.webp",
+    "thumb": "assets/img/ecoles/audencia-campus-1-thumb.webp",
+    "ville": "Nantes",
+    "ratio": 0.783
+   },
+   {
+    "src": "assets/img/ecoles/audencia-campus-2.webp",
+    "thumb": "assets/img/ecoles/audencia-campus-2-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.406
+   }
+  ],
+  "logoRatio": 1.981
+ },
+ "bsb": {
+  "logo": "assets/img/ecoles/bsb-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/bsb-campus-1.webp",
+    "thumb": "assets/img/ecoles/bsb-campus-1-thumb.webp",
+    "ville": "Dijon",
+    "ratio": 1.331
+   },
+   {
+    "src": "assets/img/ecoles/bsb-campus-2.webp",
+    "thumb": "assets/img/ecoles/bsb-campus-2-thumb.webp",
+    "ville": "Lyon",
+    "ratio": 1.5
+   }
+  ],
+  "logoRatio": 5.833
+ },
+ "clermont": {
+  "logo": "assets/img/ecoles/clermont-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/clermont-campus-1.webp",
+    "thumb": "assets/img/ecoles/clermont-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.781
+   }
+  ],
+  "logoRatio": 2.301
+ },
+ "ebs": {
+  "logo": "assets/img/ecoles/ebs-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/ebs-campus-1.webp",
+    "thumb": "assets/img/ecoles/ebs-campus-1-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.5
+   }
+  ],
+  "logoRatio": 2.333
+ },
+ "edc": {
+  "logo": "assets/img/ecoles/edc-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/edc-campus-1.webp",
+    "thumb": "assets/img/ecoles/edc-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 2.412
+   },
+   {
+    "src": "assets/img/ecoles/edc-campus-2.webp",
+    "thumb": "assets/img/ecoles/edc-campus-2-thumb.webp",
+    "ville": "",
+    "ratio": 1.5
+   }
+  ],
+  "logoRatio": 3.208
+ },
+ "edhec": {
+  "logo": "assets/img/ecoles/edhec-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/edhec-campus-1.webp",
+    "thumb": "assets/img/ecoles/edhec-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.662
+   },
+   {
+    "src": "assets/img/ecoles/edhec-campus-2.webp",
+    "thumb": "assets/img/ecoles/edhec-campus-2-thumb.webp",
+    "ville": "Lille",
+    "ratio": 0.953
+   }
+  ],
+  "logoRatio": 3.748
+ },
+ "emlyon": {
+  "logo": "assets/img/ecoles/emlyon-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/emlyon-campus-1.webp",
+    "thumb": "assets/img/ecoles/emlyon-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.5
+   }
+  ],
+  "logoRatio": 1.089
+ },
+ "emnormandie": {
+  "logo": "assets/img/ecoles/emnormandie-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/emnormandie-campus-1.webp",
+    "thumb": "assets/img/ecoles/emnormandie-campus-1-thumb.webp",
+    "ville": "Caen",
+    "ratio": 3.526
+   },
+   {
+    "src": "assets/img/ecoles/emnormandie-campus-2.webp",
+    "thumb": "assets/img/ecoles/emnormandie-campus-2-thumb.webp",
+    "ville": "Le Havre",
+    "ratio": 1.5
+   },
+   {
+    "src": "assets/img/ecoles/emnormandie-campus-3.webp",
+    "thumb": "assets/img/ecoles/emnormandie-campus-3-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.778
+   }
+  ],
+  "logoRatio": 1.023
+ },
+ "emstrasbourg": {
+  "logo": "assets/img/ecoles/emstrasbourg-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/emstrasbourg-campus-1.webp",
+    "thumb": "assets/img/ecoles/emstrasbourg-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.782
+   }
+  ],
+  "logoRatio": 5.196
+ },
+ "emlv": {
+  "logo": "assets/img/ecoles/emlv-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/emlv-campus-1.webp",
+    "thumb": "assets/img/ecoles/emlv-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 2.4
+   }
+  ],
+  "logoRatio": 5.203
+ },
+ "escamiens": {
+  "logo": "assets/img/ecoles/escamiens-logo.webp",
+  "photos": [],
+  "logoRatio": 3.185
+ },
+ "esce": {
+  "logo": "assets/img/ecoles/esce-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/esce-campus-1.webp",
+    "thumb": "assets/img/ecoles/esce-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.504
+   }
+  ],
+  "logoRatio": 2.845
+ },
+ "escp": {
+  "logo": "assets/img/ecoles/escp-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/escp-campus-1.webp",
+    "thumb": "assets/img/ecoles/escp-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.499
+   }
+  ],
+  "logoRatio": 2.53
+ },
+ "esdes": {
+  "logo": "assets/img/ecoles/esdes-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/esdes-campus-1.webp",
+    "thumb": "assets/img/ecoles/esdes-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.501
+   }
+  ],
+  "logoRatio": 1.327
+ },
+ "essca": {
+  "logo": "assets/img/ecoles/essca-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/essca-campus-1.webp",
+    "thumb": "assets/img/ecoles/essca-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.499
+   }
+  ],
+  "logoRatio": 0.777
+ },
+ "essec": {
+  "logo": "assets/img/ecoles/essec-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/essec-campus-1.webp",
+    "thumb": "assets/img/ecoles/essec-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.502
+   }
+  ],
+  "logoRatio": 1.059
+ },
+ "excelia": {
+  "logo": "assets/img/ecoles/excelia-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/excelia-campus-1.webp",
+    "thumb": "assets/img/ecoles/excelia-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 2.539
+   }
+  ],
+  "logoRatio": 2.045
+ },
+ "gem": {
+  "logo": "assets/img/ecoles/gem-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/gem-campus-1.webp",
+    "thumb": "assets/img/ecoles/gem-campus-1-thumb.webp",
+    "ville": "Grenoble",
+    "ratio": 1.198
+   },
+   {
+    "src": "assets/img/ecoles/gem-campus-2.webp",
+    "thumb": "assets/img/ecoles/gem-campus-2-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.569
+   }
+  ],
+  "logoRatio": 1.068
+ },
+ "hec": {
+  "logo": "assets/img/ecoles/hec-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/hec-campus-1.webp",
+    "thumb": "assets/img/ecoles/hec-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.625
+   }
+  ],
+  "logoRatio": 2.065
+ },
+ "icn": {
+  "logo": "assets/img/ecoles/icn-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/icn-campus-1.webp",
+    "thumb": "assets/img/ecoles/icn-campus-1-thumb.webp",
+    "ville": "Nancy",
+    "ratio": 1.313
+   },
+   {
+    "src": "assets/img/ecoles/icn-campus-2.webp",
+    "thumb": "assets/img/ecoles/icn-campus-2-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.383
+   },
+   {
+    "src": "assets/img/ecoles/icn-campus-3.webp",
+    "thumb": "assets/img/ecoles/icn-campus-3-thumb.webp",
+    "ville": "Berlin",
+    "ratio": 1.369
+   }
+  ],
+  "logoRatio": 1.009
+ },
+ "idrac": {
+  "logo": "assets/img/ecoles/idrac-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/idrac-campus-1.webp",
+    "thumb": "assets/img/ecoles/idrac-campus-1-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.209
+   }
+  ],
+  "logoRatio": 1.509
+ },
+ "ieseg": {
+  "logo": "assets/img/ecoles/ieseg-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/ieseg-campus-1.webp",
+    "thumb": "assets/img/ecoles/ieseg-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.341
+   }
+  ],
+  "logoRatio": 3.008
+ },
+ "imt": {
+  "logo": "assets/img/ecoles/imt-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/imt-campus-1.webp",
+    "thumb": "assets/img/ecoles/imt-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.504
+   }
+  ],
+  "logoRatio": 2.097
+ },
+ "inseec": {
+  "logo": "assets/img/ecoles/inseec-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/inseec-campus-1.webp",
+    "thumb": "assets/img/ecoles/inseec-campus-1-thumb.webp",
+    "ville": "Paris",
+    "ratio": 0.891
+   },
+   {
+    "src": "assets/img/ecoles/inseec-campus-2.webp",
+    "thumb": "assets/img/ecoles/inseec-campus-2-thumb.webp",
+    "ville": "Bordeaux",
+    "ratio": 0.911
+   },
+   {
+    "src": "assets/img/ecoles/inseec-campus-3.webp",
+    "thumb": "assets/img/ecoles/inseec-campus-3-thumb.webp",
+    "ville": "Lyon",
+    "ratio": 0.875
+   }
+  ],
+  "logoRatio": 4.226
+ },
+ "ipag": {
+  "logo": "assets/img/ecoles/ipag-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/ipag-campus-1.webp",
+    "thumb": "assets/img/ecoles/ipag-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.368
+   }
+  ],
+  "logoRatio": 1.202
+ },
+ "mbs": {
+  "logo": "assets/img/ecoles/mbs-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/mbs-campus-1.webp",
+    "thumb": "assets/img/ecoles/mbs-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.472
+   }
+  ],
+  "logoRatio": 0.864
+ },
+ "neoma": {
+  "logo": "assets/img/ecoles/neoma-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/neoma-campus-1.webp",
+    "thumb": "assets/img/ecoles/neoma-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.018
+   }
+  ],
+  "logoRatio": 2.614
+ },
+ "rennes": {
+  "logo": "assets/img/ecoles/rennes-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/rennes-campus-1.webp",
+    "thumb": "assets/img/ecoles/rennes-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.464
+   }
+  ],
+  "logoRatio": 1.567
+ },
+ "skema": {
+  "logo": "assets/img/ecoles/skema-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/skema-campus-1.webp",
+    "thumb": "assets/img/ecoles/skema-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.873
+   }
+  ],
+  "logoRatio": 3.022
+ },
+ "tbs": {
+  "logo": "assets/img/ecoles/tbs-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/tbs-campus-1.webp",
+    "thumb": "assets/img/ecoles/tbs-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.743
+   }
+  ],
+  "logoRatio": 2.937
+ },
+ "cesacom": {
+  "logo": "assets/img/ecoles/cesacom-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/cesacom-campus-1.webp",
+    "thumb": "assets/img/ecoles/cesacom-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.778
+   }
+  ],
+  "logoRatio": 1.779
+ },
+ "celsa": {
+  "logo": "assets/img/ecoles/celsa-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/celsa-campus-1.webp",
+    "thumb": "assets/img/ecoles/celsa-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.501
+   }
+  ],
+  "logoRatio": 3.008
+ },
+ "e2se": {
+  "logo": "assets/img/ecoles/e2se-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/e2se-campus-1.webp",
+    "thumb": "assets/img/ecoles/e2se-campus-1-thumb.webp",
+    "ville": "Le Havre",
+    "ratio": 1.333
+   }
+  ],
+  "logoRatio": 3.889
+ },
+ "ecs": {
+  "logo": "assets/img/ecoles/ecs-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/ecs-campus-1.webp",
+    "thumb": "assets/img/ecoles/ecs-campus-1-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.501
+   }
+  ],
+  "logoRatio": 1.368
+ },
+ "efap": {
+  "logo": "assets/img/ecoles/efap-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/efap-campus-1.webp",
+    "thumb": "assets/img/ecoles/efap-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.519
+   }
+  ],
+  "logoRatio": 1.2
+ },
+ "esp": {
+  "logo": "assets/img/ecoles/esp-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/esp-campus-1.webp",
+    "thumb": "assets/img/ecoles/esp-campus-1-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.777
+   }
+  ],
+  "logoRatio": 1.875
+ },
+ "esupcom": {
+  "logo": "assets/img/ecoles/esupcom-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/esupcom-campus-1.webp",
+    "thumb": "assets/img/ecoles/esupcom-campus-1-thumb.webp",
+    "ville": "Lyon",
+    "ratio": 1.499
+   }
+  ],
+  "logoRatio": 6.167
+ },
+ "iscom": {
+  "logo": "assets/img/ecoles/iscom-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iscom-campus-1.webp",
+    "thumb": "assets/img/ecoles/iscom-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 2.168
+   }
+  ],
+  "logoRatio": 1.565
+ },
+ "iscpa": {
+  "logo": "assets/img/ecoles/iscpa-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/iscpa-campus-1.webp",
+    "thumb": "assets/img/ecoles/iscpa-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.499
+   }
+  ],
+  "logoRatio": 1.0
+ },
+ "isegcom": {
+  "logo": "assets/img/ecoles/isegcom-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/isegcom-campus-1.webp",
+    "thumb": "assets/img/ecoles/isegcom-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 2.209
+   }
+  ],
+  "logoRatio": 1.909
+ },
+ "isit": {
+  "logo": "assets/img/ecoles/isit-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/isit-campus-1.webp",
+    "thumb": "assets/img/ecoles/isit-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.497
+   }
+  ],
+  "logoRatio": 3.962
+ },
+ "istc": {
+  "logo": null,
+  "photos": [
+   {
+    "src": "assets/img/ecoles/istc-campus-1.webp",
+    "thumb": "assets/img/ecoles/istc-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.5
+   }
+  ]
+ },
+ "lisaa": {
+  "logo": "assets/img/ecoles/lisaa-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/lisaa-campus-1.webp",
+    "thumb": "assets/img/ecoles/lisaa-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.41
+   }
+  ],
+  "logoRatio": 1.023
+ },
+ "narratiiv": {
+  "logo": "assets/img/ecoles/narratiiv-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/narratiiv-campus-1.webp",
+    "thumb": "assets/img/ecoles/narratiiv-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.501
+   }
+  ],
+  "logoRatio": 2.529
+ },
+ "supdecom": {
+  "logo": "assets/img/ecoles/supdecom-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/supdecom-campus-1.webp",
+    "thumb": "assets/img/ecoles/supdecom-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.897
+   }
+  ],
+  "logoRatio": 1.023
+ },
+ "supdepub": {
+  "logo": "assets/img/ecoles/supdepub-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/supdepub-campus-1.webp",
+    "thumb": "assets/img/ecoles/supdepub-campus-1-thumb.webp",
+    "ville": "",
+    "ratio": 1.849
+   }
+  ],
+  "logoRatio": 1.0
+ }
+}

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Formations après le BUT TC — ATLAS</title>
+  <meta name="description" content="Toutes les formations accessibles après un BUT TC : écoles de commerce, écoles de communication, IAE et universités. Filtrez par domaine, diplôme, alternance et région.">
+  <meta name="theme-color" content="#244536">
+  <link rel="icon" href="assets/img/logo-atlas.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sanchez-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/atlas.css">
+</head>
+<body data-page="formations">
+  <div id="site-header"></div>
+
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span id="crumb">Formations</span></nav>
+        <p class="eyebrow eyebrow--clair" id="hero-eyebrow">Le catalogue</p>
+        <h1 id="hero-title">Toutes les <span class="script">formations</span></h1>
+        <p class="lead" id="hero-lead"></p>
+      </div>
+      <div class="hero__edge" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c120-18 240 14 360 6s240-30 360-20 240 34 360 26 240-24 360-18v32H0z" fill="currentColor"/></svg></div>
+    </section>
+
+    <section class="section section--tight" id="type-intro" hidden>
+      <div class="wrap">
+        <div class="badges" id="type-facts" style="margin-bottom:44px"></div>
+        <div class="section-head" style="margin-bottom:20px">
+          <div><p class="eyebrow">Les établissements</p><h2 id="schools-title" style="font-size:clamp(1.7rem,3vw,2.4rem)">Les écoles</h2></div>
+        </div>
+        <div class="school-strip" id="school-strip"></div>
+      </div>
+    </section>
+
+    <section class="section section--tight" id="catalogue" style="padding-top:24px">
+      <div class="wrap catalog">
+        <aside class="filters" id="filters" aria-label="Filtres">
+          <h2>Filtres <button type="button" id="reset">Tout effacer</button></h2>
+          <div id="filters-body"></div>
+          <button class="btn btn--small filters-toggle" type="button" style="margin-top:14px;width:100%" data-close-filters>Voir les résultats</button>
+        </aside>
+        <div>
+          <div class="catalog__top">
+            <form class="search" id="cat-search" role="search">
+              <label class="sr-only" for="cat-q">Rechercher dans les formations</label>
+              <input id="cat-q" type="search" autocomplete="off" placeholder="Mot-clé : marketing, luxe, Lille, alternance…">
+              <button class="search__btn" type="submit" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></button>
+            </form>
+            <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+              <button class="btn btn--small btn--ghost filters-toggle" type="button" data-open-filters>Filtres</button>
+              <label class="sr-only" for="sort">Trier</label>
+              <select class="select" id="sort" style="width:auto">
+                <option value="pertinence">Tri : pertinence</option>
+                <option value="ecole">Tri : école (A → Z)</option>
+                <option value="titre">Tri : formation (A → Z)</option>
+                <option value="ville">Tri : ville</option>
+              </select>
+            </div>
+          </div>
+          <p class="catalog__count" id="count" aria-live="polite"></p>
+          <div class="active-filters" id="active"></div>
+          <div class="cards-grid" id="results"></div>
+          <div class="load-more"><button class="btn btn--ghost" type="button" id="more" hidden>Afficher plus de formations</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/formations.js"></script>
+</body>
+</html>

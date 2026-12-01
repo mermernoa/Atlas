@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ATLAS — Trouvez votre prochaine direction après le BUT TC</title>
+  <meta name="description" content="ATLAS réunit les masters, Programmes Grande École, MSc et mastères accessibles après un BUT Techniques de commercialisation : carte des écoles, alternance, Top 20, dates des concours, TOEIC et Tage Mage.">
+  <meta name="theme-color" content="#244536">
+  <link rel="icon" href="assets/img/logo-atlas.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/sanchez-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/pinyon-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/atlas.css">
+</head>
+<body data-page="accueil">
+  <div id="site-header"></div>
+
+  <main id="contenu">
+    <!-- ============ Héros ============ -->
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero__ivy hero__ivy--l" src="assets/img/decor/lierre-gauche.svg" alt="" aria-hidden="true">
+      <img class="hero__ivy hero__ivy--r" src="assets/img/decor/lierre-droit.svg" alt="" aria-hidden="true">
+      <div class="wrap hero__grid">
+        <div>
+          <p class="eyebrow eyebrow--clair">Orientation après un BUT TC</p>
+          <h1 id="hero-title">Trouvez votre <span class="script">prochaine direction</span></h1>
+          <p class="hero__lead">Masters, Programmes Grande École, MSc et mastères : explorez les formations accessibles après votre BUT Techniques de commercialisation, école par école et ville par ville.</p>
+          <form class="search" id="hero-search" role="search">
+            <label class="sr-only" for="hero-q">Rechercher une formation, une école ou une ville</label>
+            <input id="hero-q" type="search" autocomplete="off" placeholder="Rechercher une formation, une école, une ville…">
+            <button class="search__btn" type="submit" aria-label="Lancer la recherche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></button>
+            <div class="search__suggest" role="listbox"></div>
+          </form>
+          <div class="search__chips">
+            <span>Essayez :</span>
+            <button type="button" data-q="Marketing digital">marketing digital</button>
+            <button type="button" data-q="Alternance Lille">alternance Lille</button>
+            <button type="button" data-q="IAE">IAE</button>
+            <button type="button" data-q="Communication Paris">communication Paris</button>
+            <button type="button" data-q="International">international</button>
+          </div>
+          <div class="hero__stats" id="hero-stats"></div>
+        </div>
+        <div class="compass-wrap">
+          <svg class="compass" id="compass" viewBox="0 0 500 500" role="img" aria-label="Boussole ATLAS"></svg>
+          <p class="compass__hint">la boussole suit votre curseur</p>
+        </div>
+      </div>
+      <div class="hero__mountains" aria-hidden="true"><img src="assets/img/decor/montagnes-hero.svg" alt=""></div>
+      <div class="hero__edge" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c120-18 240 14 360 6s240-30 360-20 240 34 360 26 240-24 360-18v32H0z" fill="currentColor"/></svg></div>
+    </section>
+
+    <!-- ============ Carte ============ -->
+    <section class="section" id="carte" aria-labelledby="carte-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">La carte des écoles</p>
+            <h2 id="carte-title">Toute la France, <span class="script">d'un seul regard</span></h2>
+            <p class="lead">Chaque repère est une ville étape. Sélectionnez-la pour déplier les écoles qui s'y trouvent : présentation, campus, formations et alternance.</p>
+          </div>
+          <a class="btn btn--ghost" href="formations.html">Voir la liste des formations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+        <div class="atlas-map reveal" id="atlas-map"></div>
+      </div>
+    </section>
+
+    <!-- ============ Types d'établissements ============ -->
+    <section class="section section--parchemin topo-bg" id="parcours" aria-labelledby="parcours-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Quatre chemins possibles</p>
+            <h2 id="parcours-title">Choisissez votre <span class="script">territoire</span></h2>
+            <p class="lead">École de commerce, école de communication, IAE ou université : chaque voie a ses diplômes, ses coûts et son rythme. Commencez par celle qui vous ressemble.</p>
+          </div>
+        </div>
+        <div class="types-grid" id="types-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ Top 20 ============ -->
+    <section class="section" id="top20" aria-labelledby="top-title">
+      <div class="wrap top-layout">
+        <div class="podium reveal">
+          <div class="podium__card">
+            <p class="eyebrow eyebrow--clair">Repères</p>
+            <h3 id="top-title">Top 20 des écoles de commerce</h3>
+            <p>Les Programmes Grande École les plus reconnus, tous accessibles en admission parallèle après un Bac+3. Cliquez sur une école pour ouvrir sa fiche.</p>
+            <p style="margin-top:18px"><a class="btn btn--clair btn--small" href="formations.html?type=commerce">Toutes les écoles de commerce</a></p>
+          </div>
+          <p class="podium__note">Sélection ATLAS établie à partir des grands classements nationaux des Programmes Grande École (L'Étudiant, Le Figaro Étudiant, Challenges). L'ordre exact varie d'un palmarès à l'autre ; tous ces programmes délivrent un diplôme visé conférant le grade de Master.</p>
+        </div>
+        <ol class="top-list" id="top-list"></ol>
+      </div>
+    </section>
+
+    <!-- ============ Master vs Mastère ============ -->
+    <section class="section section--vert" id="master-mastere" aria-labelledby="mm-title" style="position:relative;overflow:hidden">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow eyebrow--clair">À ne pas confondre</p>
+            <h2 id="mm-title">Master <span class="script">ou</span> Mastère ?</h2>
+            <p class="lead" style="color:rgba(245,240,230,.8)">Une lettre de différence, mais pas la même reconnaissance. Retournez les cartes pour comprendre.</p>
+          </div>
+          <a class="btn btn--clair" href="diplomes.html">Le guide complet des diplômes</a>
+        </div>
+        <div class="versus reveal">
+          <div class="flip flip--master" tabindex="0" role="button" aria-label="Retourner la carte Master">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front">
+                <span class="chip chip--vert" style="align-self:flex-start">Diplôme national</span>
+                <div class="flip__word" style="margin-top:22px">Master</div>
+                <p class="muted" style="margin-top:12px">Délivré par une université, un IAE, ou par une école via un diplôme visé « grade de Master ».</p>
+                <span class="flip__hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6.5 7-2.8 0-4.3-1.3-5.7-3.5L3 13.8a1.5 1.5 0 0 1 2.5-1.6L8 15"/></svg>Cliquez pour retourner</span>
+              </div>
+              <div class="flip__face flip__face--back">
+                <h3>Le Master</h3>
+                <ul data-list="master"></ul>
+              </div>
+            </div>
+          </div>
+          <div class="versus__vs" aria-hidden="true">vs</div>
+          <div class="flip flip--mastere" tabindex="0" role="button" aria-label="Retourner la carte Mastère">
+            <div class="flip__inner">
+              <div class="flip__face flip__face--front">
+                <span class="chip chip--terra" style="align-self:flex-start">Titre RNCP niveau 7</span>
+                <div class="flip__word" style="margin-top:22px">Mast<em>è</em>re</div>
+                <p class="muted" style="margin-top:12px">Délivré par une école privée : un titre professionnel de niveau Bac+5 enregistré au RNCP.</p>
+                <span class="flip__hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6.5 7-2.8 0-4.3-1.3-5.7-3.5L3 13.8a1.5 1.5 0 0 1 2.5-1.6L8 15"/></svg>Cliquez pour retourner</span>
+              </div>
+              <div class="flip__face flip__face--back">
+                <h3>Le Mastère</h3>
+                <ul data-list="mastere"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ Tests & concours ============ -->
+    <section class="section" id="tests" aria-labelledby="tests-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Préparer son admission</p>
+            <h2 id="tests-title">TOEIC, Tage Mage <span class="script">&amp; concours</span></h2>
+            <p class="lead">Beaucoup d'écoles demandent l'un de ces tests, voire les deux. Anticipez-les dès le début de votre troisième année.</p>
+          </div>
+        </div>
+        <div class="types-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="tests-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ Sites officiels ============ -->
+    <section class="section section--parchemin topo-bg" id="sites" aria-labelledby="sites-title">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Boîte à outils</p>
+            <h2 id="sites-title">Les sites officiels <span class="script">à connaître</span></h2>
+            <p class="lead">Les plateformes où l'on candidate, où l'on s'inscrit aux tests et où l'on trouve les informations de référence.</p>
+          </div>
+        </div>
+        <div class="stamps" id="stamps"></div>
+      </div>
+    </section>
+
+    <!-- ============ Carnet ============ -->
+    <section class="section section--tight">
+      <div class="wrap">
+        <div class="cta-band reveal">
+          <div>
+            <h2>Votre <span class="script" style="color:#fff">carnet de bord</span> vous attend</h2>
+            <p>Ajoutez des écoles et des formations avec l'étoile ☆, suivez vos candidatures, prenez des notes et comparez vos favoris.</p>
+          </div>
+          <button class="btn btn--clair" type="button" data-open-carnet>Ouvrir mon carnet</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/map-geo.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script src="assets/js/map.js"></script>
+  <script src="assets/js/home.js"></script>
+</body>
+</html>
