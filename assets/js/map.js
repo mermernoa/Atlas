@@ -324,7 +324,7 @@
       s += `<path d="M0 0L${l}L${tip}z" fill="${col}" fill-opacity="${i % 4 === 0 ? .85 : .5}"/><path d="M0 0L${r}L${tip}z" fill="${col}" fill-opacity="${i % 4 === 0 ? .35 : .2}"/>`;
     }
     s += `<circle r="4" fill="#3d3426"/>`;
-    [["N", 0, -70], ["E", 72, 4], ["S", 0, 78], ["O", -72, 4]].forEach(([t, x, y]) => (s += `<text x="${x}" y="${y}" text-anchor="middle" font-family="Sanchez,serif" font-size="13" fill="${t === "N" ? "#D47745" : "#3d3426"}">${t}</text>`));
+    [["N", 0, -70], ["E", 72, 4], ["S", 0, 78], ["O", -72, 4]].forEach(([t, x, y]) => (s += `<text x="${x}" y="${y}" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="13" fill="${t === "N" ? "#D47745" : "#3d3426"}">${t}</text>`));
     return s;
   }
 

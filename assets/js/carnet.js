@@ -7,7 +7,7 @@
   const STATUS_COLOR = { explorer: "#7197A5", preparer: "#d9a24a", envoyee: "#D47745", admis: "#3f8a5f" };
 
   const CHECK = [
-    ["monmaster", "Créer mon compte sur Mon Master", "Pour les masters universitaires et les IAE"],
+    ["monmaster", "M’inscrire sur la plateforme Mon Master", "Pour les masters universitaires et les IAE"],
     ["toeic", "Passer le TOEIC", "Score sur 990", "toeic"],
     ["tage", "Passer le Tage Mage", "Score sur 600", "tage"],
     ["liste", "Choisir au moins 5 écoles ou formations cibles", "Avec l'étoile ☆ sur la carte ou le catalogue"],
@@ -46,7 +46,7 @@
     $("#ring").innerHTML = `<circle cx="60" cy="60" r="50" fill="none" stroke="rgba(245,240,230,.18)" stroke-width="10"/>
       <circle cx="60" cy="60" r="50" fill="none" stroke="#D47745" stroke-width="10" stroke-linecap="round" stroke-dasharray="${(C * pct).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 60 60)" style="transition:stroke-dasharray .8s var(--ease)"/>
       <text x="60" y="58" text-anchor="middle" font-family="Archivo, sans-serif" font-weight="900" font-size="26" fill="#F5F0E6">${Math.round(pct * 100)}%</text>
-      <text x="60" y="78" text-anchor="middle" font-family="Sanchez, serif" font-size="10" fill="rgba(245,240,230,.75)">checklist</text>`;
+      <text x="60" y="78" text-anchor="middle" font-family="DM Sans, sans-serif" font-size="10" fill="rgba(245,240,230,.75)">checklist</text>`;
   }
 
   /* ---------- Favoris ---------- */

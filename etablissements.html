@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Annuaire des établissements — ATLAS</title>
+  <meta name="description" content="Écoles de commerce, écoles de communication, IAE et universités accessibles après un BUT TC, par type et par localisation.">
+  <meta name="theme-color" content="#244536">
+  <link rel="icon" href="assets/img/logo-atlas.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/atlas.css">
+</head>
+<body data-page="explorer">
+  <div id="site-header"></div>
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>Explorer</span><span>Annuaire</span></nav>
+        <h1>L'annuaire <span class="script">des établissements</span></h1>
+        <p class="lead" id="lead"></p>
+      </div>
+      <div class="hero__edge" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c120-18 240 14 360 6s240-30 360-20 240 34 360 26 240-24 360-18v32H0z" fill="currentColor"/></svg></div>
+    </section>
+    <section class="section section--tight" style="padding-top:36px">
+      <div class="wrap">
+        <div class="dir-tools">
+          <div class="dir-row" role="group" aria-label="Localisation" id="zones"></div>
+          <div class="dir-row" role="group" aria-label="Type d'établissement" id="types"></div>
+          <form class="search" id="dir-search" role="search" style="max-width:420px;padding:4px 4px 4px 20px;box-shadow:inset 0 0 0 1.5px #d9c9a6">
+            <label class="sr-only" for="dir-q">Rechercher un établissement</label>
+            <input id="dir-q" type="search" placeholder="Nom, ville…" autocomplete="off">
+            <button class="search__btn" type="submit" aria-label="Rechercher" style="width:42px;height:42px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg></button>
+          </form>
+        </div>
+        <p class="catalog__count" id="count" aria-live="polite"></p>
+        <div class="dir-grid" id="grid" data-accordion></div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+  (function () {
+    var A = window.ATLAS, D = A.D, $ = A.$, esc = A.esc;
+    var p = A.params;
+    var state = { zone: p.get("zone") || "france", type: p.get("type") || "", q: p.get("q") || "" };
+    if (!A.ZONES.some(function (z) { return z.id === state.zone; })) state.zone = "france";
+    $("#lead").textContent = D.ecoles.length + " établissements accessibles après un BUT TC, avec leurs campus, leurs formations et leurs liens officiels.";
+    $("#dir-q").value = state.q;
+    function chips() {
+      $("#zones").innerHTML = A.ZONES.map(function (z) {
+        var n = D.ecoles.filter(function (e) { return A.inZone(e, z.id); }).length;
+        return '<button type="button" class="filter-chip" data-zone="' + z.id + '" aria-pressed="' + (state.zone === z.id) + '">' + z.label + ' <span class="n">' + n + '</span></button>';
+      }).join("");
+      $("#types").innerHTML = '<button type="button" class="filter-chip" data-type="" aria-pressed="' + (!state.type) + '">Tous les types</button>' + Object.keys(A.TYPE_META).map(function (k) {
+        return '<button type="button" class="filter-chip" data-type="' + k + '" aria-pressed="' + (state.type === k) + '"><span class="dot" style="--c:' + A.TYPE_META[k].color + '">' + A.icon(A.TYPE_META[k].icon) + '</span>' + A.TYPE_META[k].pluriel + '</button>';
+      }).join("");
+    }
+    function render() {
+      var q = A.fold(state.q);
+      var list = D.ecoles.filter(function (e) {
+        if (!A.inZone(e, state.zone)) return false;
+        if (state.type && e.type !== state.type) return false;
+        if (q && A.fold(e.nom + " " + e.court + " " + A.villesLabel(e, 20)).indexOf(q) < 0) return false;
+        return true;
+      }).sort(function (a, b) { return a.nom.localeCompare(b.nom, "fr"); });
+      $("#count").innerHTML = "<strong>" + list.length + "</strong> " + (list.length > 1 ? "établissements" : "établissement");
+      var zoneId = state.zone === "amiens" ? "amiens" : null;
+      $("#grid").innerHTML = list.length ? list.map(function (e) { return A.schoolCard(e, { ville: zoneId }); }).join("") : '<div class="empty-state">Aucun établissement ne correspond. Essayez une autre zone ou un autre type.</div>';
+      var u = new URLSearchParams();
+      if (state.zone !== "france") u.set("zone", state.zone);
+      if (state.type) u.set("type", state.type);
+      if (state.q) u.set("q", state.q);
+      history.replaceState(null, "", u.toString() ? "?" + u : location.pathname);
+      A.refreshFavs();
+    }
+    document.addEventListener("click", function (e) {
+      var z = e.target.closest("[data-zone]"); if (z) { state.zone = z.dataset.zone; chips(); render(); }
+      var t = e.target.closest("#types [data-type]"); if (t) { state.type = t.dataset.type; chips(); render(); }
+    });
+    $("#dir-q").addEventListener("input", function (e) { state.q = e.target.value.trim(); render(); });
+    $("#dir-search").addEventListener("submit", function (e) { e.preventDefault(); });
+    chips(); render();
+  })();
+  </script>
+</body>
+</html>

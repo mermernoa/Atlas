@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ressources utiles — ATLAS</title>
+  <meta name="description" content="Les sites officiels pour candidater, s'inscrire aux tests et aux concours, s'orienter et préparer les entretiens après un BUT TC.">
+  <meta name="theme-color" content="#244536">
+  <link rel="icon" href="assets/img/logo-atlas.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/atlas.css">
+</head>
+<body data-page="preparer">
+  <div id="site-header"></div>
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>Préparer sa candidature</span><span>Ressources</span></nav>
+        <h1>La boîte à outils <span class="script">du candidat</span></h1>
+        <p class="lead">Les plateformes officielles où l'on candidate, où l'on s'inscrit aux tests et aux concours, et où l'on trouve l'information de référence.</p>
+      </div>
+      <div class="hero__edge" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c120-18 240 14 360 6s240-30 360-20 240 34 360 26 240-24 360-18v32H0z" fill="currentColor"/></svg></div>
+    </section>
+    <section class="section" style="padding-top:48px">
+      <div class="wrap" id="groups"></div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+  (function () {
+    var A = window.ATLAS, esc = A.esc, icon = A.icon;
+    var G = [
+      ["Plateformes de candidature", [
+        ["Mon Master", "https://www.monmaster.gouv.fr/", "Candidater en master à l'université et en IAE.", "graduation"],
+        ["ECRICOME", "https://www.ecricome.org/", "Concours Tremplin Bac+3 : EM Strasbourg, KEDGE, NEOMA.", "award"],
+        ["Concours Passerelle", "https://grande-ecole.passerelle-esc.com/", "Admissions parallèles en Programme Grande École.", "route"],
+      ]],
+      ["Tests", [
+        ["TAGE MAGE", "https://www.tagemage.fr/", "Inscription, sessions et entraînement officiel.", "puzzle"],
+        ["TOEIC — ETS Global", "https://www.etsglobal.org/fr/fr", "Inscription au TOEIC Listening & Reading.", "language"],
+        ["Score IAE Message", "https://www.iae-message.fr/", "Le test demandé par de nombreux IAE.", "file"],
+      ]],
+      ["S'orienter", [
+        ["ONISEP", "https://www.onisep.fr/", "Fiches métiers, formations et diplômes.", "book"],
+        ["IAE France", "https://www.iae-france.fr/", "Le catalogue des masters des IAE.", "columns"],
+        ["France Compétences", "https://www.francecompetences.fr/", "Le répertoire RNCP et le niveau officiel des titres.", "award"],
+        ["La bonne alternance", "https://labonnealternance.apprentissage.beta.gouv.fr/", "Offres et entreprises qui recrutent en alternance.", "briefcase"],
+        ["Portail de l'alternance", "https://www.alternance.emploi.gouv.fr/", "Contrats, rémunération, simulateur officiel.", "briefcase"],
+      ]],
+      ["Fonction publique", [
+        ["Choisir le service public", "https://choisirleservicepublic.gouv.fr/", "Offres d'emploi et concours des trois fonctions publiques.", "columns"],
+        ["fonction-publique.gouv.fr", "https://www.fonction-publique.gouv.fr/", "Catégories, conditions d'accès, équivalences.", "info"],
+        ["Devenir enseignant", "https://www.devenirenseignant.gouv.fr/", "Le CRPE et la formation des enseignants.", "graduation"],
+        ["CNFPT", "https://www.cnfpt.fr/", "Métiers et concours de la fonction publique territoriale.", "map"],
+      ]],
+    ];
+    document.getElementById("groups").innerHTML = G.map(function (g) {
+      return '<div style="margin-bottom:44px"><h2 style="font-size:clamp(1.5rem,2.6vw,2rem);margin-bottom:16px">' + g[0] + '</h2><div class="stamps">' + g[1].map(function (s) {
+        return '<a class="stamp" href="' + s[1] + '" target="_blank" rel="noopener"><div class="stamp__in"><div class="stamp__top"><span class="stamp__ico">' + icon(s[3]) + "</span><h3>" + esc(s[0]) + "</h3></div><p>" + esc(s[2]) + '</p><span class="stamp__url">' + icon("external") + esc(new URL(s[1]).hostname.replace(/^www\./, "")) + "</span></div></a>";
+      }).join("") + "</div></div>";
+    }).join("") + '<div class="callout"><strong>Préparer les entretiens.</strong> Relisez la page <a href="admissions.html">Comprendre les admissions</a> et utilisez l\'onglet « Mon parcours » de votre carnet pour suivre chaque candidature.</div>';
+  })();
+  </script>
+</body>
+</html>

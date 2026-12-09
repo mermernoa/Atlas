@@ -46,7 +46,7 @@
       ring += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="#F5F0E6" stroke-opacity="${d % 30 === 0 ? .8 : .45}" stroke-width="${d % 30 === 0 ? 1.6 : 1}"/>`;
       if (d % 30 === 0 && d % 90 !== 0) {
         const [tx, ty] = pt(198, d);
-        ring += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#F5F0E6" fill-opacity=".55" font-size="11" font-family="Sanchez, serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(${d} ${tx.toFixed(1)} ${ty.toFixed(1)})">${d}°</text>`;
+        ring += `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" fill="#F5F0E6" fill-opacity=".55" font-size="11" font-family="DM Sans, sans-serif" text-anchor="middle" dominant-baseline="middle" transform="rotate(${d} ${tx.toFixed(1)} ${ty.toFixed(1)})">${d}°</text>`;
       }
     }
     let rose = `<circle cx="250" cy="250" r="186" fill="rgba(245,240,230,.035)" stroke="#F5F0E6" stroke-opacity=".25"/>
@@ -69,10 +69,10 @@
     const needle = `<g class="compass__needle">
         <path d="M250 96 266 250H234z" fill="#D47745"/><path d="M250 96 250 250H234z" fill="#E9925F"/>
         <path d="M250 404 266 250H234z" fill="#E9E1D0"/><path d="M250 404 250 250H234z" fill="#F5F0E6"/>
-        <circle cx="250" cy="250" r="30" fill="#244536" stroke="#C79B52" stroke-width="3"/>
-        <g transform="translate(229 229) scale(.21)">${A.logoMark({ a: "#F5F0E6", ring: "#D47745" }).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g>
+        <circle cx="250" cy="250" r="50" fill="#244536" stroke="#C79B52" stroke-width="3.5"/>
+        <g transform="translate(211 210) scale(.39)">${A.logoMark({ a: "#F5F0E6", ring: "#D47745" }).replace(/^<svg[^>]*>|<\/svg>$/g, "")}</g>
       </g>`;
-    const shadow = `<g class="compass__needle compass__needle--shadow" opacity=".28"><path d="M250 96 266 250 250 404 234 250z" fill="#0b1712"/><circle cx="250" cy="250" r="30" fill="#0b1712"/></g>`;
+    const shadow = `<g class="compass__needle compass__needle--shadow" opacity=".28"><path d="M250 96 266 250 250 404 234 250z" fill="#0b1712"/><circle cx="250" cy="250" r="50" fill="#0b1712"/></g>`;
     svg.innerHTML = `<g class="compass__rose">${ring}</g>${rose}<g transform="translate(7 11)">${shadow}</g>${needle}`;
     return $$(".compass__needle", svg);
   }
@@ -203,11 +203,39 @@
       </div>
     </a>`).join("");
 
+
+  /* ---------- Explorer par secteur ---------- */
+  const sectorGrid = $("#sector-grid");
+  if (sectorGrid) {
+    const order = ["marketing", "commerce", "communication", "international", "management", "finance", "data", "luxe", "supply", "rh"];
+    sectorGrid.innerHTML = order.map((d) => {
+      const n = D.formations.filter((f) => f.domaines.includes(d)).length;
+      return `<a class="sector dom dom--${d}" href="formations.html?domaines=${d}">
+        <span class="sector__ico">${icon(A.DOM_ICON[d])}</span>
+        <strong>${esc(D.domaines[d].label)}</strong>
+        <span class="sector__n">${plural(n, "formation", "formations")}</span>
+      </a>`;
+    }).join("");
+  }
+
+  /* ---------- Explorer par localisation ---------- */
+  const locList = $("#loc-list");
+  if (locList) {
+    locList.innerHTML = A.ZONES.map((z) => {
+      const ne = D.ecoles.filter((e) => A.inZone(e, z.id)).length;
+      return `<a class="loc" href="etablissements.html?zone=${z.id}"><strong>${esc(z.label)}</strong><span>${plural(ne, "établissement", "établissements")}</span></a>`;
+    }).join("");
+  }
+
   A.reveal();
   A.refreshFavs();
 
   /* ---------- Popup des dates (première visite) ---------- */
   let auto = true;
   try { auto = !sessionStorage.getItem("atlas.dates.seen") && !localStorage.getItem("atlas.dates.hide"); } catch (_) { /* */ }
-  if (auto && !A.params.has("ville")) setTimeout(() => A.openDates(), 1800);
+  const scheduleDates = () => setTimeout(() => A.openDates(), 1200);
+  if (auto && !A.params.has("ville")) {
+    if (A.consent.given()) scheduleDates();
+    else document.addEventListener("atlas:consent", scheduleDates, { once: true });
+  }
 })();

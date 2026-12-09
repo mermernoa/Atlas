@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calendrier des concours et candidatures 2027 — ATLAS</title>
+  <meta name="description" content="Les échéances de la session 2027 : concours ECRICOME, Passerelle, admissions sur titre, Mon Master, tests et journées portes ouvertes.">
+  <meta name="theme-color" content="#244536">
+  <link rel="icon" href="assets/img/logo-atlas.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/dmsans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/atlas.css">
+  <style>
+    .cal-month { margin-bottom: 34px; }
+    .cal-month h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 12px; text-transform: none; }
+    .cal-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+    .cal-list li { display: grid; grid-template-columns: 96px 1fr auto; gap: 18px; align-items: center; padding: 14px 18px; border-radius: 16px; background: #fff; border: 1px solid var(--ligne); }
+    .cal-list li.is-past { opacity: .5; }
+    .cal-list .tl-body strong { font-size: 1.02rem; }
+    .cal-cat { font-size: .78rem; font-weight: 600; color: var(--terracotta-fonce); display: block; margin-bottom: 2px; }
+    @media (max-width: 640px) { .cal-list li { grid-template-columns: 70px 1fr; } .cal-list .tl-tag { grid-column: 2; justify-self: start; } }
+  </style>
+</head>
+<body data-page="preparer">
+  <div id="site-header"></div>
+  <main id="contenu">
+    <section class="page-hero">
+      <div class="wrap">
+        <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span>Préparer sa candidature</span><span>Calendrier</span></nav>
+        <h1>Le calendrier <span class="script">de la session 2027</span></h1>
+        <p class="lead">Concours, plateformes de candidature et tests : toutes les échéances pour une rentrée en septembre 2027, mois par mois.</p>
+      </div>
+      <div class="hero__edge" aria-hidden="true"><svg viewBox="0 0 1440 60" preserveAspectRatio="none"><path d="M0 34c120-18 240 14 360 6s240-30 360-20 240 34 360 26 240-24 360-18v32H0z" fill="currentColor"/></svg></div>
+    </section>
+    <section class="section" style="padding-top:48px">
+      <div class="wrap" style="max-width:900px">
+        <div class="letter__filters" id="cats" style="margin-bottom:26px"></div>
+        <div id="cal"></div>
+        <div class="callout"><strong>Tests en continu.</strong> Le TAGE MAGE et le TOEIC sont organisés toute l'année : inscrivez-vous sur <a href="https://www.tagemage.fr/" target="_blank" rel="noopener">tagemage.fr</a> et <a href="https://www.etsglobal.org/fr/fr" target="_blank" rel="noopener">etsglobal.org</a> en visant une session au moins deux mois avant vos candidatures.</div>
+        <div class="callout callout--vert"><strong>Journées portes ouvertes.</strong> Chaque établissement publie ses dates sur son site. Retrouvez les liens officiels dans <a href="etablissements.html">l'annuaire des établissements</a> et notez vos visites dans l'onglet « Mon parcours » de votre carnet.</div>
+        <p class="muted" style="font-size:.86rem">Dates publiées par les organisateurs pour la session 2027. Les dates exactes de Mon Master sont fixées par le ministère au début de l'année 2027.</p>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="assets/js/data.js"></script>
+  <script src="assets/js/app.js"></script>
+  <script>
+  (function () {
+    var A = window.ATLAS, esc = A.esc, cat = "Tous";
+    var MOIS = ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"];
+    var cats = ["Tous", "ECRICOME", "Passerelle", "AST", "Mon Master"];
+    function render() {
+      document.getElementById("cats").innerHTML = cats.map(function (c) { return '<button type="button" class="filter-chip" data-c="' + c + '" aria-pressed="' + (c === cat) + '">' + c + "</button>"; }).join("");
+      var groups = {};
+      A.DATES.filter(function (d) { return cat === "Tous" || d.cat === cat; }).forEach(function (d) {
+        var k = d.d.slice(0, 7); (groups[k] = groups[k] || []).push(d);
+      });
+      document.getElementById("cal").innerHTML = Object.keys(groups).sort().map(function (k) {
+        var y = k.slice(0, 4), m = +k.slice(5, 7) - 1;
+        return '<div class="cal-month"><h2>' + MOIS[m] + " " + y + '</h2><ul class="cal-list">' + groups[k].map(function (it) {
+          var r = A.relTag(it);
+          return '<li class="' + (r.past ? "is-past" : "") + '"><div class="tl-date">' + A.dateLabel(it) + '</div><div class="tl-body"><span class="cal-cat">' + esc(it.cat) + "</span><strong>" + esc(it.t) + "</strong>" + (it.info ? "<small>" + esc(it.info) + "</small>" : "") + (it.url ? ' <small><a href="' + it.url + '" target="_blank" rel="noopener">Site officiel</a></small>' : "") + '</div><span class="tl-tag ' + r.cls + '">' + (it.approx ? "≈ " : "") + r.txt + "</span></li>";
+        }).join("") + "</ul></div>";
+      }).join("");
+    }
+    document.addEventListener("click", function (e) { var b = e.target.closest("[data-c]"); if (b) { cat = b.dataset.c; render(); } });
+    render();
+  })();
+  </script>
+</body>
+</html>

@@ -38,6 +38,17 @@
   };
   A.TYPE_META = TYPE_META;
 
+  /* Zones géographiques (exploration par localisation) */
+  const ZONES = [
+    { id: "amiens", label: "Amiens", test: (v) => v === "amiens" },
+    { id: "hdf", label: "Hauts-de-France", test: (v) => D.villes[v] && D.villes[v].region === "Hauts-de-France" },
+    { id: "idf", label: "Île-de-France", test: (v) => D.villes[v] && D.villes[v].region === "Île-de-France" },
+    { id: "autres", label: "Autres régions", test: (v) => D.villes[v] && !["Hauts-de-France", "Île-de-France"].includes(D.villes[v].region) },
+    { id: "france", label: "Toute la France", test: () => true },
+  ];
+  A.ZONES = ZONES;
+  A.inZone = (item, zoneId) => { const z = ZONES.find((x) => x.id === zoneId); return !z || (item.villes || []).some(z.test); };
+
   /* ---------------------------------------------------------------------
      Icônes
      --------------------------------------------------------------------- */
@@ -129,7 +140,7 @@
      --------------------------------------------------------------------- */
   const KEY = "atlas.carnet.v1";
   const Carnet = {
-    state: { ecoles: {}, formations: {}, profil: { prenom: "" }, checklist: {}, scores: {}, notes: "" },
+    state: { ecoles: {}, formations: {}, profil: { prenom: "" }, checklist: {}, scores: {}, notes: "", compare: [], recherches: [] },
     listeners: [],
     load() {
       try {
@@ -264,7 +275,7 @@
           <div class="fact"><small>Campus</small><strong>${esc(villesLabel(e))}</strong></div>
         </div>
         <ul class="mini-list">
-          ${fs.slice(0, 4).map((f) => `<li class="dom dom--${f.domaines[0]}"><span class="dom-ico">${icon(DOM_ICON[f.domaines[0]])}</span><a href="formations.html?ecole=${e.id}&amp;open=${f.id}">${esc(f.titre)}</a>${altChip(f.alternance.statut, { oui: "Alternance", parcours: "Selon parcours", non: "Temps plein" }[f.alternance.statut])}</li>`).join("")}
+          ${fs.slice(0, 4).map((f) => `<li class="dom dom--${f.domaines[0]}"><span class="dom-ico">${icon(DOM_ICON[f.domaines[0]])}</span><a href="formation.html?id=${f.id}">${esc(f.titre)}</a>${altChip(f.alternance.statut, { oui: "Alternance", parcours: "Selon parcours", non: "Temps plein" }[f.alternance.statut])}</li>`).join("")}
           ${fs.length > 4 ? `<li style="grid-template-columns:1fr;background:transparent;border-style:dashed"><a href="formations.html?ecole=${e.id}">+ ${plural(fs.length - 4, "autre formation", "autres formations")} →</a></li>` : ""}
         </ul>
         <div class="actions">
@@ -312,7 +323,8 @@
           <div class="detail detail--wide"><h4>${icon("compass")}Domaines</h4><p style="display:flex;flex-wrap:wrap;gap:6px">${f.domaines.map(domChip).join("")}</p></div>
         </div>
         <div class="actions">
-          ${showSchool ? `<a class="btn btn--small" href="ecole.html?id=${e.id}">Fiche ${esc(e.court)} ${icon("arrow")}</a>` : ""}
+          <a class="btn btn--small" href="formation.html?id=${f.id}">Fiche complète de la formation</a>
+          ${showSchool ? `<a class="btn btn--small btn--ghost" href="ecole.html?id=${e.id}">Fiche ${esc(e.court)}</a>` : ""}
           ${links}
         </div>
       </div></div></div>
@@ -411,38 +423,52 @@
   /* ---------------------------------------------------------------------
      En-tête et pied de page
      --------------------------------------------------------------------- */
+  const MENUS = [
+    { id: "comprendre", label: "Comprendre", items: [
+      ["apres-but-tc.html", "route", "Après le BUT TC", "Toutes les voies possibles avec un Bac+3"],
+      ["fonction-publique.html", "columns", "Concours & fonction publique", "Devenir professeur, attaché, inspecteur…"],
+      ["diplomes.html", "award", "Comprendre les diplômes", "Master, PGE, MSc, mastère, titre RNCP"],
+      ["admissions.html", "file", "Comprendre les admissions", "Dossier, entretiens, concours, tests"],
+      ["alternance.html", "briefcase", "Initial ou alternance ?", "Rythme, rémunération, financement"],
+    ] },
+    { id: "explorer", label: "Explorer", items: [
+      ["formations.html", "compass", "Catalogue des formations", "Recherche et filtres par secteur, ville, diplôme"],
+      ["formations.html?type=commerce", "cap", "Écoles de commerce", ""],
+      ["formations.html?type=communication", "megaphone", "Écoles de communication", ""],
+      ["formations.html?type=iae", "columns", "IAE et universités", ""],
+      ["index.html#carte", "map", "Carte interactive", "Les établissements ville par ville"],
+      ["etablissements.html", "book", "Annuaire des établissements", "Par type et par localisation"],
+      ["classements.html", "award", "Classements", "Palmarès, sources et méthodes"],
+      ["liste.html", "file", "Liste complète des formations", "Toutes les formations sur une page"],
+    ] },
+    { id: "preparer", label: "Préparer sa candidature", items: [
+      ["concours.html", "flag", "Concours", "Écoles et fonction publique"],
+      ["tests.html", "language", "TAGE MAGE & TOEIC", "Format, scores, préparation"],
+      ["calendrier.html", "calendar", "Calendrier et échéances", "Les dates de la session 2027"],
+      ["ressources.html", "link", "Ressources utiles", "Plateformes et sites officiels"],
+    ] },
+  ];
+  A.MENUS = MENUS;
+
   function renderHeader() {
     const page = document.body.dataset.page || "";
     const cur = (p) => (p === page ? ' aria-current="page"' : "");
-    const typeLinks = Object.entries(TYPE_META).map(([k, m]) => {
-      const n = D.ecoles.filter((e) => e.type === k).length;
-      const nf = D.formations.filter((f) => ecoles.get(f.ecole).type === k).length;
-      return `<a href="formations.html?type=${k}"><span class="ico" style="background:${m.color}">${icon(m.icon)}</span><strong>${m.pluriel}</strong><small>${plural(n, "établissement", "établissements")} · ${plural(nf, "formation", "formations")}</small></a>`;
-    }).join("");
+    const menu = (m) => `
+          <div class="nav__item" data-dropdown>
+            <button class="nav__link" type="button" aria-expanded="false"${cur(m.id)}>${m.label} ${icon("chevron")}</button>
+            <div class="nav__menu">${m.items.map(([href, ico, t, sub]) => `<a href="${href}"><span class="ico">${icon(ico)}</span><strong>${t}</strong>${sub ? `<small>${sub}</small>` : ""}</a>`).join("")}</div>
+          </div>`;
     const html = `
     <a class="skip-link" href="#contenu">Aller au contenu</a>
     <header class="site-header">
       <div class="wrap">
-        <a class="brand" href="index.html" aria-label="ATLAS — accueil">
-          ${logoMark({ cls: "brand__mark" })}
+        <a class="brand" href="index.html" aria-label="ATLAS, accueil">
+          ${logoMark({ cls: "brand__mark", a: "#F5F0E6" })}
           <span class="brand__text"><span class="brand__name">ATLAS</span><span class="brand__tag">Orientation · Exploration · Avenir</span></span>
         </a>
         <nav class="nav" id="nav" aria-label="Navigation principale">
-          <div class="nav__item"><a class="nav__link" href="index.html#carte"${cur("accueil")}>Explorer</a></div>
-          <div class="nav__item" data-dropdown>
-            <button class="nav__link" type="button" aria-expanded="false"${cur("formations")}>Formations ${icon("chevron")}</button>
-            <div class="nav__menu">${typeLinks}<hr><a href="formations.html"><span class="ico" style="background:var(--terracotta)">${icon("compass")}</span><strong>Toutes les formations</strong><small>Recherche par domaine, ville, alternance…</small></a></div>
-          </div>
-          <div class="nav__item" data-dropdown>
-            <button class="nav__link" type="button" aria-expanded="false"${cur("comprendre")}>Comprendre ${icon("chevron")}</button>
-            <div class="nav__menu">
-              <a href="diplomes.html"><span class="ico">${icon("award")}</span><strong>Master, Mastère &amp; RNCP 7</strong><small>Ce qui change vraiment entre les diplômes</small></a>
-              <a href="tests.html"><span class="ico" style="background:var(--ardoise)">${icon("language")}</span><strong>TOEIC &amp; Tage Mage</strong><small>Les tests demandés par les écoles</small></a>
-              <a href="#" data-open-dates><span class="ico" style="background:var(--terracotta)">${icon("calendar")}</span><strong>Dates des concours</strong><small>ECRICOME, Passerelle, AST, Mon Master</small></a>
-              <a href="index.html#sites"><span class="ico" style="background:var(--cuir)">${icon("link")}</span><strong>Sites officiels</strong><small>Mon Master, Tage Mage, TOEIC…</small></a>
-            </div>
-          </div>
-          <div class="nav__item"><a class="nav__link" href="index.html#top20">Top 20</a></div>
+          ${MENUS.map(menu).join("")}
+          <div class="nav__item"><a class="nav__link nav__link--quiz" href="questionnaire.html"${cur("questionnaire")}>Trouver ma voie</a></div>
         </nav>
         <div class="header-actions">
           <button class="icon-btn" type="button" data-open-search aria-label="Rechercher">${icon("search")}</button>
@@ -462,14 +488,13 @@
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
 
-    // Menus déroulants
     $$("[data-dropdown]").forEach((item) => {
       const btn = $("button", item);
       const set = (open) => { item.classList.toggle("is-open", open); btn.setAttribute("aria-expanded", String(open)); };
       btn.addEventListener("click", (e) => { e.stopPropagation(); const open = !item.classList.contains("is-open"); $$("[data-dropdown]").forEach((o) => o !== item && o.classList.remove("is-open")); set(open); });
-      if (matchMedia("(hover: hover) and (min-width: 1081px)").matches) {
+      if (matchMedia("(hover: hover) and (min-width: 1181px)").matches) {
         let t;
-        item.addEventListener("mouseenter", () => { clearTimeout(t); set(true); });
+        item.addEventListener("mouseenter", () => { clearTimeout(t); $$("[data-dropdown]").forEach((o) => o !== item && o.classList.remove("is-open")); set(true); });
         item.addEventListener("mouseleave", () => { t = setTimeout(() => set(false), 180); });
       }
     });
@@ -487,31 +512,24 @@
   function renderFooter() {
     const slot = $("#site-footer");
     if (!slot) return;
+    const col = (m) => `<div><h3>${m.label}</h3><ul>${m.items.filter((i) => !i[0].includes("?type=")).map(([href, , t]) => `<li><a href="${href}">${t}</a></li>`).join("")}</ul></div>`;
     slot.outerHTML = `
     <footer class="site-footer">
       <img class="site-footer__mountains" src="assets/img/decor/montagnes-hero.svg" alt="" aria-hidden="true">
       <div class="wrap site-footer__grid">
         <div>
           <a class="brand" href="index.html">${logoMark({ cls: "brand__mark", a: "#F5F0E6" })}<span class="brand__text"><span class="brand__name">ATLAS</span><span class="brand__tag">Orientation · Exploration · Avenir</span></span></a>
-          <p class="site-footer__about">Le carnet de route des étudiants de BUT Techniques de commercialisation : masters, Programmes Grande École, MSc et mastères réunis au même endroit.</p>
+          <p class="site-footer__about">Le carnet de route des étudiants de BUT Techniques de commercialisation : masters, Programmes Grande École, MSc, mastères et concours, réunis au même endroit.</p>
+          <ul class="site-footer__meta">
+            <li><a href="questionnaire.html">Trouver ma voie</a></li>
+            <li><a href="#" data-open-carnet>Mon carnet d'exploration</a></li>
+            <li><a href="sources.html">Le projet et les sources</a></li>
+            <li><a href="mentions-legales.html">Mentions légales</a></li>
+            <li><button type="button" class="linkish" data-open-cookies>Gérer les cookies</button></li>
+          </ul>
           <p class="site-footer__copy">© ${new Date().getFullYear()} ATLAS</p>
         </div>
-        <div><h3>Explorer</h3><ul>
-          <li><a href="index.html#carte">La carte des écoles</a></li>
-          <li><a href="formations.html">Toutes les formations</a></li>
-          <li><a href="index.html#top20">Top 20 des écoles de commerce</a></li>
-          <li><a href="#" data-open-carnet>Mon carnet</a></li>
-        </ul></div>
-        <div><h3>Formations</h3><ul>
-          ${Object.entries(TYPE_META).map(([k, m]) => `<li><a href="formations.html?type=${k}">${m.pluriel}</a></li>`).join("")}
-        </ul></div>
-        <div><h3>Comprendre</h3><ul>
-          <li><a href="diplomes.html">Master, Mastère &amp; RNCP 7</a></li>
-          <li><a href="tests.html">TOEIC &amp; Tage Mage</a></li>
-          <li><a href="#" data-open-dates>Dates des concours</a></li>
-          <li><a href="index.html#sites">Sites officiels</a></li>
-          <li><a href="mentions-legales.html">Mentions légales</a></li>
-        </ul></div>
+        ${MENUS.map(col).join("")}
       </div>
     </footer>`;
   }
@@ -572,7 +590,7 @@
     let html = "";
     const group = (title, arr, n, fn) => { if (arr.length) html += `<div class="suggest__group">${title}</div>` + arr.slice(0, n).map((x) => fn(x.it)).join(""); };
     group("Écoles", res.ecole, 5, (it) => `<a class="suggest__item" href="ecole.html?id=${it.e.id}">${logoBox(it.e)}<span>${hl(it.e.nom, tokens)}<small>${TYPE_META[it.e.type].label} · ${esc(villesLabel(it.e))}</small></span></a>`);
-    group("Formations", res.formation, 6, (it) => `<a class="suggest__item" href="formations.html?q=${encodeURIComponent(q)}&amp;open=${it.f.id}">${logoBox(it.e)}<span>${hl(it.f.titre, tokens)}<small>${esc(it.e.court)} · ${esc(it.f.lieu)}</small></span></a>`);
+    group("Formations", res.formation, 6, (it) => `<a class="suggest__item" href="formation.html?id=${it.f.id}" data-search-q="${esc(q)}">${logoBox(it.e)}<span>${hl(it.f.titre, tokens)}<small>${esc(it.e.court)} · ${esc(it.f.lieu)}</small></span></a>`);
     group("Villes", res.ville, 3, (it) => `<a class="suggest__item" href="index.html?ville=${it.id}#carte"><span class="logo-box logo-box--mono" style="--c:var(--terracotta)">${icon("pin")}</span><span>${hl(it.v.nom, tokens)}<small>${esc(it.v.region)}</small></span></a>`);
     group("Guides", res.page, 3, (it) => `<a class="suggest__item" href="${it.p.url}" ${it.p.url === "#dates" ? "data-open-dates" : ""}><span class="logo-box logo-box--mono" style="--c:var(--ardoise)">${icon(it.p.ico)}</span><span>${hl(it.p.t, tokens)}</span></a>`);
     const total = res.ecole.length + res.formation.length;
@@ -610,6 +628,7 @@
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const q = input.value.trim();
+      if (q) Carnet.addSearch(q);
       location.href = q ? `formations.html?q=${encodeURIComponent(q)}` : "formations.html";
     });
     if (!overlay) document.addEventListener("click", (e) => { if (!form.contains(e.target)) box.classList.remove("is-open"); });
@@ -784,16 +803,57 @@
   }
 
   /* ---------------------------------------------------------------------
-     Carnet d'exploration (livre en cuir qui s'ouvre)
+     Carnet d'exploration (livre en cuir qui s'ouvre, avec intercalaires)
      --------------------------------------------------------------------- */
-  let bookActive = null;
-  function bookItems() {
-    const out = [];
-    Object.entries(Carnet.state.ecoles).sort((a, b) => a[1].ajoute - b[1].ajoute).forEach(([id, v]) => { const e = ecoles.get(id); if (e) out.push({ kind: "ecole", id, v, e, name: e.court, sub: villesLabel(e, 2) }); });
-    Object.entries(Carnet.state.formations).sort((a, b) => a[1].ajoute - b[1].ajoute).forEach(([id, v]) => { const f = formations.get(id); if (f) { const e = ecoles.get(f.ecole); out.push({ kind: "formation", id, v, f, e, name: f.titre, sub: e.court }); } });
-    return out;
+  const CHECKLIST = [
+    ["monmaster", "M’inscrire sur la plateforme Mon Master", "Pour les masters universitaires et les IAE"],
+    ["toeic", "Passer le TOEIC", "Score sur 990", "toeic"],
+    ["tage", "Passer le TAGE MAGE", "Score sur 600", "tage"],
+    ["liste", "Choisir au moins 5 écoles ou formations cibles", "Avec l'étoile sur la carte ou le catalogue"],
+    ["cv", "Mettre à jour mon CV", "Stages, alternance, projets du BUT"],
+    ["lettre", "Rédiger une lettre de motivation type", "À adapter à chaque formation"],
+    ["concours", "M'inscrire aux concours", "ECRICOME, Passerelle, admissions sur titre…"],
+    ["jpo", "Aller à des journées portes ouvertes", "En présentiel ou en ligne"],
+    ["oraux", "Préparer les entretiens de motivation", "Projet professionnel, motivations, anglais"],
+    ["alternance", "Trouver une entreprise pour l'alternance", "Si vous visez un cursus en alternance"],
+  ];
+  A.CHECKLIST = CHECKLIST;
+
+  const BOOK_TABS = [
+    ["formations", "compass", "Mes formations"],
+    ["ecoles", "cap", "Mes établissements"],
+    ["comparaisons", "columns", "Mes comparaisons"],
+    ["notes", "notebook", "Mes notes"],
+    ["parcours", "route", "Mon parcours"],
+  ];
+  let bookTab = "formations";
+  let bookActive = { formations: null, ecoles: null };
+
+  Carnet.addSearch = function (q) {
+    q = String(q || "").trim();
+    if (q.length < 2) return;
+    const list = (this.state.recherches || []).filter((x) => x.toLowerCase() !== q.toLowerCase());
+    list.unshift(q);
+    this.state.recherches = list.slice(0, 8);
+    this.save();
+  };
+
+  function bookItems(kind) {
+    if (kind === "ecoles") {
+      return Object.entries(Carnet.state.ecoles).sort((a, b) => a[1].ajoute - b[1].ajoute)
+        .map(([id, v]) => ({ kind: "ecole", id, v, e: ecoles.get(id) })).filter((x) => x.e)
+        .map((x) => Object.assign(x, { name: x.e.nom, sub: villesLabel(x.e, 2) }));
+    }
+    return Object.entries(Carnet.state.formations).sort((a, b) => a[1].ajoute - b[1].ajoute)
+      .map(([id, v]) => ({ kind: "formation", id, v, f: formations.get(id) })).filter((x) => x.f)
+      .map((x) => Object.assign(x, { e: ecoles.get(x.f.ecole), name: x.f.titre, sub: `${ecoles.get(x.f.ecole).court} · ${x.f.lieu}` }));
   }
-  function openCarnet() {
+
+  function saveQuiet() {
+    try { localStorage.setItem(KEY, JSON.stringify(Carnet.state)); } catch (_) { /* stockage indisponible */ }
+  }
+
+  function openCarnet(tab) {
     let m = $("#book-modal");
     if (!m) {
       m = document.createElement("div");
@@ -805,107 +865,232 @@
       m.innerHTML = `<div class="modal__backdrop" data-close></div>
         <div class="book">
           <button class="icon-btn book__close" type="button" aria-label="Fermer le carnet" data-close>${icon("close")}</button>
+          <div class="book__tabs" role="tablist" aria-label="Rubriques du carnet">
+            ${BOOK_TABS.map(([k, ico, l]) => `<button class="book__tab" type="button" role="tab" data-tab="${k}" aria-selected="false" title="${l}">${icon(ico)}<span>${l}</span></button>`).join("")}
+          </div>
           <div class="book__ribbon"></div>
           <div class="book__spread">
             <div class="book__page book__page--left"></div>
             <div class="book__page book__page--right"></div>
           </div>
-          <div class="book__strap"></div>
-          <div class="book__cover">
+          <div class="book__cover" aria-hidden="true">
             <div class="book__cover-face book__cover-front">${logoMark({ a: "#e8cda4", ring: "#d9a77c" })}<span>Carnet d'exploration</span></div>
             <div class="book__cover-face book__cover-back"></div>
           </div>
         </div>`;
       document.body.appendChild(m);
-      m.addEventListener("click", (e) => {
-        if (e.target.closest("[data-close]")) return closeCarnet();
-        const chk = e.target.closest(".book__check");
-        if (chk) {
-          e.stopPropagation();
-          const { kind, id } = chk.dataset;
-          const cur = Carnet.bucket(kind)[id];
-          Carnet.update(kind, id, { statut: cur && cur.statut === "envoyee" ? "explorer" : "envoyee" });
-          renderBook();
-          return;
-        }
-        const li = e.target.closest(".book__list li");
-        if (li) { bookActive = { kind: li.dataset.kind, id: li.dataset.id }; renderBook(); return; }
-        const rm = e.target.closest("[data-remove]");
-        if (rm) { Carnet.toggle(rm.dataset.kind, rm.dataset.id); bookActive = null; renderBook(); return; }
-        const st = e.target.closest("[data-statut]");
-        if (st) { Carnet.update(st.dataset.kind, st.dataset.id, { statut: st.dataset.statut }); renderBook(); }
-      });
-      m.addEventListener("input", (e) => {
-        if (e.target.classList.contains("book__note")) {
-          const { kind, id } = e.target.dataset;
-          const b = Carnet.bucket(kind);
-          if (b[id]) { b[id].note = e.target.value; try { localStorage.setItem(KEY, JSON.stringify(Carnet.state)); } catch (_) { /* */ } }
-        }
-      });
+      m.addEventListener("click", onBookClick);
+      m.addEventListener("input", onBookInput);
+      m.addEventListener("change", onBookChange);
     }
+    if (tab) bookTab = tab;
     renderBook();
+    // Le revers de la couverture porte une copie de la page gauche : en s'ouvrant,
+    // la couverture dévoile directement le carnet rempli, sans page blanche.
+    const back = $(".book__cover-back", m);
+    back.innerHTML = `<div class="book__page book__page--left">${$(".book__page--left", m).innerHTML}</div>`;
+    $$("button, a, input, textarea", back).forEach((el) => el.setAttribute("tabindex", "-1"));
     m.classList.remove("is-open");
     void m.offsetWidth;
     requestAnimationFrame(() => m.classList.add("is-open"));
     document.documentElement.style.overflow = "hidden";
     document.body.classList.remove("nav-open");
+    setTimeout(() => { const t = $(`.book__tab[data-tab="${bookTab}"]`, m); if (t) t.focus({ preventScroll: true }); }, 1100);
   }
-  function renderBook() {
-    const m = $("#book-modal");
-    if (!m) return;
-    const items = bookItems();
-    if (!bookActive || !items.find((x) => x.kind === bookActive.kind && x.id === bookActive.id)) bookActive = items[0] ? { kind: items[0].kind, id: items[0].id } : null;
-    const left = $(".book__page--left", m);
-    const right = $(".book__page--right", m);
-    const ec = items.filter((x) => x.kind === "ecole"), fo = items.filter((x) => x.kind === "formation");
-    const li = (x) => `<li data-kind="${x.kind}" data-id="${x.id}" class="${bookActive && bookActive.kind === x.kind && bookActive.id === x.id ? "is-active" : ""}">
-        <button type="button" class="book__check" role="checkbox" aria-checked="${x.v.statut === "envoyee" || x.v.statut === "admis"}" data-kind="${x.kind}" data-id="${x.id}" aria-label="Candidature envoyée pour ${esc(x.name)}">${icon("check")}</button>
-        <span>${esc(x.name)}</span><small>${esc(x.sub)}</small></li>`;
-    left.innerHTML = `<h2 class="book__title">Mon carnet d'exploration</h2>
-      ${items.length ? `
-        ${ec.length ? `<div class="book__sub">Écoles favorites · ${ec.length}</div>` : ""}
-        <ul class="book__list" style="flex:none;max-height:${fo.length ? "46%" : "none"}">${ec.map(li).join("")}</ul>
-        ${fo.length ? `<div class="book__sub" style="margin-top:14px">Formations repérées · ${fo.length}</div><ul class="book__list">${fo.map(li).join("")}</ul>` : ""}
-        <p style="font-size:.78rem;color:var(--encre-douce);margin:10px 0 0">☑ cochez une ligne quand la candidature est envoyée.</p>`
-        : `<p class="book__empty">Votre carnet attend sa première étape…<span>Cliquez sur l'étoile ☆ d'une école ou d'une formation pour l'enregistrer ici. Vos favoris restent sur cet appareil.</span></p>
-           <div class="book__actions"><a class="btn btn--small" href="index.html#carte">${icon("map")}Explorer la carte</a><a class="btn btn--small btn--ghost" href="formations.html">Parcourir les formations</a></div>`}
-      <a class="btn btn--small btn--ghost" style="margin-top:auto;align-self:flex-start" href="carnet.html">${icon("notebook")}Mon carnet de bord complet</a>`;
-    const x = bookActive && items.find((i) => i.kind === bookActive.kind && i.id === bookActive.id);
-    if (!x) {
-      right.innerHTML = `<div style="margin:auto;text-align:center;max-width:30ch">
-        ${compassRoseSVG(160)}
-        <p class="book__empty" style="margin-top:14px">« Le voyage de mille lieues commence par un pas. »</p></div>`;
+
+  function onBookClick(e) {
+    if (e.target.closest("[data-close]")) return closeCarnet();
+    const tab = e.target.closest("[data-tab]");
+    if (tab) { bookTab = tab.dataset.tab; renderBook(); return; }
+    const rm = e.target.closest("[data-remove]");
+    if (rm) {
+      e.stopPropagation();
+      const { kind, id } = rm.dataset;
+      const name = kind === "ecole" ? ecoles.get(id).court : formations.get(id).titre;
+      Carnet.toggle(kind, id);
+      Carnet.state.compare = (Carnet.state.compare || []).filter((x) => x !== id);
+      saveQuiet();
+      renderBook();
+      toast(`${esc(name)} retiré du carnet`);
       return;
     }
+    const chk = e.target.closest(".book__check");
+    if (chk) {
+      e.stopPropagation();
+      const { kind, id } = chk.dataset;
+      const cur = Carnet.bucket(kind)[id];
+      Carnet.update(kind, id, { statut: cur && (cur.statut === "envoyee" || cur.statut === "admis") ? "explorer" : "envoyee" });
+      return;
+    }
+    const li = e.target.closest(".book__list li[data-id]");
+    if (li) { bookActive[bookTab] = li.dataset.id; renderBook(); return; }
+    const st = e.target.closest("[data-statut]");
+    if (st) { Carnet.update(st.dataset.kind, st.dataset.id, { statut: st.dataset.statut }); return; }
+    const cmp = e.target.closest("[data-compare-add]");
+    if (cmp) {
+      const id = cmp.dataset.compareAdd;
+      let list = (Carnet.state.compare || []).filter((x) => x !== id);
+      list.push(id);
+      Carnet.state.compare = list.slice(-3);
+      Carnet.save();
+      bookTab = "comparaisons";
+      renderBook();
+    }
+  }
+  function onBookInput(e) {
+    const t = e.target;
+    if (t.classList.contains("book__note") && t.dataset.id) {
+      const b = Carnet.bucket(t.dataset.kind);
+      if (b[t.dataset.id]) { b[t.dataset.id].note = t.value; saveQuiet(); }
+    } else if (t.id === "book-notes-general") {
+      Carnet.state.notes = t.value;
+      saveQuiet();
+    }
+  }
+  function onBookChange(e) {
+    const t = e.target;
+    if (t.matches("[data-compare-pick]")) {
+      let list = (Carnet.state.compare || []).filter((x) => x !== t.value);
+      if (t.checked) list.push(t.value);
+      Carnet.state.compare = list.slice(-3);
+      Carnet.save();
+    } else if (t.matches("[data-book-check]")) {
+      Carnet.state.checklist[t.dataset.bookCheck] = t.checked;
+      Carnet.save();
+    }
+  }
+
+  function listItem(x, active) {
+    const sent = x.v.statut === "envoyee" || x.v.statut === "admis";
+    return `<li data-kind="${x.kind}" data-id="${x.id}" class="${active ? "is-active" : ""}">
+        <button type="button" class="book__check" role="checkbox" aria-checked="${sent}" data-kind="${x.kind}" data-id="${x.id}" aria-label="Candidature envoyée : ${esc(x.name)}">${icon("check")}</button>
+        <span class="book__name">${esc(x.name)}<small>${esc(x.sub)}</small></span>
+        <button type="button" class="book__remove" data-remove data-kind="${x.kind}" data-id="${x.id}" aria-label="Retirer ${esc(x.name)} du carnet" title="Retirer du carnet">${icon("trash")}</button>
+      </li>`;
+  }
+
+  function detailPage(x) {
     const e = x.e;
     const photo = e.photos && e.photos[0];
-    const statutBtns = Object.entries(A.STATUTS).map(([k, l]) => `<button type="button" class="filter-chip" style="padding:5px 12px" data-statut="${k}" data-kind="${x.kind}" data-id="${x.id}" aria-pressed="${x.v.statut === k}">${l}</button>`).join("");
-    right.innerHTML = `
+    const statuts = Object.entries(A.STATUTS).map(([k, l]) => `<button type="button" class="filter-chip" data-statut="${k}" data-kind="${x.kind}" data-id="${x.id}" aria-pressed="${x.v.statut === k}">${l}</button>`).join("");
+    const isF = x.kind === "formation";
+    return `
       <figure class="polaroid">
         ${pinSVG("#D47745", "pin", { size: 30, cls: "polaroid__pin" })}
         ${photo ? `<img src="${photo.thumb}" alt="Campus ${esc(e.court)}">` : `<div class="polaroid__mono">${esc(e.court)}</div>`}
         <figcaption>${esc(photo && photo.ville ? photo.ville : villesLabel(e, 1))}</figcaption>
       </figure>
       <div class="book__detail">
-        <div class="book__sub">${x.kind === "ecole" ? TYPE_META[e.type].label : esc(x.f.diplomeLabel) + " · " + esc(e.court)}</div>
+        <div class="book__sub">${isF ? esc(x.f.diplomeLabel) + " · " + esc(e.court) : TYPE_META[e.type].label}</div>
         <h3>${esc(x.name)}</h3>
-        <p class="meta">${x.kind === "ecole" ? `${plural(e.nbFormations, "formation", "formations")} · ${esc(villesLabel(e))}` : `${esc(x.f.lieu)} · ${esc(x.f.alternance.label)}`}</p>
-        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px">${statutBtns}</div>
+        <p class="meta">${isF ? `${esc(x.f.lieu)} · ${esc(x.f.alternance.label)} · ${esc(x.f.reconnaissance)}` : `${plural(e.nbFormations, "formation", "formations")} · ${esc(villesLabel(e))}`}</p>
+        <div class="book__statuts" role="group" aria-label="Suivi de la candidature">${statuts}</div>
         <label class="sr-only" for="book-note">Mes notes</label>
-        <textarea id="book-note" class="book__note" data-kind="${x.kind}" data-id="${x.id}" placeholder="Mes notes : journées portes ouvertes, contacts, impressions…">${esc(x.v.note || "")}</textarea>
+        <textarea id="book-note" class="book__note" data-kind="${x.kind}" data-id="${x.id}" placeholder="Mes notes : portes ouvertes, contacts, impressions…">${esc(x.v.note || "")}</textarea>
       </div>
       <div class="book__actions">
-        <a class="btn btn--small" href="${x.kind === "ecole" ? `ecole.html?id=${e.id}` : `formations.html?ecole=${e.id}&open=${x.id}`}">Voir la fiche ${icon("arrow")}</a>
+        <a class="btn btn--small" href="${isF ? `formation.html?id=${x.id}` : `ecole.html?id=${e.id}`}">Voir la fiche</a>
+        ${isF ? `<button class="btn btn--small btn--ghost" type="button" data-compare-add="${x.id}">Comparer</button>` : ""}
         <button class="btn btn--small btn--ghost" type="button" data-remove data-kind="${x.kind}" data-id="${x.id}">${icon("trash")}Retirer</button>
       </div>`;
   }
+
+  function emptyRight(text) {
+    return `<div style="margin:auto;text-align:center;max-width:32ch">${compassRoseSVG(150)}<p class="book__empty" style="margin-top:14px">${text}</p></div>`;
+  }
+
+  function renderBook() {
+    const m = $("#book-modal");
+    if (!m) return;
+    $$(".book__tab", m).forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === bookTab)));
+    const left = $(".book__page--left", m);
+    const right = $(".book__page--right", m);
+    const title = `<h2 class="book__title">Mon carnet d'exploration</h2>`;
+
+    if (bookTab === "formations" || bookTab === "ecoles") {
+      const isF = bookTab === "formations";
+      const items = bookItems(bookTab);
+      if (!items.find((x) => x.id === bookActive[bookTab])) bookActive[bookTab] = items[0] ? items[0].id : null;
+      left.innerHTML = `${title}
+        <p class="book__lead">${isF ? "Les formations que vous avez repérées." : "Les établissements que vous suivez."} Cochez la case quand la candidature est envoyée.</p>
+        <div class="book__sub">${isF ? "Formations" : "Établissements"} · ${items.length}</div>
+        ${items.length ? `<ul class="book__list">${items.map((x) => listItem(x, x.id === bookActive[bookTab])).join("")}</ul>`
+          : `<div class="book__empty"><strong>Rien d'enregistré pour l'instant.</strong>Ajoutez ${isF ? "une formation" : "un établissement"} avec l'étoile depuis la carte, le catalogue ou une fiche.</div>
+             <div class="book__actions"><a class="btn btn--small" href="${isF ? "formations.html" : "index.html#carte"}">${isF ? "Parcourir les formations" : "Explorer la carte"}</a></div>`}
+        <a class="btn btn--small btn--ghost" style="margin-top:12px;align-self:flex-start" href="carnet.html">Ouvrir le carnet en grand</a>`;
+      const x = items.find((i) => i.id === bookActive[bookTab]);
+      right.innerHTML = x ? detailPage(x) : emptyRight("Sélectionnez une ligne à gauche pour afficher sa fiche, son suivi et vos notes.");
+      return;
+    }
+
+    if (bookTab === "comparaisons") {
+      const items = bookItems("formations");
+      const pick = (Carnet.state.compare || []).filter((id) => formations.has(id) && Carnet.state.formations[id]);
+      left.innerHTML = `${title}
+        <p class="book__lead">Choisissez jusqu'à trois formations de votre carnet à comparer.</p>
+        <div class="book__sub">Formations enregistrées · ${items.length}</div>
+        ${items.length ? `<ul class="book__checklist">${items.map((x) => `<li><label><input type="checkbox" data-compare-pick value="${x.id}" ${pick.includes(x.id) ? "checked" : ""}><span>${esc(x.name)} <small style="color:var(--encre-douce)">· ${esc(x.e.court)}</small></span></label></li>`).join("")}</ul>`
+          : `<div class="book__empty"><strong>Aucune formation à comparer.</strong>Enregistrez au moins deux formations avec l'étoile.</div>`}`;
+      if (pick.length < 2) { right.innerHTML = emptyRight("Cochez au moins deux formations pour les voir côte à côte."); return; }
+      const fs = pick.map((id) => formations.get(id));
+      const row = (l, fn) => `<tr><th scope="row">${l}</th>${fs.map((f) => `<td>${fn(f)}</td>`).join("")}</tr>`;
+      right.innerHTML = `<div class="book__sub" style="margin-top:0">Comparaison</div><div class="book__scroll"><table class="book-compare">
+        <thead><tr><th></th>${fs.map((f) => `<th><a href="formation.html?id=${f.id}" style="color:inherit">${esc(f.titre)}</a></th>`).join("")}</tr></thead><tbody>
+        ${row("École", (f) => esc(ecoles.get(f.ecole).court))}
+        ${row("Lieu", (f) => esc(f.lieu))}
+        ${row("Diplôme", (f) => esc(f.diplomeLabel))}
+        ${row("Reconnaissance", (f) => esc(f.reconnaissance))}
+        ${row("Alternance", (f) => esc(f.alternance.label))}
+        ${row("Accès", (f) => esc(f.acces.label || "Non précisé"))}
+        ${row("Suivi", (f) => esc(A.STATUTS[(Carnet.state.formations[f.id] || {}).statut] || ""))}
+      </tbody></table></div>`;
+      return;
+    }
+
+    if (bookTab === "notes") {
+      left.innerHTML = `${title}
+        <p class="book__lead">Vos réflexions générales : questions à poser, impressions, idées de métiers.</p>
+        <label class="sr-only" for="book-notes-general">Mes notes</label>
+        <textarea id="book-notes-general" class="book__note book__note--big" placeholder="Écrivez ici…">${esc(Carnet.state.notes || "")}</textarea>`;
+      const withNotes = [...bookItems("formations"), ...bookItems("ecoles")].filter((x) => (x.v.note || "").trim());
+      right.innerHTML = `<div class="book__sub" style="margin-top:0">Notes sur mes favoris · ${withNotes.length}</div>
+        ${withNotes.length ? `<div class="book__scroll">${withNotes.map((x) => `<div style="padding:8px 0;border-bottom:1px dashed rgba(122,92,50,.3)"><strong style="font-weight:600">${esc(x.name)}</strong><p style="margin:4px 0 0;font-size:.92rem;white-space:pre-wrap">${esc(x.v.note)}</p></div>`).join("")}</div>`
+          : `<p class="book__empty">Les notes prises sur une formation ou un établissement apparaîtront ici.</p>`}`;
+      return;
+    }
+
+    // Mon parcours
+    const all = [...bookItems("formations"), ...bookItems("ecoles")];
+    const count = (s) => all.filter((x) => x.v.statut === s).length;
+    left.innerHTML = `${title}
+      <p class="book__lead">Votre feuille de route de candidature.</p>
+      <ul class="book__checklist">${CHECKLIST.map(([k, l]) => `<li><label><input type="checkbox" data-book-check="${k}" ${Carnet.state.checklist[k] ? "checked" : ""}><span>${esc(l)}</span></label></li>`).join("")}</ul>`;
+    const rech = Carnet.state.recherches || [];
+    right.innerHTML = `<div class="book__sub" style="margin-top:0">Suivi des candidatures</div>
+      <div class="book__progress">
+        <div><strong>${count("explorer")}</strong><span>à explorer</span></div>
+        <div><strong>${count("preparer")}</strong><span>en préparation</span></div>
+        <div><strong>${count("envoyee")}</strong><span>envoyées</span></div>
+        <div><strong>${count("admis")}</strong><span>admissions</span></div>
+      </div>
+      <div class="book__sub">Mes recherches récentes</div>
+      ${rech.length ? `<div class="book__chips">${rech.map((q) => `<a href="formations.html?q=${encodeURIComponent(q)}">${esc(q)}</a>`).join("")}</div>` : `<p class="book__empty" style="margin:0">Vos recherches apparaîtront ici.</p>`}
+      <div class="book__actions"><a class="btn btn--small" href="questionnaire.html">Faire le questionnaire</a><a class="btn btn--small btn--ghost" href="calendrier.html">Voir le calendrier</a></div>`;
+  }
+
   function closeCarnet() {
     const m = $("#book-modal");
     if (m) m.classList.remove("is-open");
     document.documentElement.style.overflow = "";
   }
   A.openCarnet = openCarnet;
-  Carnet.on(() => { if ($("#book-modal.is-open")) renderBook(); });
+  Carnet.on(() => {
+    const m = $("#book-modal.is-open");
+    if (!m) return;
+    const active = document.activeElement;
+    if (active && (active.tagName === "TEXTAREA" || (active.tagName === "INPUT" && active.type === "text")) && m.contains(active)) return;
+    renderBook();
+  });
 
   /* Rose des vents décorative */
   function compassRoseSVG(size = 140, color = "#244536", accent = "#D47745") {
@@ -922,7 +1107,7 @@
     return `<svg viewBox="0 0 100 100" width="${size}" height="${size}" style="margin:0 auto" aria-hidden="true">
       <circle cx="50" cy="50" r="40" fill="none" stroke="${color}" stroke-opacity=".5"/><circle cx="50" cy="50" r="36" fill="none" stroke="${color}" stroke-opacity=".3" stroke-dasharray="1 2"/>
       ${pts.join("")}<circle cx="50" cy="50" r="3" fill="${color}"/>
-      <text x="50" y="7" text-anchor="middle" font-size="7" fill="${accent}" font-family="Sanchez,serif">N</text></svg>`;
+      <text x="50" y="7" text-anchor="middle" font-size="7" fill="${accent}" font-family="DM Sans,sans-serif">N</text></svg>`;
   }
   A.compassRoseSVG = compassRoseSVG;
 
@@ -938,6 +1123,10 @@
   A.reveal = reveal;
 
   document.addEventListener("click", (e) => {
+    const ck = e.target.closest("[data-open-cookies]");
+    if (ck) { e.preventDefault(); openCookies(true); return; }
+    const sq = e.target.closest(".suggest__item");
+    if (sq) { const form = sq.closest(".search-overlay__box, .search"); const input = form ? form.querySelector("input") : null; if (input && input.value.trim()) Carnet.addSearch(input.value); }
     const d = e.target.closest("[data-open-dates]");
     if (d) { e.preventDefault(); closeSearch(); openDates(); return; }
     const c = e.target.closest("[data-open-carnet]");
@@ -950,11 +1139,112 @@
     if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || (e.key === "/" && !/input|textarea|select/i.test(document.activeElement.tagName))) { e.preventDefault(); openSearch(); }
   });
 
+  /* ---------------------------------------------------------------------
+     Consentement aux cookies (premier écran de l'expérience ATLAS)
+     --------------------------------------------------------------------- */
+  const CONSENT_KEY = "atlas.consent.v1";
+  const CONSENT_CATS = [
+    ["essentiels", "Essentiels", "Indispensables au fonctionnement : votre carnet d'exploration, vos préférences d'affichage et l'enregistrement de ce choix. Stockés uniquement sur votre appareil.", true],
+    ["mesure", "Mesure d'audience", "Statistiques de fréquentation anonymes pour améliorer ATLAS. Aucun outil de mesure n'est activé aujourd'hui : s'il en est ajouté un, il ne fonctionnera qu'avec votre accord.", false],
+    ["externes", "Contenus externes", "Contenus intégrés depuis d'autres sites (vidéos, cartes). ATLAS n'en charge aucun aujourd'hui ; ils ne seront affichés qu'avec votre accord.", false],
+  ];
+  const consent = {
+    get() { try { return JSON.parse(localStorage.getItem(CONSENT_KEY) || "null"); } catch (_) { return null; } },
+    given() { return !!this.get(); },
+    has(cat) { const c = this.get(); return cat === "essentiels" || !!(c && c[cat]); },
+    set(choices) {
+      const v = Object.assign({ essentiels: true, mesure: false, externes: false }, choices, { essentiels: true, date: new Date().toISOString() });
+      try { localStorage.setItem(CONSENT_KEY, JSON.stringify(v)); } catch (_) { /* navigation privée */ }
+      document.dispatchEvent(new CustomEvent("atlas:consent", { detail: v }));
+    },
+  };
+  A.consent = consent;
+
+  function openCookies(force) {
+    if (!force && consent.given()) return;
+    let m = $("#cookie-modal");
+    if (m) m.remove();
+    const cur = consent.get() || {};
+    m = document.createElement("div");
+    m.id = "cookie-modal";
+    m.className = "cookie-modal";
+    m.setAttribute("role", "dialog");
+    m.setAttribute("aria-modal", "true");
+    m.setAttribute("aria-labelledby", "cookie-title");
+    m.setAttribute("aria-describedby", "cookie-text");
+    m.innerHTML = `<div class="cookie-modal__backdrop"></div>
+      <div class="cookie-card">
+        <div class="cookie-card__art">
+          <img src="assets/img/boussole-biscuit.svg" alt="Biscuit en forme de boussole ATLAS" width="320" height="320">
+        </div>
+        <div class="cookie-card__body">
+          <h2 id="cookie-title">Avant de commencer l'exploration…</h2>
+          <p id="cookie-text">ATLAS utilise des cookies pour assurer le bon fonctionnement du site et, avec votre accord, améliorer votre expérience de navigation. Vous pouvez accepter tous les cookies, refuser les cookies non essentiels ou personnaliser vos préférences.</p>
+          <div class="cookie-prefs" id="cookie-prefs" hidden>
+            ${CONSENT_CATS.map(([k, l, d, locked]) => `<label class="cookie-pref">
+              <span><strong>${l}</strong><small>${d}</small></span>
+              <input type="checkbox" class="switch" name="${k}" ${locked ? "checked disabled" : cur[k] ? "checked" : ""} aria-label="${l}${locked ? " (toujours actifs)" : ""}">
+            </label>`).join("")}
+          </div>
+          <div class="cookie-actions">
+            <button type="button" class="btn" data-consent="all">Tout accepter</button>
+            <button type="button" class="btn" data-consent="none">Tout refuser</button>
+            <button type="button" class="btn btn--ghost" data-consent="custom" aria-expanded="false" aria-controls="cookie-prefs">Personnaliser mes choix</button>
+          </div>
+          <p class="cookie-card__foot">Vous pouvez changer d'avis à tout moment avec « Gérer les cookies », en bas de chaque page. <a href="mentions-legales.html#cookies">En savoir plus</a></p>
+        </div>
+      </div>`;
+    document.body.appendChild(m);
+    document.documentElement.classList.add("has-cookie-modal");
+    requestAnimationFrame(() => m.classList.add("is-open"));
+    const first = $("[data-consent='all']", m);
+    setTimeout(() => first.focus({ preventScroll: true }), 50);
+    const close = () => {
+      m.classList.remove("is-open");
+      document.documentElement.classList.remove("has-cookie-modal");
+      setTimeout(() => m.remove(), 400);
+    };
+    m.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-consent]");
+      if (!b) return;
+      const kind = b.dataset.consent;
+      if (kind === "all") { consent.set({ mesure: true, externes: true }); close(); }
+      else if (kind === "none") { consent.set({ mesure: false, externes: false }); close(); }
+      else {
+        const prefs = $("#cookie-prefs", m);
+        if (prefs.hidden) {
+          prefs.hidden = false;
+          b.textContent = "Enregistrer mes choix";
+          b.setAttribute("aria-expanded", "true");
+          const cb = $(".cookie-pref input:not([disabled])", m);
+          if (cb) cb.focus();
+        } else {
+          const choice = {};
+          $$(".cookie-pref input", m).forEach((i) => (choice[i.name] = i.checked));
+          consent.set(choice);
+          close();
+        }
+      }
+    });
+    // Le choix est obligatoire : on garde le focus dans la fenêtre
+    m.addEventListener("keydown", (e) => {
+      if (e.key !== "Tab") return;
+      const f = $$("button, input:not([disabled]), a[href]", m).filter((x) => x.offsetParent !== null);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    });
+  }
+  A.openCookies = openCookies;
+
   /* Démarrage */
   renderHeader();
   renderFooter();
   datesTab();
   refreshFavs();
+  openCookies(false);
+  // Transition d'entrée de page (navigateurs sans View Transitions)
+  if (!document.startViewTransition && !matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("page-enter");
   document.addEventListener("DOMContentLoaded", () => { reveal(); refreshFavs(); });
   if (document.readyState !== "loading") setTimeout(reveal, 0);
 })();

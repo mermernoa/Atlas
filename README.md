@@ -6,17 +6,29 @@ Le site est **statique** (HTML, CSS, JavaScript sans framework ni étape de comp
 
 ## Pages
 
-| Page | Contenu |
-| --- | --- |
-| `index.html` | Accueil : boussole interactive, recherche, carte de France des écoles, 4 types d'établissements, Top 20, Master vs Mastère, TOEIC / Tage Mage, sites officiels, popup des dates de concours |
-| `formations.html` | Catalogue filtrable (type, domaine, diplôme, alternance, accès, région, ville, école). `?type=commerce`, `communication`, `iae` ou `universite` affiche la présentation du type et ses écoles |
-| `ecole.html?id=…` | Fiche école : présentation, campus, formations regroupées par domaine, alternance, admission, mini-carte |
-| `diplomes.html` | Master, Master avec titre RNCP 7, Mastère, MSc, PGE, MBA : schéma, tableau comparatif, FAQ |
-| `tests.html` | TOEIC et Tage Mage : format, scores, qui demande quoi, calendrier de préparation |
-| `carnet.html` | Profil « Mon carnet de bord » : favoris, statuts de candidature, comparateur, checklist, notes |
-| `mentions-legales.html` | Mentions légales (éditeur et hébergeur à compléter) |
+| Rubrique | Page | Contenu |
+| --- | --- | --- |
+| Accueil | `index.html` | Boussole interactive, recherche, carte de France des écoles, secteurs, localisation, « Que faire avec un Bac+3 ? », Top 20, popup des dates de concours |
+| Trouver ma voie | `questionnaire.html` | Questionnaire adaptatif en 10 étapes maximum (facultatif) et page « Les formations qui te correspondent » avec score de compatibilité |
+| Comprendre | `apres-but-tc.html` | Les options après le BUT TC (poursuite d'études, emploi, concours) |
+| | `fonction-publique.html` | Concours de la fonction publique et de l'enseignement (CRPE, catégories A/B, versants) accessibles avec un Bac+3 |
+| | `diplomes.html` | Master, grade de master, Mastère / titre RNCP 7, MSc, PGE, MBA |
+| | `admissions.html`, `alternance.html` | Voies d'admission ; formation initiale ou alternance |
+| Explorer | `formations.html` | Catalogue filtrable (type, domaine, diplôme, alternance, accès, région, ville, école) |
+| | `formation.html?id=…` | Fiche d'une formation : établissement, campus, diplôme, reconnaissance, admission, alternance, coût, débouchés, liens |
+| | `etablissements.html` | Annuaire des établissements par type et par zone (Amiens, Hauts-de-France, Île-de-France, autres régions) |
+| | `ecole.html?id=…` | Fiche établissement |
+| | `liste.html` | Liste complète et imprimable de toutes les formations |
+| | `classements.html` | Classements publiés (sources, dates, méthodologie) et sélection ATLAS |
+| Préparer sa candidature | `concours.html`, `tests.html`, `calendrier.html`, `ressources.html` | Concours, TAGE MAGE et TOEIC, calendrier des échéances, sites officiels |
+| Carnet | `carnet.html` | Carnet d'exploration en grand : favoris, statuts, comparateur, checklist, notes |
+| | `sources.html`, `mentions-legales.html` | Sources et date de mise à jour ; mentions légales et cookies |
 
-Le bouton **Mon carnet** (en-tête) ouvre le carnet d'exploration en cuir sur toutes les pages. Les favoris sont enregistrés dans le navigateur (`localStorage`), sans compte ni cookie.
+Le bouton **Mon carnet** ouvre le carnet en cuir sur toutes les pages (onglets Mes formations, Mes établissements, Mes comparaisons, Mes notes, Mon parcours). **ATLAS n'a pas de comptes utilisateurs** : le carnet, les réponses au questionnaire et le choix de cookies sont enregistrés uniquement dans le navigateur (`localStorage`).
+
+### Cookies
+
+Au premier passage, la fenêtre « Avant de commencer l'exploration… » demande le consentement (Tout accepter / Tout refuser / Personnaliser). Le choix est stocké sous `atlas.consent.v1` et modifiable via « Gérer les cookies » en pied de page. Aucun traceur non essentiel n'est chargé aujourd'hui. L'illustration de la fenêtre est `assets/img/boussole-biscuit.svg` : la remplacer par l'image définitive du biscuit-boussole (même nom, ou modifier le chemin dans `openCookies`, `assets/js/app.js`).
 
 ## Arborescence
 
@@ -27,7 +39,9 @@ assets/
   js/map-geo.js          contours de la carte de France générés — ne pas éditer
   js/app.js              commun : en-tête, pied de page, recherche, cartes dépliables, carnet, dates
   js/map.js              carte interactive
-  js/home.js, formations.js, ecole.js, carnet.js   scripts de chaque page
+  js/home.js, formations.js, formation.js, ecole.js, carnet.js   scripts de chaque page
+  js/quiz.js             questionnaire adaptatif et calcul des scores
+  js/terrain.js          relief topographique animé (WebGL) de l'accueil
   img/ecoles/            logos et photos de campus optimisés (WebP)
   img/decor/             illustrations SVG (lignes topographiques, montagnes, lierre, papier)
   fonts/                 polices auto-hébergées
@@ -55,5 +69,5 @@ Prévisualiser en local : `python3 -m http.server` puis ouvrir http://localhost:
 ## Identité visuelle
 
 - Vert profond `#244536`, crème `#F5F0E6`, terracotta `#D47745`, bleu ardoise `#7197A5`.
-- Titres : Extenda 80 Peta si la police est installée, sinon **Archivo** (gras). Sous-titres : Symphony, sinon **Pinyon Script**. Texte : **Sanchez**.
-  Pour utiliser les polices commerciales de la charte, ajouter leurs fichiers dans `assets/fonts/` et une règle `@font-face` nommée `Extenda 80 Peta` / `Symphony` en tête de `atlas.css`.
+- Titres : Extenda 80 Peta si la police est installée, sinon **Archivo** (gras, élargi). Texte et interface : **DM Sans**. Accents manuscrits ponctuels : Symphony, sinon **Pinyon Script** (jamais dans le carnet, pour la lisibilité).
+  Pour utiliser les polices commerciales de la charte, ajouter leurs fichiers dans `assets/fonts/` et compléter les règles `@font-face` `Extenda 80 Peta` / `Symphony` en tête de `atlas.css`.
