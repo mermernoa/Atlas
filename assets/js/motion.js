@@ -28,19 +28,30 @@
   setBar();
 
   /* ---------- Apparition au défilement ---------- */
+  // Les éléments qui entrent ensemble dans l'écran forment une vague : le décalage
+  // est calculé au moment de l'apparition (et non selon la position dans la liste),
+  // pour qu'aucune carte n'arrive en retard quand on fait défiler vite.
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((en) => {
-      if (!en.isIntersecting) return;
+    const batch = entries.filter((en) => en.isIntersecting)
+      .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left));
+    batch.forEach((en, i) => {
       const el = en.target;
       io.unobserve(el);
-      el.classList.add("is-in");
-      if (el.matches("[data-m-words]")) el.classList.add("is-in");
+      el.style.setProperty("--m-i", Math.min(i, 6));
+      requestAnimationFrame(() => el.classList.add("is-in"));
       countUp(el);
       // une fois arrivé, l'élément retrouve ses styles et transitions d'origine
-      const delay = parseFloat(getComputedStyle(el).transitionDelay) || 0;
-      setTimeout(() => { el.classList.remove("m-r", "is-in"); el.style.removeProperty("--m-i"); }, 1000 + delay * 1000);
+      let done = false;
+      const clean = () => {
+        if (done) return;
+        done = true;
+        el.classList.remove("m-r", "is-in");
+        el.style.removeProperty("--m-i");
+      };
+      el.addEventListener("transitionend", (e) => { if (e.target === el && e.propertyName === "translate") clean(); });
+      setTimeout(clean, 1700 + Math.min(i, 6) * 70);
     });
-  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.01 });
+  }, { rootMargin: "0px 0px -3% 0px", threshold: 0 });
 
   const SKIP = "script, style, template, [hidden], .sr-only, .hero-compass, canvas, .load-more, .q-head, .quiz *";
   const STAGGER_SEL = ".cards-grid, .dir-grid, .fav-grid, .school-strip, .r-list, .grid-cards, .types-grid, .top-list, .stamps, .kpis, .paths, .badges, .subtests, .steps, .dash-grid, .sector-grid, .loc-list, .score-marks";
@@ -48,7 +59,6 @@
   function tag(el, i = 0) {
     if (el.nodeType !== 1 || el.matches(SKIP) || el.classList.contains("m-r")) return;
     el.classList.add("m-r");
-    el.style.setProperty("--m-i", Math.min(i, 9));
     io.observe(el);
   }
   function isStagger(el) {
