@@ -35,6 +35,8 @@
     communication: { label: "École de communication", pluriel: "Écoles de communication", color: "#D47745", icon: "megaphone" },
     iae: { label: "IAE", pluriel: "IAE", color: "#7197A5", icon: "columns" },
     universite: { label: "Université", pluriel: "Universités", color: "#8A5A33", icon: "book" },
+    specialisee: { label: "École spécialisée", pluriel: "Écoles spécialisées", color: "#B08236", icon: "gem" },
+    autre: { label: "Autre établissement", pluriel: "Autres établissements", color: "#5E6B63", icon: "graduation" },
   };
   A.TYPE_META = TYPE_META;
 
@@ -206,7 +208,7 @@
 
   const ALT_CLASS = { oui: "chip--ok", parcours: "chip--partiel", non: "chip--non" };
   function altChip(statut, label) {
-    if (!statut) return "";
+    if (!statut || statut === "nc") return "";
     const lbl = label || { oui: "Alternance possible", parcours: "Alternance selon le parcours", non: "Temps plein" }[statut];
     return `<span class="chip ${ALT_CLASS[statut]}">${esc(lbl)}</span>`;
   }
@@ -226,7 +228,7 @@
 
   function typeChip(type) {
     const m = TYPE_META[type];
-    const cls = { commerce: "chip--vert-clair", communication: "chip--terra", iae: "chip--ardoise", universite: "chip--cuir" }[type];
+    const cls = { commerce: "chip--vert-clair", communication: "chip--terra", iae: "chip--ardoise", universite: "chip--cuir", specialisee: "chip--laiton", autre: "chip--gris" }[type];
     return `<span class="chip ${cls}">${icon(m.icon)}${m.label}</span>`;
   }
   A.typeChip = typeChip;
@@ -295,7 +297,7 @@
     const others = f.domaines.slice(1).map((d) => D.domaines[d].label);
     const acc = f.acces.code ? `<span class="chip ${f.acces.code === "bac3" ? "chip--vert-clair" : "chip--terra"}">${icon(f.acces.code === "bac3" ? "check" : "info")}${esc(f.acces.label)}</span>` : "";
     const links = f.liens.map((l) => `<a class="btn btn--small btn--ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${icon("external")}</a>`).join("");
-    const altText = f.alternance.detail || ({ oui: "L'alternance est possible pour cette formation.", parcours: "L'alternance est proposée sur certains parcours ou spécialités : renseignez-vous sur le rythme auprès de l'établissement.", non: "Formation suivie à temps plein." }[f.alternance.statut]);
+    const altText = f.alternance.detail || ({ oui: "L'alternance est possible pour cette formation.", parcours: "L'alternance est proposée sur certains parcours ou spécialités : renseignez-vous sur le rythme auprès de l'établissement.", non: "Formation suivie à temps plein.", nc: "Le rythme (initial ou alternance) est précisé sur la page officielle de la formation." }[f.alternance.statut]);
     return `<article class="fold fcard dom dom--${d0}" data-formation="${f.id}" id="formation-${f.id}">
       <div class="fcard__band">${icon(DOM_ICON[d0])}${esc(dm.label)}${others.length ? `<span class="more">+ ${esc(others.join(", "))}</span>` : ""}</div>
       <div class="fold__head" role="button" tabindex="0" aria-expanded="false">
@@ -983,7 +985,7 @@
       <div class="book__detail">
         <div class="book__sub">${isF ? esc(x.f.diplomeLabel) + " · " + esc(e.court) : TYPE_META[e.type].label}</div>
         <h3>${esc(x.name)}</h3>
-        <p class="meta">${isF ? `${esc(x.f.lieu)} · ${esc(x.f.alternance.label)} · ${esc(x.f.reconnaissance)}` : `${plural(e.nbFormations, "formation", "formations")} · ${esc(villesLabel(e))}`}</p>
+        <p class="meta">${isF ? [x.f.lieu, x.f.alternance.label, x.f.reconnaissance].filter(Boolean).map(esc).join(" · ") : `${plural(e.nbFormations, "formation", "formations")} · ${esc(villesLabel(e))}`}</p>
         <div class="book__statuts" role="group" aria-label="Suivi de la candidature">${statuts}</div>
         <label class="sr-only" for="book-note">Mes notes</label>
         <textarea id="book-note" class="book__note" data-kind="${x.kind}" data-id="${x.id}" placeholder="Mes notes : portes ouvertes, contacts, impressions…">${esc(x.v.note || "")}</textarea>
@@ -1040,7 +1042,7 @@
         ${row("Lieu", (f) => esc(f.lieu))}
         ${row("Diplôme", (f) => esc(f.diplomeLabel))}
         ${row("Reconnaissance", (f) => esc(f.reconnaissance))}
-        ${row("Alternance", (f) => esc(f.alternance.label))}
+        ${row("Alternance", (f) => esc(f.alternance.label || "—"))}
         ${row("Accès", (f) => esc(f.acces.label || "Non précisé"))}
         ${row("Suivi", (f) => esc(A.STATUTS[(Carnet.state.formations[f.id] || {}).statut] || ""))}
       </tbody></table></div>`;

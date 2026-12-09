@@ -363,7 +363,7 @@
     });
     return set;
   }
-  const isPublic = (e) => e.type === "iae" || e.type === "universite" || e.id === "celsa";
+  const isPublic = (e) => (e.type === "iae" || e.type === "universite" || e.id === "celsa") && e.id !== "dauphine";
   function requirements(f) {
     const e = A.ecoles.get(f.ecole);
     const t = fold(f.candidature || "");
@@ -417,8 +417,8 @@
       if (f.acces.code === "bac4" || f.acces.code === "m2") fails.push("acces");
       if (wanted && !f.villes.some((v) => D.villes[v] && wanted.has(D.villes[v].region))) fails.push("lieu");
       if (typesWanted && !typesWanted.includes(e.type)) fails.push("type");
-      if (ans.q6b === "grade" && !["master", "pge"].includes(f.diplome)) fails.push("reco");
-      if (ans.q6b === "officielle" && !(["master", "pge", "mastere", "mba"].includes(f.diplome) || /RNCP/.test(f.reconnaissance))) fails.push("reco");
+      if (ans.q6b === "grade" && !(["master", "pge"].includes(f.diplome) || /grade de Master/.test(f.reconnaissance))) fails.push("reco");
+      if (ans.q6b === "officielle" && !(["master", "pge", "mastere", "mba"].includes(f.diplome) || /RNCP|grade de Master|visé/.test(f.reconnaissance))) fails.push("reco");
       const altDetail = fold(f.alternance.detail || "");
       if (ans.q7 === "uniquement" && f.alternance.statut !== "oui") fails.push("alternance");
       if (ans.q7 === "initiale" && /uniquement|exclusivement|100 %/.test(altDetail)) fails.push("alternance");

@@ -112,6 +112,8 @@
     communication: "Mastères et masters pour devenir chargé·e de communication, brand manager, chef·fe de publicité…",
     iae: "Les écoles universitaires de management : masters nationaux, frais universitaires et beaucoup d'alternance.",
     universite: "Masters universitaires en information-communication, management et commerce, dont le Cnam.",
+    specialisee: "Sport, luxe, tourisme, immobilier, culture ou digital : des écoles centrées sur un secteur.",
+    autre: "Sciences Po et d'autres instituts qui délivrent des masters ouverts après un Bac+3.",
   };
   $("#types-grid").innerHTML = Object.entries(TYPE_META).map(([k, m], i) => {
     const ne = D.ecoles.filter((e) => e.type === k).length;

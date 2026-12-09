@@ -66,7 +66,7 @@
   <script>
   (function () {
     var A = window.ATLAS, D = A.D, esc = A.esc;
-    var order = ["commerce", "communication", "iae", "universite"];
+    var order = ["commerce", "communication", "iae", "universite", "specialisee", "autre"];
     document.getElementById("lead").textContent = D.formations.length + " formations dans " + D.ecoles.length + " établissements, classées par type d'établissement puis par école. Chaque ligne mène à la fiche détaillée.";
     var rows = D.formations.slice().sort(function (a, b) {
       var ea = A.ecoles.get(a.ecole), eb = A.ecoles.get(b.ecole);

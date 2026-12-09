@@ -2,9 +2,11 @@
 """Génère assets/js/map-geo.js (tracés SVG de la France) à partir de GeoJSON.
 
 Usage :
-    python3 tools/build_map.py <regions.geojson> <guadeloupe.geojson> <martinique.geojson> <reunion.geojson>
+    python3 tools/build_map.py <regions.geojson> <guadeloupe.geojson> <martinique.geojson> <reunion.geojson> \
+        <guyane.geojson> <nouvelle-caledonie.geojson> <polynesie.geojson>
 
-Sources : github.com/gregoiredavid/france-geojson (données IGN / OSM, licence ouverte).
+Sources : github.com/gregoiredavid/france-geojson (données IGN / OSM, licence ouverte) ;
+Natural Earth (domaine public) pour la Nouvelle-Calédonie et la Polynésie française.
 """
 import json
 import math
@@ -19,11 +21,14 @@ LON_MIN, LAT_MAX = -5.4, 51.3
 K = 84.0
 PAD_X, PAD_Y = 40.0, 30.0
 
-# encarts outre-mer : (id, x, y, largeur, hauteur, libellé)
+# encarts outre-mer : (id, x, y, largeur, hauteur, libellé, emprise lon/lat facultative)
 INSETS = [
-    ("guadeloupe", 30, 612, 118, 78, "Guadeloupe"),
-    ("martinique", 30, 702, 118, 78, "Martinique"),
-    ("reunion", 30, 792, 118, 78, "La Réunion"),
+    ("guadeloupe", 24, 652, 104, 74, "Guadeloupe", None),
+    ("martinique", 24, 734, 104, 74, "Martinique", None),
+    ("reunion", 24, 816, 104, 74, "La Réunion", None),
+    ("guyane", 136, 652, 104, 74, "Guyane", None),
+    ("nouvelle-caledonie", 136, 734, 104, 74, "N.-Calédonie", (163.5, -22.8, 168.2, -20.0)),
+    ("polynesie", 136, 816, 104, 74, "Tahiti", (-149.95, -17.95, -149.1, -17.45)),
 ]
 
 
@@ -81,19 +86,22 @@ def main():
         out_regions.append({"code": f["properties"]["code"], "nom": f["properties"]["nom"], "d": d})
 
     insets = []
-    for (iid, x, y, w, h, label), path in zip(INSETS, sys.argv[2:5]):
+    for (iid, x, y, w, h, label, bbox), path in zip(INSETS, sys.argv[2:8]):
         g = json.load(open(path, encoding="utf-8"))
         geoms = [feat["geometry"] for feat in g.get("features", [])] or [g.get("geometry", g)]
         all_rings = [r for geom in geoms for r in rings(geom)]
+        if bbox:
+            all_rings = [r for r in all_rings
+                         if all(bbox[0] <= p[0] <= bbox[2] and bbox[1] <= p[1] <= bbox[3] for p in r)]
         lons = [p[0] for r in all_rings for p in r]
         lats = [p[1] for r in all_rings for p in r]
         lon_min, lon_max, lat_min, lat_max = min(lons), max(lons), min(lats), max(lats)
         c = math.cos(math.radians((lat_min + lat_max) / 2))
         gw, gh = (lon_max - lon_min) * c, lat_max - lat_min
-        inner_w, inner_h = w - 16, h - 26
+        inner_w, inner_h = w - 14, h - 24
         s = min(inner_w / gw, inner_h / gh)
-        ox = x + 8 + (inner_w - gw * s) / 2
-        oy = y + 18 + (inner_h - gh * s) / 2
+        ox = x + 7 + (inner_w - gw * s) / 2
+        oy = y + 6 + (inner_h - gh * s) / 2
 
         def p(lon, lat):
             return (ox + (lon - lon_min) * c * s, oy + (lat_max - lat) * s)

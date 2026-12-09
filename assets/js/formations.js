@@ -46,6 +46,26 @@
         ["#8A5A33", "Cnam", "La particularité", "Le Cnam propose des masters en alternance ou en cours du soir dans ses centres régionaux."],
       ],
     },
+    specialisee: {
+      eyebrow: "Formations · Écoles spécialisées",
+      title: 'Écoles <span class="script">spécialisées</span>',
+      lead: "Sport, luxe, tourisme, immobilier, culture, digital : des écoles centrées sur un secteur, avec des mastères et des MBA très professionnalisants.",
+      facts: [
+        ["#B08236", "Titre RNCP niveau 7", "Le diplôme", "La plupart délivrent un titre professionnel Bac+5 enregistré au RNCP : reconnu par l'État, sans grade de Master."],
+        ["#244536", "Dossier + entretien", "L'admission", "Candidature directe auprès de l'école, souvent avec un entretien de motivation centré sur le secteur visé."],
+        ["#7197A5", "Alternance", "Le rythme", "Beaucoup de cursus se suivent en alternance, ce qui finance la formation et ancre l'étudiant dans le secteur."],
+      ],
+    },
+    autre: {
+      eyebrow: "Formations · Autres établissements",
+      title: 'Autres <span class="script">établissements</span>',
+      lead: "Instituts et établissements qui ne sont ni des écoles de commerce ni des universités, comme Sciences Po ou certains CFA consulaires.",
+      facts: [
+        ["#5E6B63", "Selon l'établissement", "Le diplôme", "Diplôme d'établissement conférant le grade de Master ou master national délivré en partenariat : la fiche de chaque formation le précise."],
+        ["#244536", "Sélection", "L'admission", "Admission sur dossier, parfois avec épreuves écrites ou entretien."],
+        ["#D47745", "Sciences Po", "Exemple", "Les masters de Sciences Po sont ouverts aux titulaires d'un Bac+3, sur dossier."],
+      ],
+    },
   };
 
   const type = params.get("type");
@@ -59,7 +79,7 @@
     $("#type-intro").hidden = false;
     $("#type-facts").innerHTML = intro.facts.map(([c, seal, h, p]) => `<div class="badge-card reveal"><div class="seal" style="--c:${c}">${esc(seal)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
     const schools = D.ecoles.filter((e) => e.type === type).sort((a, b) => (a.rang || 99) - (b.rang || 99) || a.nom.localeCompare(b.nom, "fr"));
-    const lbl = { commerce: "écoles de commerce", communication: "écoles de communication", iae: "IAE", universite: "établissements" }[type];
+    const lbl = { commerce: "écoles de commerce", communication: "écoles de communication", iae: "IAE", universite: "universités", specialisee: "écoles spécialisées", autre: "établissements" }[type];
     $("#schools-title").innerHTML = `${schools.length} ${lbl} <span class="script">sur la carte</span>`;
     $("#school-strip").innerHTML = schools.map((e) => `<a class="school-tile" href="ecole.html?id=${e.id}">${A.logoBox(e)}<span>${esc(e.court)}</span><small>${esc(A.villesLabel(e, 2))} · ${e.nbFormations} form.</small></a>`).join("");
   } else {
@@ -128,14 +148,14 @@
       if (F.domaines.size && !f.domaines.some((d) => F.domaines.has(d))) return false;
       if (F.diplomes.size && !F.diplomes.has(f.diplome)) return false;
       if (F.alt === "oui" && f.alternance.statut !== "oui") return false;
-      if (F.alt === "parcours" && f.alternance.statut === "non") return false;
+      if (F.alt === "parcours" && !["oui", "parcours"].includes(f.alternance.statut)) return false;
       if (F.bac3 && f.acces.code !== "bac3") return false;
       if (F.region && !f.villes.some((v) => D.villes[v] && D.villes[v].region === F.region)) return false;
       if (F.ville && !f.villes.includes(F.ville)) return false;
       if (F.ecole && f.ecole !== F.ecole) return false;
       if (tokens.length) {
         const t = textOf.get(f.id);
-        if (!tokens.every((k) => t.includes(k) || (k === "alternance" && f.alternance.statut !== "non"))) return false;
+        if (!tokens.every((k) => t.includes(k) || (k === "alternance" && ["oui", "parcours"].includes(f.alternance.statut)))) return false;
       }
       return true;
     });

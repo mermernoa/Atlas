@@ -93,7 +93,7 @@
         ${row("Lieu", (f) => esc(f.lieu))}
         ${row("Domaine", (f) => f.domaines.map(A.domChip).join(" "))}
         ${row("Diplôme", (f) => `<strong style="font-weight:400;color:var(--vert)">${esc(f.diplomeLabel)}</strong><br><small>${esc(f.reconnaissance)}</small>`)}
-        ${row("Alternance", (f) => A.altChip(f.alternance.statut, f.alternance.label))}
+        ${row("Alternance", (f) => A.altChip(f.alternance.statut, f.alternance.label) || "—")}
         ${row("Accès après le BUT TC", (f) => esc(f.acces.label || "—"))}
         ${row("Candidature", (f) => esc(f.candidature || "—"))}
         ${row("Statut", (f) => esc(STATUTS[(S.formations[f.id] || {}).statut] || ""))}

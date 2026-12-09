@@ -171,7 +171,7 @@
     function panelCity(id) {
       const v = D.villes[id];
       const list = citiesFor(state.type).get(id) || [];
-      const order = { commerce: 0, communication: 1, iae: 2, universite: 3 };
+      const order = { commerce: 0, communication: 1, iae: 2, universite: 3, specialisee: 4, autre: 5 };
       list.sort((a, b) => (a.rang || 99) - (b.rang || 99) || order[a.type] - order[b.type] || a.nom.localeCompare(b.nom, "fr"));
       panel.innerHTML = `<div class="panel-enter" style="display:contents">
         <div class="panel__head">

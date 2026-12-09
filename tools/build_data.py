@@ -3,6 +3,7 @@
 
 Sources (dans data/) :
   formations-source.json : export du Google Sheet « Liste nationale »
+  catalogue-source.json  : export du Google Sheet « liste des écoles complètes » (onglet Détails des formations)
   resumes-source.json    : résumés des écoles (PDF fournis dans les dossiers zip)
   images.json            : manifeste produit par tools/build_images.py
 
@@ -25,6 +26,7 @@ def slug(s):
 
 
 def fold(s):
+    s = s.replace("’", "'").replace("œ", "oe").replace("Œ", "Oe").replace("æ", "ae")
     return unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
 
 
@@ -77,6 +79,22 @@ CITIES = OrderedDict([
     ("reunion", ("La Réunion", -20.8823, 55.4504, "La Réunion")),
     ("guadeloupe", ("Guadeloupe", 16.2411, -61.5331, "Guadeloupe")),
     ("martinique", ("Martinique", 14.6161, -61.0588, "Martinique")),
+    ("guyane", ("Guyane", 4.9224, -52.3135, "Guyane")),
+    ("nouvelle-caledonie", ("Nouvelle-Calédonie", -22.2758, 166.4580, "Nouvelle-Calédonie")),
+    ("polynesie", ("Polynésie française", -17.5530, -149.6070, "Polynésie française")),
+    # pôles ajoutés avec le catalogue complet (décembre 2026)
+    ("dunkerque", ("Dunkerque", 51.0344, 2.3768, "Hauts-de-France")),
+    ("beauvais", ("Beauvais", 49.4295, 2.0807, "Hauts-de-France")),
+    ("cherbourg", ("Cherbourg", 49.6337, -1.6222, "Normandie")),
+    ("troyes", ("Troyes", 48.2973, 4.0744, "Grand Est")),
+    ("mulhouse", ("Mulhouse", 47.7508, 7.3359, "Grand Est")),
+    ("besancon", ("Besançon", 47.2378, 6.0241, "Bourgogne-Franche-Comté")),
+    ("limoges", ("Limoges", 45.8336, 1.2611, "Nouvelle-Aquitaine")),
+    ("bayonne", ("Bayonne", 43.4929, -1.4748, "Nouvelle-Aquitaine")),
+    ("le-mans", ("Le Mans", 48.0061, 0.1996, "Pays de la Loire")),
+    ("saint-nazaire", ("Saint-Nazaire", 47.2735, -2.2138, "Pays de la Loire")),
+    ("quimper", ("Quimper", 47.9960, -4.1020, "Bretagne")),
+    ("corte", ("Corte", 42.3061, 9.1500, "Corse")),
 ])
 
 # localité écrite dans le tableur -> (pôle carte, libellé affiché)
@@ -144,6 +162,43 @@ LOCALITIES = {
     "le tampon": ("reunion", "Le Tampon (La Réunion)"),
     "pointe-a-pitre": ("guadeloupe", "Pointe-à-Pitre"),
     "fort-de-france": ("martinique", "Fort-de-France"),
+    # catalogue complet
+    "paris la defense": ("paris", "Paris-La Défense"),
+    "paris – la defense": ("paris", "Paris-La Défense"),
+    "region parisienne": ("paris", "Région parisienne"),
+    "evry-courcouronnes": ("paris", "Évry-Courcouronnes"),
+    "malakoff": ("paris", "Malakoff"),
+    "creteil": ("paris", "Créteil"),
+    "noisiel": ("paris", "Noisiel"),
+    "serris": ("paris", "Serris"),
+    "montreuil": ("paris", "Montreuil"),
+    "villeneuve-d'ascq": ("lille", "Villeneuve-d'Ascq"),
+    "dunkerque": ("dunkerque", "Dunkerque"),
+    "beauvais": ("beauvais", "Beauvais"),
+    "creil": ("beauvais", "Creil"),
+    "cambrai": ("valenciennes", "Cambrai"),
+    "cherbourg": ("cherbourg", "Cherbourg"),
+    "troyes": ("troyes", "Troyes"),
+    "mulhouse": ("mulhouse", "Mulhouse"),
+    "besancon": ("besancon", "Besançon"),
+    "limoges": ("limoges", "Limoges"),
+    "bayonne": ("bayonne", "Bayonne"),
+    "le mans": ("le-mans", "Le Mans"),
+    "saint-nazaire": ("saint-nazaire", "Saint-Nazaire"),
+    "quimper": ("quimper", "Quimper"),
+    "corte": ("corte", "Corte"),
+    "echirolles": ("grenoble", "Échirolles"),
+    "saint-martin-d'heres": ("grenoble", "Saint-Martin-d'Hères"),
+    "la garde": ("toulon", "La Garde"),
+    "cannes": ("nice", "Cannes"),
+    "foix": ("toulouse", "Foix"),
+    "schoelcher": ("martinique", "Schœlcher"),
+    "martinique": ("martinique", "Martinique"),
+    "guadeloupe": ("guadeloupe", "Guadeloupe"),
+    "la reunion": ("reunion", "La Réunion"),
+    "cayenne": ("guyane", "Cayenne"),
+    "nouvelle-caledonie": ("nouvelle-caledonie", "Nouméa"),
+    "faa'a": ("polynesie", "Faa'a (Tahiti)"),
 }
 
 
@@ -320,6 +375,8 @@ TYPES = {
     "communication": "École de communication",
     "iae": "IAE",
     "universite": "Université",
+    "specialisee": "École spécialisée",
+    "autre": "Autre établissement",
 }
 
 # ---------------------------------------------------------------------------
@@ -610,6 +667,366 @@ def summary_for(sid, name, stype, resumes):
 
 
 # ---------------------------------------------------------------------------
+# Catalogue complet (Google Sheet « liste des écoles complètes », décembre 2026)
+# ---------------------------------------------------------------------------
+# Établissements ajoutés avec le catalogue complet : id, nom, nom court, type, villes, alias du tableur
+CATALOGUE_SCHOOLS = [
+    ("icd", "ICD – IGENSIA School of Business", "ICD", "commerce", ["paris", "toulouse"], ["ICD – IGENSIA School of Business"]),
+    ("scbs", "South Champagne Business School", "SCBS", "commerce", ["troyes"], ["South Champagne Business School (SCBS)"]),
+    ("sciencescom", "Audencia SciencesCom", "SciencesCom", "communication", ["nantes"], ["Audencia SciencesCom"]),
+    ("ejcam", "EJCAM – Aix-Marseille Université", "EJCAM", "communication", ["aix", "marseille"], ["EJCAM – Aix-Marseille Université"]),
+    ("amos", "AMOS Sport Business School", "AMOS", "specialisee", [], ["AMOS Sport Business School"]),
+    ("efab", "EFAB", "EFAB", "specialisee", [], ["EFAB"]),
+    ("efht", "EFHT", "EFHT", "specialisee", ["paris"], ["EFHT"]),
+    ("escaet", "ESCAET", "ESCAET", "specialisee", ["aix"], ["ESCAET"]),
+    ("espi", "ESPI – École supérieure des professions immobilières", "ESPI", "specialisee", [],
+     ["ESPI – École supérieure des professions immobilières"]),
+    ("gaming-campus", "Gaming Campus – G. Business", "Gaming Campus", "specialisee", ["paris"], ["Gaming Campus – G. Business"]),
+    ("icart", "ICART", "ICART", "specialisee", [], ["ICART"]),
+    ("iim", "IIM Digital School", "IIM", "specialisee", ["paris"], ["IIM Digital School"]),
+    ("imsi", "IMSI", "IMSI", "specialisee", [], ["IMSI"]),
+    ("isteli", "ISTELI – AFTRAL", "ISTELI", "specialisee", [], ["ISTELI – AFTRAL"]),
+    ("mydigitalschool", "MyDigitalSchool", "MyDigitalSchool", "specialisee", [], ["MyDigitalSchool"]),
+    ("supdeluxe", "Sup de Luxe – EDC Paris Business School", "Sup de Luxe", "specialisee", ["paris"],
+     ["Sup de Luxe – EDC Paris Business School"]),
+    ("tunon", "Tunon – École internationale", "Tunon", "specialisee", [], ["Tunon – École internationale"]),
+    ("win-sport", "WIN Sport School", "WIN Sport School", "specialisee", [], ["WIN Sport School"]),
+    ("sciencespo", "Sciences Po", "Sciences Po", "autre", ["paris"], ["Sciences Po Paris"]),
+    ("cfa-cci-guadeloupe", "CFA de la CCI des Îles de Guadeloupe", "CFA CCI Guadeloupe", "autre", ["guadeloupe"],
+     ["CFA de la CCI des Îles de Guadeloupe"]),
+    # IAE
+    ("iae-angers", "IAE Angers", "IAE Angers", "iae", ["angers"], ["IAE Angers"]),
+    ("iae-corse", "IAE Corse", "IAE Corse", "iae", ["corte"], ["IAE Corse"]),
+    ("iae-evry", "IAE Évry Paris-Saclay", "IAE Évry", "iae", ["paris"], ["IAE Évry Paris-Saclay"]),
+    ("iae-la-rochelle", "IAE La Rochelle", "IAE La Rochelle", "iae", ["la-rochelle"], ["IAE La Rochelle"]),
+    ("iae-limoges", "IAE Limoges", "IAE Limoges", "iae", ["limoges"], ["IAE Limoges"]),
+    ("iae-nantes", "IAE Nantes", "IAE Nantes", "iae", ["nantes"], ["IAE Nantes"]),
+    ("iae-nouvelle-caledonie", "IAE Nouvelle-Calédonie", "IAE Nouvelle-Calédonie", "iae", ["nouvelle-caledonie"],
+     ["IAE Nouvelle-Calédonie"]),
+    ("iae-pau-bayonne", "IAE Pau-Bayonne", "IAE Pau-Bayonne", "iae", ["bayonne"], ["IAE Pau-Bayonne"]),
+    ("iae-reims", "IAE Reims-Troyes", "IAE Reims-Troyes", "iae", ["reims"], ["IAE Reims-Troyes"]),
+    # Universités
+    ("amu", "Aix-Marseille Université", "Aix-Marseille", "universite", ["aix"], ["Aix-Marseille Université"]),
+    ("univ-la-rochelle", "La Rochelle Université", "La Rochelle Univ.", "universite", ["la-rochelle"], ["La Rochelle Université"]),
+    ("univ-le-mans", "Le Mans Université", "Le Mans Univ.", "universite", ["le-mans"], ["Le Mans Université"]),
+    ("nantes-univ", "Nantes Université", "Nantes Univ.", "universite", ["saint-nazaire"], ["Nantes Université"]),
+    ("ube", "Université Bourgogne Europe", "Bourgogne Europe", "universite", ["dijon"], ["Université Bourgogne Europe"]),
+    ("uca", "Université Clermont Auvergne", "Clermont Auvergne", "universite", ["clermont"], ["Université Clermont Auvergne"]),
+    ("univ-cote-azur", "Université Côte d'Azur", "Côte d'Azur", "universite", ["nice"], ["Université Côte d’Azur"]),
+    ("ubo", "Université de Bretagne Occidentale", "UBO", "universite", ["quimper"], ["Université de Bretagne Occidentale"]),
+    ("unicaen", "Université de Caen Normandie", "Caen Normandie", "universite", ["caen"], ["Université de Caen Normandie"]),
+    ("univ-guyane", "Université de Guyane", "Univ. Guyane", "universite", ["guyane"], ["Université de Guyane"]),
+    ("uha", "Université de Haute-Alsace", "Haute-Alsace", "universite", ["mulhouse"], ["Université de Haute-Alsace"]),
+    ("upf", "Université de la Polynésie française", "Univ. Polynésie", "universite", ["polynesie"],
+     ["Université de la Polynésie française"]),
+    ("univ-lille", "Université de Lille", "Univ. Lille", "universite", ["lille"], ["Université de Lille"]),
+    ("univ-lorraine", "Université de Lorraine", "Univ. Lorraine", "universite", ["nancy"], ["Université de Lorraine"]),
+    ("upjv-oise", "UPJV – IUT de l'Oise", "IUT de l'Oise", "universite", ["beauvais"],
+     ["Université de Picardie Jules Verne – IUT Oise"]),
+    ("univ-poitiers", "Université de Poitiers", "Univ. Poitiers", "universite", ["poitiers"], ["Université de Poitiers"]),
+    ("unistra", "Université de Strasbourg", "Univ. Strasbourg", "universite", ["strasbourg"], ["Université de Strasbourg"]),
+    ("univ-toulon", "Université de Toulon", "Univ. Toulon", "universite", ["toulon"], ["Université de Toulon"]),
+    ("univ-antilles", "Université des Antilles", "Univ. Antilles", "universite", ["guadeloupe", "martinique"],
+     ["Université des Antilles"]),
+    ("ulco", "Université du Littoral Côte d'Opale", "ULCO", "universite", ["dunkerque"], ["Université du Littoral Côte d’Opale"]),
+    ("univ-angers", "Université d'Angers – ESTHUA", "ESTHUA Angers", "universite", ["angers"],
+     ["Université d’Angers – ESTHUA / INNTO"]),
+    ("univ-artois", "Université d'Artois", "Univ. Artois", "universite", ["arras"], ["Université d’Artois"]),
+    ("uga", "Université Grenoble Alpes", "UGA", "universite", ["grenoble"], ["Université Grenoble Alpes"]),
+    ("univ-eiffel", "Université Gustave Eiffel", "Gustave Eiffel", "universite", ["paris"], ["Université Gustave Eiffel"]),
+    ("univ-le-havre", "Université Le Havre Normandie", "Le Havre Normandie", "universite", ["le-havre"],
+     ["Université Le Havre Normandie"]),
+    ("umlp", "Université Marie et Louis Pasteur", "Marie et Louis Pasteur", "universite", ["besancon"],
+     ["Université Marie et Louis Pasteur"]),
+    ("paris1", "Université Paris 1 Panthéon-Sorbonne", "Paris 1", "universite", ["paris"], ["Université Paris 1 Panthéon-Sorbonne"]),
+    ("paris8", "Université Paris 8", "Paris 8", "universite", ["paris"], ["Université Paris 8"]),
+    ("paris-cite", "Université Paris Cité", "Paris Cité", "universite", ["paris"], ["Université Paris Cité"]),
+    ("dauphine", "Université Paris Dauphine-PSL", "Dauphine-PSL", "universite", ["paris"], ["Université Paris Dauphine-PSL"]),
+    ("upec", "Université Paris-Est Créteil", "UPEC", "universite", ["paris"], ["Université Paris-Est Créteil"]),
+    ("paul-valery", "Université Paul-Valéry Montpellier 3", "Paul-Valéry", "universite", ["montpellier"],
+     ["Université Paul-Valéry Montpellier 3"]),
+    ("uphf", "Université Polytechnique Hauts-de-France", "UPHF", "universite", ["valenciennes"],
+     ["Université Polytechnique Hauts-de-France"]),
+    ("ut-capitole", "Université Toulouse Capitole", "Toulouse Capitole", "universite", ["toulouse"], ["Université Toulouse Capitole"]),
+    ("ut2j", "Université Toulouse Jean Jaurès", "Toulouse Jean Jaurès", "universite", ["toulouse"],
+     ["Université Toulouse Jean Jaurès"]),
+]
+
+# Noms du catalogue qui désignent un établissement déjà présent dans ATLAS
+CATALOGUE_ALIASES = {
+    "IAE Rouen": "iae-rouen", "IAE Tours": "iae-tours", "iaelyon": "iaelyon",
+    "Toulouse School of Management": "tsm", "Université Paris-Panthéon-Assas": "assas",
+    "IFP – Paris-Panthéon-Assas": "assas", "Montpellier Management": "iae-montpellier",
+    "Montpellier Business School": "mbs", "Burgundy School of Business (BSB)": "bsb", "EM Strasbourg": "emstrasbourg",
+    "ESCE International Business School": "esce", "ESP – École supérieure de publicité": "esp",
+    "Grenoble École de Management": "gem", "Grenoble IAE – INP": "grenoble-iae", "IAE Aix-Marseille": "iae-aix",
+    "IAE Metz": "iae-metz", "IAE Nancy": "iae-nancy", "IAE Paris-Est": "iae-paris-est",
+    "IAE Paris-Sorbonne": "iae-paris-sorbonne", "INSEEC Grande École": "inseec", "ISCOM": "iscom",
+    "ISEGCOM": "isegcom", "ISM-IAE Versailles": "ism-iae-versailles", "Sup de Pub": "supdepub",
+    "SUP'DE COM": "supdecom", "ECS – European Communication School": "ecs", "EFAP": "efap", "ESUPCOM": "esupcom",
+    "ISIT – Institut de management et de communication interculturels": "isit", "Cnam": "cnam",
+}
+
+CAT_TYPES = {
+    "Écoles de commerce et de management": "commerce",
+    "IAE – Écoles universitaires de management": "iae",
+    "Universités": "universite",
+    "Écoles de communication et de médias": "communication",
+    "Écoles spécialisées": "specialisee",
+    "Autres établissements et instituts": "autre",
+}
+
+# Mots ignorés pour comparer deux intitulés
+TITLE_STOP = set("in of the de des du la le les et and en a au aux pour mention master masters msc programme grande "
+                 "ecole pge parcours specialisation specialite m1 m2 management business school s d l to from with "
+                 "track majeure".split())
+
+
+def title_tokens(t):
+    return {w for w in re.sub(r"[^a-z0-9]+", " ", fold(t)).split() if w not in TITLE_STOP and len(w) > 1}
+
+
+def same_formation(t1, t2):
+    a, b = title_tokens(t1), title_tokens(t2)
+    if not a or not b:
+        return False
+    j = len(a & b) / len(a | b)
+    return j >= 0.6 or (j >= 0.5 and (a <= b or b <= a))
+
+
+def cat_places(raw, sid):
+    """Campus du catalogue -> [(pôle, libellé)], dédoublonné par pôle."""
+    t = re.sub(r"\(exemples?\)", "", raw)
+    t = t.replace(";", ",")
+    if re.search(r"confirm|vérif|précis", t, re.I):
+        return []
+    if sid == "paris8":
+        t = re.sub(r"Saint-Denis", "Paris", t)
+    places = parse_places(t)
+    out, hubs = [], set()
+    for h, lbl in places:
+        if h not in hubs:
+            hubs.add(h)
+            out.append((h, lbl))
+    return out
+
+
+ALT_DETAILS = [
+    (r"100 ?%", "oui", "Formation 100 % en alternance."),
+    (r"^oui – (12 ou 24 mois|12 mois|24 mois|1 ou 2 ans|deux ans|jusqu.a 24 mois)$", "oui", None),
+    (r"^oui – 1 ou 2 ans a paris", "oui", "Alternance sur 1 ou 2 ans, sur le campus de Paris."),
+    (r"^oui \(cycle 24 mois possible\)", "oui", "Cycle de 24 mois possible en alternance."),
+    (r"^oui – m1 possible et m2|^oui – m1 ou m2", "oui", "Alternance possible en M1 et en M2."),
+    (r"^oui – des m1", "oui", "Alternance possible dès le M1."),
+    (r"^oui – (m2|5e annee|m2 possible)$|^possible en m2", "parcours", "Alternance possible en M2 (dernière année)."),
+    (r"^oui – m2 a lyon", "parcours", "Alternance possible en M2, sur le campus de Lyon."),
+    (r"^oui \(aix\)", "parcours", "Alternance possible sur le campus d'Aix-en-Provence."),
+    (r"^oui – flexible track", "parcours", "Alternance possible uniquement dans le Flexible Track."),
+    (r"^oui pour les mba", "parcours", "Alternance possible pour les MBA ; selon le parcours pour les MSc."),
+    (r"^oui – filiere apprentissage|^oui – filieres dediees", "oui", "Filière dédiée en apprentissage."),
+    (r"selon parcours|selon campus|parcours specifiques|alternance proposee", "parcours", ""),
+    (r"^oui|^alternance$|^initiale? (/|ou) alternance$|^oui / initial", "oui", ""),
+    (r"^non\b(?! (verifi|document|renseign))|^initiale$", "non", ""),
+]
+
+
+def cat_alternance(raw):
+    t = fold(raw).strip()
+    for rx, status, detail in ALT_DETAILS:
+        if re.search(rx, t):
+            if detail is None:
+                rest = re.sub(r"^oui – ", "", raw.strip())
+                detail = f"Alternance sur {rest.replace('deux ans', '2 ans').replace('jusqu’à', 'jusqu’à')}."
+            if status == "non":
+                detail = "Formation à temps plein." if "temps plein" in t else ""
+            labels = {"oui": "Alternance possible", "parcours": "Alternance selon le parcours", "non": "Temps plein"}
+            return {"statut": status, "label": labels[status], "detail": detail}
+    # non renseigné dans le catalogue : rien n'est affiché comme acquis
+    return {"statut": "nc", "label": "", "detail": ""}
+
+
+def cat_reconnaissance(raw, dcode, title):
+    t = fold(raw)
+    default = DIPLOMAS[dcode][1]
+    if "sciences po" in t:
+        return "Diplôme de Sciences Po · grade de Master"
+    if "psl" in t:
+        return "Diplôme d'établissement (PSL) · grade de Master"
+    if "diplome national de master" in t:
+        return "Diplôme national · grade de Master"
+    grade_ok = "grade de master" in t and not re.search(r"grade non verifie|pas de grade|grade[^;]{0,25}(a confirmer|a verifier|specifique)", t)
+    if dcode == "msc" and "reconnaissance du msc distincte" in t:
+        grade_ok = False
+    if grade_ok:
+        if re.search(r"vise|dessmi|desmi", t) and dcode != "msc":
+            return "Diplôme visé · grade de Master"
+        if dcode == "msc":
+            return "MSc · grade de Master"
+        if re.search(r"vise|dessmi|desmi", t):
+            return "Diplôme visé · grade de Master"
+        return "Grade de Master · Bac+5"
+    if re.search(r"diplome vise bac\+5", t) and dcode != "msc":
+        return "Diplôme visé · Bac+5"
+    if re.search(r"rncp|niveau 7", t):
+        return "MSc · titre RNCP niveau 7" if dcode == "msc" else "Titre RNCP niveau 7 · Bac+5"
+    if dcode == "pge" and "grade de master" in t:
+        return default
+    return default
+
+
+def cat_acces(raw):
+    a = acces(raw)
+    t = fold(raw)
+    if "non accessible directement au bac+3" in t:
+        a["code"], a["label"] = "bac4", "Entrée à Bac+4"
+    if not a["code"]:
+        a["code"], a["label"] = "bac3", "Accessible après le BUT TC"
+    d = a["detail"]
+    d = re.sub(r"\s+(indiqué|annoncé|proposé)( au catalogue)?\b", "", d)
+    d = re.sub(r"^Bac\+3 ; sélection\.?$", "Bac+3 ; admission sur sélection.", d)
+    a["detail"] = d
+    return a
+
+
+def cat_text(raw):
+    """Texte court du catalogue (débouchés) : sans mention éditoriale."""
+    t = (raw or "").strip()
+    if not t or META.search(t):
+        t = "; ".join(c for c in re.split(r"\s*;\s*", t) if c and not META.search(c))
+    t = re.sub(r"\s+", " ", t).strip(" ;,.")
+    if not t:
+        return ""
+    return t[0].upper() + t[1:] + "."
+
+
+def cat_link_label(u, first):
+    h = urlparse(u).netloc
+    if "onisep" in h:
+        return "Fiche Onisep"
+    if "monmaster" in h:
+        return "Mon Master"
+    if "iae-france" in h:
+        return "Annuaire IAE France"
+    return "Page officielle de la formation" if first else "Admissions et diplôme"
+
+
+def merge_catalogue(rows, schools, alias, formations):
+    """Ajoute les formations du catalogue complet absentes d'ATLAS ; complète les débouchés des autres."""
+    by_school = {}
+    for f in formations:
+        by_school.setdefault(f["ecole"], []).append(f)
+    folded = {fold(a).strip(): sid for a, sid in alias.items()}
+    for sid, sc in schools.items():
+        folded.setdefault(fold(sc["nom"]).strip(), sid)
+        folded.setdefault(fold(sc["court"]).strip(), sid)
+    added = matched = 0
+    for r in rows:
+        r = r + [""] * (17 - len(r))
+        etab, cat, titre, campus, alt, dipl, adm, dnm, dom, deb = r[:10]
+        src_f, src_a = r[12], r[13]
+        sid = alias.get(etab.strip()) or CATALOGUE_ALIASES.get(etab.strip()) or folded.get(fold(etab).strip())
+        if not sid:
+            raise SystemExit(f"Établissement du catalogue non reconnu : {etab!r}")
+        school = schools[sid]
+        titre = clean_title(titre.strip())
+        debouches = cat_text(deb)
+        is_dnm = fold(dnm).startswith("oui") or "diplome national de master" in fold(dipl)
+        pcat = "Master universitaire" if is_dnm else ""
+        if re.search(r"programme grande [ée]cole|\bPGE\b|master in management|grande [ée]cole", titre, re.I):
+            pcat = "Programme Grande École"
+        dcode, dlabel, _ = diploma_of(pcat, titre, school["type"], dipl)
+        if dcode in ("msc", "mastere") and school["type"] in ("specialisee", "autre", "communication") \
+                and not re.search(r"\bMSc\b|master of science", titre, re.I):
+            dcode = "mastere" if not re.search(r"^master\b", titre, re.I) else dcode
+            dlabel = DIPLOMAS[dcode][0]
+        generic = not title_tokens(titre)
+        twin = next((f for f in by_school.get(sid, []) if same_formation(f["titre"], titre)
+                     or (generic and f["diplome"] == dcode and not title_tokens(f["titre"]))), None)
+        if twin:
+            matched += 1
+            if debouches and not twin.get("debouches"):
+                twin["debouches"] = debouches
+            continue
+        places = cat_places(campus, sid)
+        if places:
+            hubs = [h for h, _ in places]
+            lieu = " · ".join(lbl for _, lbl in places)
+        else:
+            hubs = list(school["villes"])
+            lieu = "Plusieurs campus" if len(hubs) > 1 else (CITIES[hubs[0]][0] if hubs else "")
+            if not hubs and re.search(r"france", campus, re.I):
+                lieu = "France métropolitaine"
+        for h in hubs:
+            if h not in school["villes"]:
+                school["villes"].append(h)
+        reco = cat_reconnaissance(dipl, dcode, titre)
+        doms = domains_of(titre, f"{dom} {deb}")
+        dl = DOMAINS[doms[0]]
+        desc = f"Formation orientée {dl[0].lower()} : {dl[2]}"
+        acc = cat_acces(adm)
+        links, seen_u = [], set()
+        for u in (good_url(src_f), good_url(src_a)):
+            if u and u not in seen_u and "github.com" not in u and "information.monmaster" not in u:
+                seen_u.add(u)
+                links.append({"label": cat_link_label(u, not links), "url": u})
+        cand = "Candidature en M1 sur la plateforme nationale Mon Master." if is_dnm else ""
+        f = {
+            "id": f"f{len(formations) + 1}",
+            "ecole": sid,
+            "titre": titre,
+            "diplome": dcode,
+            "diplomeLabel": dlabel,
+            "reconnaissance": reco,
+            "domaines": doms,
+            "lieu": lieu,
+            "villes": hubs,
+            "description": desc,
+            "alternance": cat_alternance(alt),
+            "acces": acc,
+            "mobilite": "",
+            "candidature": cand,
+            "monMaster": is_dnm,
+            "scoreIae": bool(re.search(r"score iae", adm, re.I)),
+            "liens": links,
+        }
+        if debouches:
+            f["debouches"] = debouches
+        formations.append(f)
+        by_school.setdefault(sid, []).append(f)
+        added += 1
+    return added, matched
+
+
+OUTREMER_HUBS = ("guyane", "guadeloupe", "martinique", "nouvelle-caledonie", "polynesie")
+# Collectivités dont les masters ne relèvent pas forcément de la plateforme Mon Master
+HORS_MON_MASTER = ("iae-nouvelle-caledonie", "upf")
+
+
+def generic_summary(s, fs):
+    """Présentation factuelle d'un établissement sans résumé fourni, à partir de ses formations."""
+    kind = {"commerce": "une école de commerce et de management", "communication": "une école de communication",
+            "specialisee": "une école spécialisée", "autre": "un établissement d'enseignement supérieur",
+            "iae": "une école universitaire de management (IAE)", "universite": "une université"}[s["type"]]
+    n = len(fs)
+    dips = [k for k, _ in Counter(f["diplomeLabel"] for f in fs).most_common(3)]
+    doms = [DOMAINS[d][0].lower() for d, _ in Counter(d for f in fs for d in f["domaines"]).most_common(2)]
+    villes = [v for v in s["villes"] if v in CITIES]
+    if len(villes) == 1:
+        v = villes[0]
+        name = "Île-de-France" if v == "paris" else CITIES[v][0]
+        prep = "en" if v in OUTREMER_HUBS or v == "paris" else "à"
+        where = f" Les formations ont lieu {prep} {name}."
+    elif villes:
+        names = [CITIES[v][0] for v in villes]
+        where = f" Campus : {', '.join(names[:-1])} et {names[-1]}."
+    else:
+        where = ""
+    what = "formation accessible" if n == 1 else "formations accessibles"
+    return (f"{s['nom']} est {kind}. ATLAS référence {n} {what} après un BUT TC, "
+            f"principalement en {' et '.join(doms)}. Diplômes proposés : {', '.join(dips)}.{where}")
+
+
+# ---------------------------------------------------------------------------
 def main():
     src = json.load(open(os.path.join(DATA, "formations-source.json"), encoding="utf-8"))
     resumes = json.load(open(os.path.join(DATA, "resumes-source.json"), encoding="utf-8"))
@@ -624,6 +1041,10 @@ def main():
             alias[a] = sid
     for sid, name, aliases in IAE:
         schools[sid] = {"id": sid, "nom": name, "court": name.replace(" School of Management", ""), "type": "iae", "villes": []}
+        for a in aliases:
+            alias[a] = sid
+    for sid, name, short, stype, cities, aliases in CATALOGUE_SCHOOLS:
+        schools[sid] = {"id": sid, "nom": name, "court": short, "type": stype, "villes": list(cities)}
         for a in aliases:
             alias[a] = sid
 
@@ -699,6 +1120,30 @@ def main():
             "liens": links,
         })
 
+    # Catalogue complet : nouvelles formations et débouchés
+    catalogue = json.load(open(os.path.join(DATA, "catalogue-source.json"), encoding="utf-8"))
+    n_before = len(formations)
+    added, matched = merge_catalogue(catalogue["lignes"], schools, alias, formations)
+    # dédoublonnage interne au catalogue déjà fait dans merge_catalogue (par établissement)
+    print(f"catalogue : {added} formations ajoutées, {matched} déjà présentes (sur {len(catalogue['lignes'])} lignes)")
+    new_ids = {f["id"] for f in formations[n_before:]}
+    # doublons hérités : intitulés génériques identiques dans un même établissement (ex. deux fiches « PGE »)
+    kept, generic_seen = [], set()
+    for f in formations:
+        if not title_tokens(f["titre"]):
+            k = (f["ecole"], f["diplome"])
+            if k in generic_seen:
+                continue
+            generic_seen.add(k)
+        kept.append(f)
+    print(f"doublons génériques retirés : {len(formations) - len(kept)}")
+    formations[:] = kept
+    for f in (f for f in formations if f["id"] in new_ids):
+        if f["ecole"] in HORS_MON_MASTER:
+            f["monMaster"], f["candidature"] = False, ""
+        for d in f["domaines"]:
+            domains_used[d] += 1
+
     # Compléments écoles
     for sid, s in schools.items():
         fs = [f for f in formations if f["ecole"] == sid]
@@ -707,6 +1152,8 @@ def main():
                 s["villes"].insert(0 if c == "grenoble" else len(s["villes"]), c)
         s["nbFormations"] = len(fs)
         s["resume"] = summary_for(sid, s["nom"], s["type"], resumes)
+        if fs and (not s["resume"] or sid in HORS_MON_MASTER):
+            s["resume"] = generic_summary(s, fs)
         img = images.get(sid, {})
         s["logo"] = img.get("logo")
         s["logoRatio"] = img.get("logoRatio")
@@ -719,7 +1166,7 @@ def main():
                     hosts[h] += 1
         s["site"] = f"https://{hosts.most_common(1)[0][0]}/" if hosts else ""
         alts = Counter(f["alternance"]["statut"] for f in fs)
-        s["alternance"] = "oui" if alts.get("oui") else ("parcours" if alts.get("parcours") else ("non" if fs else ""))
+        s["alternance"] = "oui" if alts.get("oui") else ("parcours" if alts.get("parcours") else ("non" if alts.get("non") else ""))
         s["diplomes"] = sorted({f["diplome"] for f in fs}, key=list(DIPLOMAS).index)
         dcount = Counter(d for f in fs for d in f["domaines"])
         s["domaines"] = [d for d, _ in dcount.most_common(4)]

@@ -48,6 +48,7 @@ assets/
   fonts/                 polices auto-hébergées
 data/
   formations-source.json export du Google Sheet « Liste nationale »
+  catalogue-source.json  export du Google Sheet « liste des écoles complètes » (onglet « Détails des formations »)
   resumes-source.json    résumés des écoles (PDF des dossiers zip)
   images.json            manifeste des images
 tools/                   scripts Python qui régénèrent les fichiers ci-dessus
@@ -56,14 +57,20 @@ tools/                   scripts Python qui régénèrent les fichiers ci-dessus
 ## Mettre à jour les données
 
 1. **Formations** : exporter l'onglet « Liste nationale » du Google Sheet et remplacer `lignes` dans `data/formations-source.json` (mêmes colonnes).
+   **Catalogue complet** : exporter l'onglet « Détails des formations » et remplacer `lignes` dans `data/catalogue-source.json`.
+   Les lignes déjà présentes dans ATLAS (même établissement, intitulé proche) ne sont pas dupliquées : seuls leurs débouchés sont repris ;
+   les autres deviennent de nouvelles fiches. Une alternance « non vérifiée / à confirmer » n'est pas affichée.
 2. **Logos / photos** : déposer les dossiers d'écoles puis lancer
    `python3 tools/build_images.py <dossier écoles de commerce> <dossier écoles de communication> <dossier universités/IAE>`
    (ajouter l'école dans `FOLDERS` ou `UNIV_FOLDERS` si elle est nouvelle, et son résumé dans `data/resumes-source.json`).
 3. **Régénérer les données du site** : `python3 tools/build_data.py`
-   - une nouvelle école doit être déclarée dans `SCHOOLS` ou `IAE` (nom, type, villes, alias du tableur) ;
+   - une nouvelle école doit être déclarée dans `SCHOOLS`, `IAE` ou `CATALOGUE_SCHOOLS` (nom, type, villes, alias du tableur) ;
+   - types d'établissement : commerce, communication, IAE, université, école spécialisée, autre établissement ;
    - les mentions du type « à vérifier / non confirmé » du tableur sont retirées automatiquement ;
    - le domaine de chaque formation est déduit de son intitulé (`DOMAINS`).
 4. Les dates de concours se modifient dans `assets/js/app.js` (tableau `DATES`), le Top 20 dans `TOP20` (`tools/build_data.py`).
+
+5. **Carte** : `python3 tools/build_map.py <regions> <guadeloupe> <martinique> <reunion> <guyane> <nouvelle-caledonie> <polynesie>` (GeoJSON).
 
 Prévisualiser en local : `python3 -m http.server` puis ouvrir http://localhost:8000.
 

@@ -13,7 +13,7 @@
   const m = TYPE_META[e.type];
   document.title = `${f.titre} · ${e.court} — ATLAS`;
   const photo = e.photos[0];
-  const publicFees = e.type === "iae" || e.type === "universite" || e.id === "celsa";
+  const publicFees = (e.type === "iae" || e.type === "universite" || e.id === "celsa") && e.id !== "dauphine";
   const DIPLOMA_TEXT = {
     master: "Diplôme national de master : reconnaissance académique complète (grade de master), inscrit de droit au RNCP niveau 7.",
     pge: "Diplôme d'école visé par l'État et conférant le grade de master lorsque le programme est reconnu.",
@@ -22,7 +22,7 @@
     ms: "Label de la Conférence des grandes écoles, accessible après un Bac+5.",
     mba: "Programme de management ; certains MBA sont enregistrés au RNCP niveau 7.",
   };
-  const altText = f.alternance.detail || ({ oui: "L'alternance est possible pour cette formation.", parcours: "L'alternance est proposée sur certains parcours ou spécialités : le rythme dépend de la spécialité choisie.", non: "Formation suivie à temps plein, avec stage." }[f.alternance.statut]);
+  const altText = f.alternance.detail || ({ oui: "L'alternance est possible pour cette formation.", parcours: "L'alternance est proposée sur certains parcours ou spécialités : le rythme dépend de la spécialité choisie.", non: "Formation suivie à temps plein, avec stage.", nc: "Le rythme (formation initiale ou alternance) est précisé sur la page officielle de la formation." }[f.alternance.statut]);
   const others = (A.formationsParEcole.get(e.id) || []).filter((x) => x.id !== f.id).slice(0, 6);
   const similar = D.formations.filter((x) => x.ecole !== e.id && x.domaines[0] === f.domaines[0] && x.acces.code === "bac3")
     .sort((a, b) => (A.ecoles.get(a.ecole).rang || 99) - (A.ecoles.get(b.ecole).rang || 99)).slice(0, 4);
@@ -63,10 +63,11 @@
             <div><dt>Reconnaissance</dt><dd>${esc(f.reconnaissance)}<br><span class="muted">${esc(DIPLOMA_TEXT[f.diplome] || "")}</span> <a href="diplomes.html">Comprendre les diplômes</a></dd></div>
             <div><dt>Admission après un BUT TC</dt><dd>${f.acces.label ? `<strong>${esc(f.acces.label)}.</strong> ` : ""}${esc(f.acces.detail || "Les conditions d'entrée figurent sur la page officielle de la formation.")}</dd></div>
             ${f.candidature ? `<div><dt>Comment candidater</dt><dd>${esc(f.candidature)}${f.monMaster ? ` <a href="https://www.monmaster.gouv.fr/" target="_blank" rel="noopener">Mon Master</a>` : ""}</dd></div>` : ""}
-            <div><dt>Formation initiale ou alternance</dt><dd><strong>${esc(f.alternance.label)}.</strong> ${esc(altText)} <a href="alternance.html">Initial ou alternance ?</a></dd></div>
+            <div><dt>Formation initiale ou alternance</dt><dd>${f.alternance.label ? `<strong>${esc(f.alternance.label)}.</strong> ` : ""}${esc(altText)} <a href="alternance.html">Initial ou alternance ?</a></dd></div>
             <div><dt>Coût de la formation</dt><dd>${publicFees ? "Établissement public : frais d'inscription universitaires fixés chaque année par l'État (quelques centaines d'euros par an)." : "Les frais de scolarité sont publiés par l'établissement sur sa page officielle."} En alternance, les frais de formation sont pris en charge par l'entreprise.</dd></div>
             ${f.mobilite ? `<div><dt>International</dt><dd>${esc(f.mobilite)}</dd></div>` : ""}
-            <div><dt>Domaines et débouchés</dt><dd>${f.domaines.map((d) => `<strong>${esc(D.domaines[d].label)}</strong> : ${esc(D.domaines[d].resume)}`).join("<br>")}</dd></div>
+            ${f.debouches ? `<div><dt>Débouchés</dt><dd>${esc(f.debouches)}</dd></div>` : ""}
+            <div><dt>${f.debouches ? "Domaines" : "Domaines et débouchés"}</dt><dd>${f.domaines.map((d) => `<strong>${esc(D.domaines[d].label)}</strong> : ${esc(D.domaines[d].resume)}`).join("<br>")}</dd></div>
             <div><dt>Liens officiels</dt><dd>${f.liens.length ? f.liens.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join(" · ") : "—"}${e.site ? ` · <a href="${esc(e.site)}" target="_blank" rel="noopener">Site de l'établissement</a>` : ""}</dd></div>
           </dl>
           ${others.length ? `<h3 style="margin:44px 0 12px">Autres formations ${esc(e.court)}</h3><div style="display:flex;flex-direction:column;gap:12px">${others.map((x) => A.formationCard(x, { showSchool: false })).join("")}</div>` : ""}
