@@ -2045,3 +2045,29 @@ html.has-cookie-modal { overflow: hidden; }
 .r-empty { text-align: left; background: #fff; border-style: solid; }
 .r-limits { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 8px; }
 .r-limits li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px dashed var(--ligne); }
+
+/* =====================================================================
+   Relief animé sur tout le site (en-têtes, fiches, pied de page)
+   ===================================================================== */
+.page-hero.has-terrain::before, .site-footer.has-terrain::before { display: none; }
+.page-hero > .wrap, .school-hero > .wrap, .school-hero > .hero__edge, .page-hero > .hero__edge { position: relative; z-index: 1; }
+.terrain--overlay { z-index: 0; pointer-events: none; }
+.r-intro { position: relative; overflow: hidden; isolation: isolate; }
+.r-intro > :not(canvas) { position: relative; }
+.hero-compass {
+  position: absolute;
+  z-index: 0;
+  top: 50%;
+  right: max(2vw, calc((100vw - 1240px) / 2 - 30px));
+  height: min(84%, 380px);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  pointer-events: none;
+  animation: compass-in 1.4s var(--ease-out) both;
+}
+.hero-compass svg { width: 100%; height: 100%; display: block; overflow: visible; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .25)); }
+.hero-compass__rose { transform-origin: 200px 200px; animation: rose-spin 160s linear infinite; }
+.hero-compass__needle { transform-origin: 200px 200px; transform: rotate(-25deg); will-change: transform; }
+@media (max-width: 1099px) { .hero-compass { right: -12%; } .hero-compass svg { opacity: .35; } }
+@media (max-width: 720px) { .hero-compass { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-compass, .hero-compass__rose { animation: none; } }

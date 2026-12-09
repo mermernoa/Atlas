@@ -493,6 +493,7 @@
       ${results.length && limiting.length ? `<p class="q-foot">Formations écartées par un seul critère : ${limiting.slice(0, 3).map(([k, n]) => `${EXCL[k].toLowerCase()} (${n})`).join(", ")}. <button type="button" class="linkish" style="color:var(--terracotta-fonce);text-decoration:underline" data-goto-step="${limiting[0][1] ? STEP_OF[limiting[0][0]] : "q8"}">Élargir</button></p>` : ""}
       <p class="q-foot">Les scores sont calculés à partir de tes réponses et des informations du catalogue ATLAS (domaines, spécialisations, secteurs, missions, parcours). Une information absente n'est jamais comptée comme favorable. Vérifie toujours les conditions sur la page officielle de la formation.</p>`;
     A.refreshFavs();
+    if (window.ATLAS_TERRAIN) window.ATLAS_TERRAIN.scan(root);
   }
   function stepLabel(id) {
     return { q1: "Parcours", q2: "Domaines", q3: "Spécialisations", q4: "Secteurs", q5: "Missions", q6: "Type de formation", q7: "Alternance", q8: "Localisation", q9: "Budget", q10: "Admission" }[id];
