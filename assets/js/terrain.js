@@ -1,7 +1,7 @@
 /* ATLAS — relief topographique animé (WebGL2), sur tout le site.
    Lignes de niveau calculées en temps réel ; la souris soulève le terrain.
    S'installe sur l'accueil ([data-terrain]), les en-têtes de page (.page-hero),
-   les fiches (.school-hero, en surimpression sur la photo) et le pied de page.
+   l'encart des résultats et le pied de page (jamais sur les photos).
    Chaque rendu se met en pause hors de l'écran ; repli sur l'illustration SVG
    si WebGL2 est indisponible ; image fixe si le mouvement est réduit. */
 (function () {
@@ -210,7 +210,6 @@
   function scan(root = document) {
     root.querySelectorAll("[data-terrain]").forEach((h) => init(h));
     root.querySelectorAll(".page-hero").forEach((h, i) => { init(h, { seed: 7 + i }); heroCompass(h); });
-    root.querySelectorAll(".school-hero").forEach((h) => init(h, { overlay: true, seed: 3 }));
     root.querySelectorAll(".r-intro").forEach((h) => init(h, { seed: 11 }));
     root.querySelectorAll(".site-footer").forEach((h) => init(h, { dark: .82, seed: 23, maxDpr: 1 }));
   }

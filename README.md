@@ -41,7 +41,8 @@ assets/
   js/map.js              carte interactive
   js/home.js, formations.js, formation.js, ecole.js, carnet.js   scripts de chaque page
   js/quiz.js             questionnaire adaptatif et calcul des scores
-  js/terrain.js          relief topographique animé (WebGL) des en-têtes, fiches et pied de page, boussole des en-têtes
+  js/terrain.js          relief topographique animé (WebGL) des en-têtes et du pied de page (jamais sur les photos), boussole des en-têtes
+  js/motion.js           animations du contenu : apparitions au défilement, titres mot par mot, chiffres, barre de lecture
   img/ecoles/            logos et photos de campus optimisés (WebP)
   img/decor/             illustrations SVG (lignes topographiques, montagnes, lierre, papier)
   fonts/                 polices auto-hébergées
