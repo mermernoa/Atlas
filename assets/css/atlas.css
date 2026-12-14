@@ -1699,7 +1699,7 @@ fieldset.fgroup { border-left: 0; border-right: 0; border-bottom: 0; margin: 0; 
 .gallery figure:has(.photo-credit) { padding-bottom: 48px; }
 .gallery figure:has(.photo-credit) figcaption { bottom: 18px; }
 .photo-credit { position: absolute; bottom: 4px; left: 8px; right: 8px; text-align: center; font-size: .64rem; line-height: 1.25; color: var(--encre-2, #5b6660); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.photo-credit--hero { left: auto; right: 12px; bottom: 8px; max-width: min(60%, 420px); text-align: right; color: rgba(255,255,255,.72); text-shadow: 0 1px 2px rgba(0,0,0,.5); z-index: 2; }
+.photo-credit--hero { left: auto; right: 16px; bottom: 64px; max-width: min(60%, 420px); text-align: right; color: rgba(255,255,255,.72); text-shadow: 0 1px 2px rgba(0,0,0,.5); z-index: 2; }
 .credits-list { font-size: .9rem; columns: 2 320px; column-gap: 32px; padding-left: 1.1em; }
 .credits-list li { break-inside: avoid; margin-bottom: 6px; }
 .campus-list { display: flex; flex-wrap: wrap; gap: 8px; }

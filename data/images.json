@@ -157,7 +157,15 @@
  },
  "escamiens": {
   "logo": "assets/img/ecoles/escamiens-logo.webp",
-  "photos": [],
+  "photos": [
+   {
+    "src": "assets/img/ecoles/escamiens-campus-1.webp",
+    "thumb": "assets/img/ecoles/escamiens-campus-1-thumb.webp",
+    "ville": "Amiens",
+    "ratio": 1.333,
+    "credit": "Kretz.biz (Wikipédia) · libre avec attribution (Wikimedia Commons)"
+   }
+  ],
   "logoRatio": 3.185
  },
  "esce": {
@@ -1088,5 +1096,380 @@
    }
   ],
   "logoRatio": 1.0
+ },
+ "kedge": {
+  "logo": "assets/img/ecoles/kedge-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/kedge-campus-1.webp",
+    "thumb": "assets/img/ecoles/kedge-campus-1-thumb.webp",
+    "ville": "Bordeaux",
+    "ratio": 1.829,
+    "credit": "M690951 · CC BY-SA 4.0 (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 2.64
+ },
+ "psb": {
+  "logo": "assets/img/ecoles/psb-logo.webp",
+  "photos": [],
+  "logoRatio": 2.658
+ },
+ "istec": {
+  "logo": "assets/img/ecoles/istec-logo.webp",
+  "photos": [],
+  "logoRatio": 1.495
+ },
+ "sciencespo": {
+  "logo": "assets/img/ecoles/sciencespo-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/sciencespo-campus-1.webp",
+    "thumb": "assets/img/ecoles/sciencespo-campus-1-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.402,
+    "credit": "Celette · CC BY-SA 4.0 (Wikimedia Commons)"
+   },
+   {
+    "src": "assets/img/ecoles/sciencespo-campus-2.webp",
+    "thumb": "assets/img/ecoles/sciencespo-campus-2-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.333,
+    "credit": "Maxou-44 · CC BY-SA 4.0 (Wikimedia Commons)"
+   },
+   {
+    "src": "assets/img/ecoles/sciencespo-campus-3.webp",
+    "thumb": "assets/img/ecoles/sciencespo-campus-3-thumb.webp",
+    "ville": "Paris",
+    "ratio": 0.671,
+    "credit": "Fred Romero from Paris, France · CC BY 2.0 (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 6.364
+ },
+ "amu": {
+  "logo": "assets/img/ecoles/amu-logo.webp",
+  "photos": [],
+  "logoRatio": 2.308
+ },
+ "univ-la-rochelle": {
+  "logo": "assets/img/ecoles/univ-la-rochelle-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/univ-la-rochelle-campus-1.webp",
+    "thumb": "assets/img/ecoles/univ-la-rochelle-campus-1-thumb.webp",
+    "ville": "La Rochelle",
+    "ratio": 1.501,
+    "credit": "Axellectrunivlr · CC BY-SA 4.0 (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 1.0
+ },
+ "univ-le-mans": {
+  "logo": "assets/img/ecoles/univ-le-mans-logo.webp",
+  "photos": [],
+  "logoRatio": 3.415
+ },
+ "nantes-univ": {
+  "logo": "assets/img/ecoles/nantes-univ-logo.webp",
+  "photos": [],
+  "logoRatio": 3.717
+ },
+ "uca": {
+  "logo": "assets/img/ecoles/uca-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/uca-campus-1.webp",
+    "thumb": "assets/img/ecoles/uca-campus-1-thumb.webp",
+    "ville": "Clermont-Ferrand",
+    "ratio": 1.778,
+    "credit": "Université Clermont Auvergne · CC BY-SA 2.0 (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 1.032
+ },
+ "univ-cote-azur": {
+  "logo": "assets/img/ecoles/univ-cote-azur-logo.webp",
+  "photos": [],
+  "logoRatio": 3.925
+ },
+ "ubo": {
+  "logo": "assets/img/ecoles/ubo-logo.webp",
+  "photos": [],
+  "logoRatio": 2.373
+ },
+ "unicaen": {
+  "logo": "assets/img/ecoles/unicaen-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/unicaen-campus-1.webp",
+    "thumb": "assets/img/ecoles/unicaen-campus-1-thumb.webp",
+    "ville": "Caen",
+    "ratio": 1.333,
+    "credit": "Karldupart · GFDL / CC BY-SA 3.0 (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 1.886
+ },
+ "uha": {
+  "logo": "assets/img/ecoles/uha-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/uha-campus-1.webp",
+    "thumb": "assets/img/ecoles/uha-campus-1-thumb.webp",
+    "ville": "Mulhouse",
+    "ratio": 1.471,
+    "credit": "Jipéto · domaine public (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 4.565
+ },
+ "univ-lille": {
+  "logo": "assets/img/ecoles/univ-lille-logo.webp",
+  "photos": [],
+  "logoRatio": 3.75
+ },
+ "univ-lorraine": {
+  "logo": "assets/img/ecoles/univ-lorraine-logo.webp",
+  "photos": [],
+  "logoRatio": 2.838
+ },
+ "uga": {
+  "logo": "assets/img/ecoles/uga-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/uga-campus-1.webp",
+    "thumb": "assets/img/ecoles/uga-campus-1-thumb.webp",
+    "ville": "Grenoble",
+    "ratio": 1.778,
+    "credit": "P baldwin89 · CC BY-SA 4.0 (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 1.618
+ },
+ "univ-eiffel": {
+  "logo": "assets/img/ecoles/univ-eiffel-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/univ-eiffel-campus-1.webp",
+    "thumb": "assets/img/ecoles/univ-eiffel-campus-1-thumb.webp",
+    "ville": "Champs-sur-Marne",
+    "ratio": 1.333,
+    "credit": "Chabe01 · CC BY-SA 4.0 (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 4.078
+ },
+ "univ-le-havre": {
+  "logo": "assets/img/ecoles/univ-le-havre-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/univ-le-havre-campus-1.webp",
+    "thumb": "assets/img/ecoles/univ-le-havre-campus-1-thumb.webp",
+    "ville": "Le Havre",
+    "ratio": 0.668,
+    "credit": "auteur inconnu · domaine public (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 2.27
+ },
+ "paris1": {
+  "logo": "assets/img/ecoles/paris1-logo.webp",
+  "photos": [],
+  "logoRatio": 2.561
+ },
+ "paris8": {
+  "logo": "assets/img/ecoles/paris8-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/paris8-campus-1.webp",
+    "thumb": "assets/img/ecoles/paris8-campus-1-thumb.webp",
+    "ville": "Saint-Denis",
+    "ratio": 1.333,
+    "credit": "RT59RC · CC BY-SA 4.0 (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 2.039
+ },
+ "paris-cite": {
+  "logo": "assets/img/ecoles/paris-cite-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/paris-cite-campus-1.webp",
+    "thumb": "assets/img/ecoles/paris-cite-campus-1-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.281,
+    "credit": "Mbzt · domaine public / GFDL (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 3.307
+ },
+ "dauphine": {
+  "logo": "assets/img/ecoles/dauphine-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/dauphine-campus-1.webp",
+    "thumb": "assets/img/ecoles/dauphine-campus-1-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.501,
+    "credit": "Alain Mengus · GFDL / CC BY-SA 3.0 (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 7.0
+ },
+ "upec": {
+  "logo": "assets/img/ecoles/upec-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/upec-campus-1.webp",
+    "thumb": "assets/img/ecoles/upec-campus-1-thumb.webp",
+    "ville": "Créteil",
+    "ratio": 1.5,
+    "credit": "Françoise Class · domaine public (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 2.346
+ },
+ "paul-valery": {
+  "logo": "assets/img/ecoles/paul-valery-logo.webp",
+  "photos": [
+   {
+    "src": "assets/img/ecoles/paul-valery-campus-1.webp",
+    "thumb": "assets/img/ecoles/paul-valery-campus-1-thumb.webp",
+    "ville": "Montpellier",
+    "ratio": 1.208,
+    "credit": "Vpe · domaine public (Wikimedia Commons)"
+   },
+   {
+    "src": "assets/img/ecoles/paul-valery-campus-2.webp",
+    "thumb": "assets/img/ecoles/paul-valery-campus-2-thumb.webp",
+    "ville": "Montpellier",
+    "ratio": 1.333,
+    "credit": "Vpe · GFDL / CC BY-SA 3.0 (Wikimedia Commons)"
+   }
+  ],
+  "logoRatio": 1.405
+ },
+ "isg": {
+  "logo": null,
+  "photos": [
+   {
+    "src": "assets/img/ecoles/isg-campus-1.webp",
+    "thumb": "assets/img/ecoles/isg-campus-1-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.276,
+    "credit": "Celette · CC BY-SA 4.0 (Wikimedia Commons)"
+   },
+   {
+    "src": "assets/img/ecoles/isg-campus-2.webp",
+    "thumb": "assets/img/ecoles/isg-campus-2-thumb.webp",
+    "ville": "Paris",
+    "ratio": 1.194,
+    "credit": "Celette · CC BY-SA 4.0 (Wikimedia Commons)"
+   },
+   {
+    "src": "assets/img/ecoles/isg-campus-3.webp",
+    "thumb": "assets/img/ecoles/isg-campus-3-thumb.webp",
+    "ville": "Paris",
+    "ratio": 0.739,
+    "credit": "Polymagou · CC BY-SA 4.0 (Wikimedia Commons)"
+   }
+  ]
+ },
+ "univ-guyane": {
+  "logo": null,
+  "photos": [
+   {
+    "src": "assets/img/ecoles/univ-guyane-campus-1.webp",
+    "thumb": "assets/img/ecoles/univ-guyane-campus-1-thumb.webp",
+    "ville": "Cayenne",
+    "ratio": 1.509,
+    "credit": "Didwin973 · GFDL / CC BY-SA 3.0 (Wikimedia Commons)"
+   }
+  ]
+ },
+ "upf": {
+  "logo": null,
+  "photos": [
+   {
+    "src": "assets/img/ecoles/upf-campus-1.webp",
+    "thumb": "assets/img/ecoles/upf-campus-1-thumb.webp",
+    "ville": "Tahiti",
+    "ratio": 1.333,
+    "credit": "Saga70 · CC0 (Wikimedia Commons)"
+   }
+  ]
+ },
+ "ulco": {
+  "logo": null,
+  "photos": [
+   {
+    "src": "assets/img/ecoles/ulco-campus-1.webp",
+    "thumb": "assets/img/ecoles/ulco-campus-1-thumb.webp",
+    "ville": "Dunkerque",
+    "ratio": 0.667,
+    "credit": "Romainhk · CC0 (Wikimedia Commons)"
+   }
+  ]
+ },
+ "univ-angers": {
+  "logo": null,
+  "photos": [
+   {
+    "src": "assets/img/ecoles/univ-angers-campus-1.webp",
+    "thumb": "assets/img/ecoles/univ-angers-campus-1-thumb.webp",
+    "ville": "Angers",
+    "ratio": 0.725,
+    "credit": "Émeric · CC BY-SA 3.0 (Wikimedia Commons)"
+   }
+  ]
+ },
+ "umlp": {
+  "logo": null,
+  "photos": [
+   {
+    "src": "assets/img/ecoles/umlp-campus-1.webp",
+    "thumb": "assets/img/ecoles/umlp-campus-1-thumb.webp",
+    "ville": "Besançon",
+    "ratio": 1.502,
+    "credit": "Ludovic Godard · CC BY-SA 4.0 (Wikimedia Commons)"
+   }
+  ]
+ },
+ "ut-capitole": {
+  "logo": null,
+  "photos": [
+   {
+    "src": "assets/img/ecoles/ut-capitole-campus-1.webp",
+    "thumb": "assets/img/ecoles/ut-capitole-campus-1-thumb.webp",
+    "ville": "Toulouse",
+    "ratio": 1.939,
+    "credit": "Didier Descouens · CC BY-SA 4.0 (Wikimedia Commons)"
+   }
+  ]
+ },
+ "ut2j": {
+  "logo": null,
+  "photos": [
+   {
+    "src": "assets/img/ecoles/ut2j-campus-1.webp",
+    "thumb": "assets/img/ecoles/ut2j-campus-1-thumb.webp",
+    "ville": "Toulouse",
+    "ratio": 1.497,
+    "credit": "Abdoucondorcet · CC BY-SA 4.0 (Wikimedia Commons)"
+   }
+  ]
+ },
+ "ube": {
+  "logo": null,
+  "photos": [
+   {
+    "src": "assets/img/ecoles/ube-campus-1.webp",
+    "thumb": "assets/img/ecoles/ube-campus-1-thumb.webp",
+    "ville": "Dijon",
+    "ratio": 1.333,
+    "credit": "Kirt · domaine public (Wikimedia Commons)"
+   }
+  ]
  }
 }

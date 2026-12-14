@@ -1,0 +1,436 @@
+{
+ "kedge": {
+  "logo": {
+   "fichier": "Kedgebs-logo.png",
+   "url": "https://commons.wikimedia.org/wiki/File:Kedgebs-logo.png",
+   "auteur": "Kedge Business School",
+   "licence": "domaine public"
+  },
+  "photos": [
+   {
+    "fichier": "Campus Kedge BS à Bordeaux.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Campus_Kedge_BS_à_Bordeaux.jpg",
+    "auteur": "M690951",
+    "licence": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ "psb": {
+  "logo": {
+   "fichier": "Paris School of Business (PSB) logo.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Paris_School_of_Business_(PSB)_logo.svg",
+   "auteur": "Paris School of Business",
+   "licence": "domaine public"
+  }
+ },
+ "istec": {
+  "logo": {
+   "fichier": "Istec-ecole-superieure-de-commerce-et-marketing.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Istec-ecole-superieure-de-commerce-et-marketing.jpg",
+   "auteur": "ISTEC - Ecole Supérieure Commerce et Marketing",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "sciencespo": {
+  "logo": {
+   "fichier": "Logo Sciences Po.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo_Sciences_Po.svg",
+   "auteur": "Paris Institute of Political Studies",
+   "licence": "domaine public"
+  },
+  "photos": [
+   {
+    "fichier": "IEP de Paris, 27 rue Saint-Guillaume, Paris 7e.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:IEP_de_Paris,_27_rue_Saint-Guillaume,_Paris_7e.jpg",
+    "auteur": "Celette",
+    "licence": "CC BY-SA 4.0"
+   },
+   {
+    "fichier": "Jardin de Sciences Po (2014).JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Jardin_de_Sciences_Po_(2014).JPG",
+    "auteur": "Maxou-44",
+    "licence": "CC BY-SA 4.0"
+   },
+   {
+    "fichier": "Paris - Sciences Po., 56 rue des Saints-Pères, 28 April 2015.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Paris_-_Sciences_Po.,_56_rue_des_Saints-Pères,_28_April_2015.jpg",
+    "auteur": "Fred Romero from Paris, France",
+    "licence": "CC BY 2.0"
+   }
+  ]
+ },
+ "amu": {
+  "logo": {
+   "fichier": "Aix Marseille Université logo 2024.png",
+   "url": "https://commons.wikimedia.org/wiki/File:Aix_Marseille_Université_logo_2024.png",
+   "auteur": "Université d'Aix-Marseille",
+   "licence": "domaine public"
+  }
+ },
+ "univ-la-rochelle": {
+  "logo": {
+   "fichier": "La Rochelle Université.png",
+   "url": "https://commons.wikimedia.org/wiki/File:La_Rochelle_Université.png",
+   "auteur": "Mloyzance",
+   "licence": "domaine public / CC BY-SA 4.0"
+  },
+  "photos": [
+   {
+    "fichier": "Technoforum La Rochelle Université.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Technoforum_La_Rochelle_Université.jpg",
+    "auteur": "Axellectrunivlr",
+    "licence": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ "univ-le-mans": {
+  "logo": {
+   "fichier": "LogoLEMANSUNIVERSITE.jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:LogoLEMANSUNIVERSITE.jpg",
+   "auteur": "Frei",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "nantes-univ": {
+  "logo": {
+   "fichier": "Logotype Nantes-U noir-72dpi.png",
+   "url": "https://commons.wikimedia.org/wiki/File:Logotype_Nantes-U_noir-72dpi.png",
+   "auteur": "Nantes Université",
+   "licence": "domaine public"
+  }
+ },
+ "uca": {
+  "logo": {
+   "fichier": "Logo Université Clermont-Auvergne (partenariat Wikimédia).png",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo_Université_Clermont-Auvergne_(partenariat_Wikimédia).png",
+   "auteur": "UCA",
+   "licence": "domaine public"
+  },
+  "photos": [
+   {
+    "fichier": "Polytech - Cézeaux - UCA.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Polytech_-_Cézeaux_-_UCA.jpg",
+    "auteur": "Université Clermont Auvergne",
+    "licence": "CC BY-SA 2.0"
+   }
+  ]
+ },
+ "univ-cote-azur": {
+  "logo": {
+   "fichier": "Logo université côte azur.png",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo_université_côte_azur.png",
+   "auteur": "Université Côte d'Azur",
+   "licence": "CC BY 2.5"
+  }
+ },
+ "ubo": {
+  "logo": {
+   "fichier": "Logo-ubo.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo-ubo.svg",
+   "auteur": "G.argouarch",
+   "licence": "CC BY-SA 4.0"
+  }
+ },
+ "unicaen": {
+  "logo": {
+   "fichier": "Logo Université de Caen Normandie 2018.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo_Université_de_Caen_Normandie_2018.svg",
+   "auteur": "Université de Caen Normandie",
+   "licence": "domaine public"
+  },
+  "photos": [
+   {
+    "fichier": "Caen universite campus1 bibliotheque 3 2013-05-31.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Caen_universite_campus1_bibliotheque_3_2013-05-31.JPG",
+    "auteur": "Karldupart",
+    "licence": "GFDL / CC BY-SA 3.0"
+   }
+  ]
+ },
+ "uha": {
+  "logo": {
+   "fichier": "Logo Université de Haute-Alsace.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo_Université_de_Haute-Alsace.svg",
+   "auteur": "Université de Haute-Alsace",
+   "licence": "domaine public"
+  },
+  "photos": [
+   {
+    "fichier": "Campusfonderie.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Campusfonderie.jpg",
+    "auteur": "Jipéto",
+    "licence": "domaine public"
+   }
+  ]
+ },
+ "univ-lille": {
+  "logo": {
+   "fichier": "Logotype Université de Lille 2022.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logotype_Université_de_Lille_2022.svg",
+   "auteur": "Graphéine",
+   "licence": "domaine public"
+  }
+ },
+ "univ-lorraine": {
+  "logo": {
+   "fichier": "Logo-universite-de-lorraine.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo-universite-de-lorraine.svg",
+   "auteur": "Université de Lorraine",
+   "licence": "domaine public"
+  }
+ },
+ "uga": {
+  "logo": {
+   "fichier": "Logo Université Grenoble-Alpes (2020).jpg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo_Université_Grenoble-Alpes_(2020).jpg",
+   "auteur": "Dragibus123",
+   "licence": "CC BY-SA 4.0"
+  },
+  "photos": [
+   {
+    "fichier": "Grenoble Campus 2016.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Grenoble_Campus_2016.jpg",
+    "auteur": "P baldwin89",
+    "licence": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ "univ-eiffel": {
+  "logo": {
+   "fichier": "Université Gustave Eiffel logo.png",
+   "url": "https://commons.wikimedia.org/wiki/File:Université_Gustave_Eiffel_logo.png",
+   "auteur": "Xaviertian",
+   "licence": "CC BY-SA 4.0"
+  },
+  "photos": [
+   {
+    "fichier": "Parvis Maison Étudiant - Champs-sur-Marne (FR77) - 2024-06-12 - 1.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Parvis_Maison_Étudiant_-_Champs-sur-Marne_(FR77)_-_2024-06-12_-_1.jpg",
+    "auteur": "Chabe01",
+    "licence": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ "univ-le-havre": {
+  "logo": {
+   "fichier": "Logo Université Le Havre Normandie.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo_Université_Le_Havre_Normandie.svg",
+   "auteur": "Université Le Havre Normandie",
+   "licence": "domaine public"
+  },
+  "photos": [
+   {
+    "fichier": "BULH.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:BULH.jpg",
+    "auteur": "auteur inconnu",
+    "licence": "domaine public"
+   }
+  ]
+ },
+ "paris1": {
+  "logo": {
+   "fichier": "Logo Université Paris 1 Panthéon-Sorbonne 2024.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo_Université_Paris_1_Panthéon-Sorbonne_2024.svg",
+   "auteur": "Graphéine",
+   "licence": "domaine public"
+  }
+ },
+ "paris8": {
+  "logo": {
+   "fichier": "Université Paris 8 Logo 2024.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Université_Paris_8_Logo_2024.svg",
+   "auteur": "Université Paris 8",
+   "licence": "domaine public"
+  },
+  "photos": [
+   {
+    "fichier": "Bâtiment D, Université Paris 8 Vincennes-Saint-Denis 2024.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Bâtiment_D,_Université_Paris_8_Vincennes-Saint-Denis_2024.jpg",
+    "auteur": "RT59RC",
+    "licence": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ "paris-cite": {
+  "logo": {
+   "fichier": "Logo Université Paris-Cité (partenariat Wikimédia).svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo_Université_Paris-Cité_(partenariat_Wikimédia).svg",
+   "auteur": "Graphéine",
+   "licence": "domaine public"
+  },
+  "photos": [
+   {
+    "fichier": "P1020078 Paris VI Rue ecole de médecine n°12 reductwk.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:P1020078_Paris_VI_Rue_ecole_de_médecine_n°12_reductwk.JPG",
+    "auteur": "Mbzt",
+    "licence": "domaine public / GFDL"
+   }
+  ]
+ },
+ "dauphine": {
+  "logo": {
+   "fichier": "Dauphine logo 2019 - Bleu.png",
+   "url": "https://commons.wikimedia.org/wiki/File:Dauphine_logo_2019_-_Bleu.png",
+   "auteur": "Dauphine-PSL",
+   "licence": "CC BY-SA 4.0"
+  },
+  "photos": [
+   {
+    "fichier": "NezUniversiteParisDauphine.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:NezUniversiteParisDauphine.jpg",
+    "auteur": "Alain Mengus",
+    "licence": "GFDL / CC BY-SA 3.0"
+   }
+  ]
+ },
+ "upec": {
+  "logo": {
+   "fichier": "UPEC-logo.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:UPEC-logo.svg",
+   "auteur": "Université Paris-Est Créteil Val de Marne",
+   "licence": "domaine public"
+  },
+  "photos": [
+   {
+    "fichier": "CMC (photo 9).JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:CMC_(photo_9).JPG",
+    "auteur": "Françoise Class",
+    "licence": "domaine public"
+   }
+  ]
+ },
+ "paul-valery": {
+  "logo": {
+   "fichier": "Logo de l'université Paul Valéry - Montpellier 3.svg",
+   "url": "https://commons.wikimedia.org/wiki/File:Logo_de_l'université_Paul_Valéry_-_Montpellier_3.svg",
+   "auteur": "Université Paul-Valéry Montpellier 3",
+   "licence": "domaine public"
+  },
+  "photos": [
+   {
+    "fichier": "Université Montpellier III.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Université_Montpellier_III.jpg",
+    "auteur": "Vpe",
+    "licence": "domaine public"
+   },
+   {
+    "fichier": "Enteeum3.JPG",
+    "url": "https://commons.wikimedia.org/wiki/File:Enteeum3.JPG",
+    "auteur": "Vpe",
+    "licence": "GFDL / CC BY-SA 3.0"
+   }
+  ]
+ },
+ "escamiens": {
+  "photos": [
+   {
+    "fichier": "ESC Amiens 01.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:ESC_Amiens_01.jpg",
+    "auteur": "Kretz.biz (Wikipédia)",
+    "licence": "libre avec attribution"
+   }
+  ]
+ },
+ "isg": {
+  "photos": [
+   {
+    "fichier": "ISG, 147 avenue Victor-Hugo, Paris 16e.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:ISG,_147_avenue_Victor-Hugo,_Paris_16e.jpg",
+    "auteur": "Celette",
+    "licence": "CC BY-SA 4.0"
+   },
+   {
+    "fichier": "ISG Paris 2.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:ISG_Paris_2.jpg",
+    "auteur": "Celette",
+    "licence": "CC BY-SA 4.0"
+   },
+   {
+    "fichier": "ISG, 45 rue Spontini, Paris 16e 3.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:ISG,_45_rue_Spontini,_Paris_16e_3.jpg",
+    "auteur": "Polymagou",
+    "licence": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ "univ-guyane": {
+  "photos": [
+   {
+    "fichier": "Pôle universitaire Guyanais in Cayenne, French Guiana.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Pôle_universitaire_Guyanais_in_Cayenne,_French_Guiana.jpg",
+    "auteur": "Didwin973",
+    "licence": "GFDL / CC BY-SA 3.0"
+   }
+  ]
+ },
+ "upf": {
+  "photos": [
+   {
+    "fichier": "Universite Polynésie française UPF.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Universite_Polynésie_française_UPF.jpg",
+    "auteur": "Saga70",
+    "licence": "CC0"
+   }
+  ]
+ },
+ "ulco": {
+  "photos": [
+   {
+    "fichier": "ULCO - Dunkerque - Entrée.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:ULCO_-_Dunkerque_-_Entrée.jpg",
+    "auteur": "Romainhk",
+    "licence": "CC0"
+   }
+  ]
+ },
+ "univ-angers": {
+  "photos": [
+   {
+    "fichier": "Angers - Campus Saint-Serge.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:Angers_-_Campus_Saint-Serge.jpg",
+    "auteur": "Émeric",
+    "licence": "CC BY-SA 3.0"
+   }
+  ]
+ },
+ "umlp": {
+  "photos": [
+   {
+    "fichier": "UFR SLHS Universite de Franche Comte.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:UFR_SLHS_Universite_de_Franche_Comte.jpg",
+    "auteur": "Ludovic Godard",
+    "licence": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ "ut-capitole": {
+  "photos": [
+   {
+    "fichier": "(31) Université Toulouse 1 Capitole - Entrée principale, site de l'Arsenal.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:(31)_Université_Toulouse_1_Capitole_-_Entrée_principale,_site_de_l'Arsenal.jpg",
+    "auteur": "Didier Descouens",
+    "licence": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ "ut2j": {
+  "photos": [
+   {
+    "fichier": "UT2J, parc central, vue devant l'Arche (Toulouse).jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:UT2J,_parc_central,_vue_devant_l'Arche_(Toulouse).jpg",
+    "auteur": "Abdoucondorcet",
+    "licence": "CC BY-SA 4.0"
+   }
+  ]
+ },
+ "ube": {
+  "photos": [
+   {
+    "fichier": "UB DroitLettres.jpg",
+    "url": "https://commons.wikimedia.org/wiki/File:UB_DroitLettres.jpg",
+    "auteur": "Kirt",
+    "licence": "domaine public"
+   }
+  ]
+ }
+}
