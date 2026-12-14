@@ -30,7 +30,7 @@
 
   main.innerHTML = `
     <section class="school-hero">
-      ${photo ? `<div class="school-hero__bg"><img src="${photo.src}" alt="" aria-hidden="true"></div>` : ""}
+      ${photo ? `<div class="school-hero__bg"><img src="${photo.src}" alt="" aria-hidden="true"></div>${photo.credit ? `<small class="photo-credit photo-credit--hero">Photo : ${esc(photo.credit)}</small>` : ""}` : ""}
       <div class="wrap">
         ${A.logoBox(e, "logo-box--lg")}
         <div>

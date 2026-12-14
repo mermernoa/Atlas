@@ -1062,6 +1062,8 @@ def main():
     src = json.load(open(os.path.join(DATA, "formations-source.json"), encoding="utf-8"))
     resumes = json.load(open(os.path.join(DATA, "resumes-source.json"), encoding="utf-8"))
     images = json.load(open(os.path.join(DATA, "images.json"), encoding="utf-8"))
+    credits_path = os.path.join(DATA, "credits-images.json")
+    credits = json.load(open(credits_path, encoding="utf-8")) if os.path.exists(credits_path) else {}
     rows = src["lignes"]
 
     alias = {}
@@ -1200,6 +1202,8 @@ def main():
         s["logo"] = img.get("logo")
         s["logoRatio"] = img.get("logoRatio")
         s["photos"] = img.get("photos", [])
+        if sid in credits:  # images issues de Wikimedia Commons : auteur et licence
+            s["credits"] = credits[sid]
         hosts = Counter()
         for f in fs:
             for l in f["liens"]:

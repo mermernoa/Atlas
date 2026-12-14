@@ -37,7 +37,7 @@
 
   main.innerHTML = `
     <section class="school-hero">
-      ${photo ? `<div class="school-hero__bg"><img src="${photo.src}" alt="" aria-hidden="true"></div>` : ""}
+      ${photo ? `<div class="school-hero__bg"><img src="${photo.src}" alt="" aria-hidden="true"></div>${photo.credit ? `<small class="photo-credit photo-credit--hero">Photo : ${esc(photo.credit)}</small>` : ""}` : ""}
       <div class="wrap">
         ${A.logoBox(e, "logo-box--lg")}
         <div>
@@ -66,7 +66,7 @@
           <div class="prose">${paras.map((p) => `<p>${esc(p)}</p>`).join("") || `<p>${esc(m.label)} référencé·e par ATLAS.</p>`}</div>
 
           ${e.photos.length ? `<h3 style="margin:34px 0 6px">Le${e.photos.length > 1 ? "s" : ""} campus</h3>
-          <div class="gallery">${e.photos.map((p) => `<figure><img src="${p.thumb}" alt="Campus ${esc(e.court)}${p.ville ? " de " + esc(p.ville) : ""}" loading="lazy">${p.ville ? `<figcaption>${esc(p.ville)}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}
+          <div class="gallery">${e.photos.map((p) => `<figure><img src="${p.thumb}" alt="Campus ${esc(e.court)}${p.ville ? " de " + esc(p.ville) : ""}" loading="lazy">${p.ville ? `<figcaption>${esc(p.ville)}</figcaption>` : ""}${p.credit ? `<small class="photo-credit">${esc(p.credit)}</small>` : ""}</figure>`).join("")}</div>` : ""}
 
           <div id="formations" style="scroll-margin-top:100px;margin-top:56px">
             <p class="eyebrow">Parcours & formations</p>
