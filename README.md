@@ -9,7 +9,7 @@ Le site est **statique** (HTML, CSS, JavaScript sans framework ni étape de comp
 | Rubrique | Page | Contenu |
 | --- | --- | --- |
 | Accueil | `index.html` | Boussole interactive, recherche, carte de France des écoles, secteurs, localisation, « Que faire avec un Bac+3 ? », Top 20, popup des dates de concours |
-| Trouver ma voie | `questionnaire.html` | Questionnaire adaptatif en 10 étapes maximum (facultatif) et page « Les formations qui te correspondent » avec score de compatibilité |
+| Trouver ma voie | `questionnaire.html` | Questionnaire « carte d'expédition » adaptatif (10 étapes maximum, budget ignoré si alternance exclusive) et page « Tes destinations » avec score de compatibilité |
 | Comprendre | `apres-but-tc.html` | Les options après le BUT TC (poursuite d'études, emploi, concours) |
 | | `fonction-publique.html` | Concours de la fonction publique et de l'enseignement (CRPE, catégories A/B, versants) accessibles avec un Bac+3 |
 | | `diplomes.html` | Master, grade de master, Mastère / titre RNCP 7, MSc, PGE, MBA |
@@ -28,7 +28,7 @@ Le bouton **Mon carnet** ouvre le carnet en cuir sur toutes les pages (onglets M
 
 ### Cookies
 
-Au premier passage, la fenêtre « Avant de commencer l'exploration… » demande le consentement (Tout accepter / Tout refuser / Personnaliser). Le choix est stocké sous `atlas.consent.v1` et modifiable via « Gérer les cookies » en pied de page. Aucun traceur non essentiel n'est chargé aujourd'hui. L'illustration de la fenêtre est `assets/img/boussole-biscuit.svg` : la remplacer par l'image définitive du biscuit-boussole (même nom, ou modifier le chemin dans `openCookies`, `assets/js/app.js`).
+Au premier passage, la fenêtre « Un cookie pour garder le cap ? » demande le consentement (Tout accepter / Tout refuser / Personnaliser mes choix). Deux catégories seulement, stockées sur l'appareil : **essentiels** (choix de cookies, carnet, dates clés) et **mémoire de navigation** (dernières recherches, reprise du questionnaire), activée uniquement avec accord ; sans elle, le questionnaire n'est gardé que le temps de l'onglet (`sessionStorage`). Le choix est stocké sous `atlas.consent.v1` et modifiable via « Gérer les cookies » en pied de page. L'illustration est `assets/img/boussole-biscuit.png` (biscuit-boussole fourni, fond détouré).
 
 ## Arborescence
 
@@ -40,7 +40,7 @@ assets/
   js/app.js              commun : en-tête, pied de page, recherche, cartes dépliables, carnet, dates
   js/map.js              carte interactive
   js/home.js, formations.js, formation.js, ecole.js, carnet.js   scripts de chaque page
-  js/quiz.js             questionnaire adaptatif et calcul des scores
+  js/quiz.js             questionnaire « carte d'expédition » et calcul des scores
   js/terrain.js          relief topographique animé (WebGL) des en-têtes et du pied de page (jamais sur les photos), boussole des en-têtes
   js/motion.js           animations du contenu : apparitions au défilement, titres mot par mot, chiffres, barre de lecture
   img/ecoles/            logos et photos de campus optimisés (WebP)

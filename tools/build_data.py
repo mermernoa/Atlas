@@ -1168,6 +1168,17 @@ def main():
             generic_seen.add(k)
         kept.append(f)
     print(f"doublons génériques retirés : {len(formations) - len(kept)}")
+    # doublons stricts : même établissement, même intitulé, même campus
+    strict, seen_strict = [], set()
+    for f in kept:
+        k = (f["ecole"], " ".join(sorted(title_tokens(f["titre"]))) or fold(f["titre"]), f["lieu"])
+        if k in seen_strict:
+            print(f"  doublon : {f['ecole']} | {f['titre']} | {f['lieu']}")
+            continue
+        seen_strict.add(k)
+        strict.append(f)
+    print(f"doublons stricts retirés : {len(kept) - len(strict)}")
+    kept = strict
     formations[:] = kept
     for f in (f for f in formations if f["id"] in new_ids):
         if f["ecole"] in HORS_MON_MASTER:
