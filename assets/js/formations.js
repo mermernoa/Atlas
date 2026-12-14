@@ -28,7 +28,7 @@
     },
     iae: {
       eyebrow: "Formations · IAE",
-      title: 'Les <span class="script">IAE</span>',
+      title: 'Les IAE, <span class="script">côté université</span>',
       lead: "Les écoles universitaires de management : des masters nationaux reconnus, des frais d'inscription universitaires et de nombreux parcours en alternance.",
       facts: [
         ["#244536", "Diplôme national", "Le diplôme", "Master universitaire de niveau Bac+5 conférant le grade de Master, inscrit de droit au RNCP niveau 7."],
@@ -77,11 +77,13 @@
     $("#hero-lead").textContent = intro.lead;
     $("#crumb").textContent = TYPE_META[type].pluriel;
     $("#type-intro").hidden = false;
-    $("#type-facts").innerHTML = intro.facts.map(([c, seal, h, p]) => `<div class="badge-card reveal"><div class="seal" style="--c:${c}">${esc(seal)}</div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+    $("#type-facts").innerHTML = intro.facts.map(([c, seal, h, p]) => `<div class="badge-card reveal"><div class="seal" style="--c:${c}"><span>${esc(seal)}</span></div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+    // le texte du tampon reste toujours à l'intérieur du cercle
+    $$("#type-facts .seal > span").forEach((sp) => { let fs = 11.8; while (fs > 8 && (sp.scrollWidth > sp.clientWidth + 0.5 || sp.offsetHeight > 62)) { fs -= 0.4; sp.style.fontSize = fs + "px"; } });
     const schools = D.ecoles.filter((e) => e.type === type).sort((a, b) => (a.rang || 99) - (b.rang || 99) || a.nom.localeCompare(b.nom, "fr"));
     const lbl = { commerce: "écoles de commerce", communication: "écoles de communication", iae: "IAE", universite: "universités", specialisee: "écoles spécialisées", autre: "établissements" }[type];
     $("#schools-title").innerHTML = `${schools.length} ${lbl} <span class="script">sur la carte</span>`;
-    $("#school-strip").innerHTML = schools.map((e) => `<a class="school-tile" href="ecole.html?id=${e.id}">${A.logoBox(e)}<span>${esc(e.court)}</span><small>${esc(A.villesLabel(e, 2))} · ${e.nbFormations} form.</small></a>`).join("");
+    $("#school-strip").innerHTML = schools.map((e) => `<a class="school-tile" href="ecole.html?id=${e.id}">${A.logoBox(e)}<span>${esc(e.court)}</span><small>${[A.villesLabel(e, 2), `${e.nbFormations} form.`].filter(Boolean).map(esc).join(" · ")}</small></a>`).join("");
   } else {
     $("#hero-lead").textContent = `${D.formations.length} formations accessibles après un BUT TC, avec leur domaine, leur reconnaissance, l'alternance et les modalités de candidature.`;
   }
@@ -138,7 +140,7 @@
   /* ---------- Recherche + filtrage ---------- */
   const textOf = new Map(D.formations.map((f) => {
     const e = A.ecoles.get(f.ecole);
-    return [f.id, fold(`${f.titre} ${e.nom} ${e.court} ${f.lieu} ${f.villes.map((v) => D.villes[v].nom).join(" ")} ${f.description} ${f.domaines.map((d) => D.domaines[d].label).join(" ")} ${f.diplomeLabel} ${TYPE_META[e.type].label} ${f.alternance.statut === "oui" ? "alternance" : ""}`)];
+    return [f.id, A.bilingual(fold(`${f.titre} ${e.nom} ${e.court} ${f.lieu} ${f.villes.map((v) => D.villes[v].nom).join(" ")} ${f.description} ${f.domaines.map((d) => D.domaines[d].label).join(" ")} ${f.diplomeLabel} ${TYPE_META[e.type].label} ${f.alternance.statut === "oui" ? "alternance" : ""}`))];
   }));
   function filtered() {
     const tokens = fold(F.q).split(/[\s,;'’]+/).filter((t) => t.length > 1);

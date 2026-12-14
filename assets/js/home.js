@@ -34,6 +34,20 @@
   };
   setTimeout(() => $$("#hero-stats [data-count]").forEach(animateCount), 400);
 
+  /* Titre d'accueil sur une seule ligne (ordinateur) : ajusté à la largeur disponible */
+  const heroTitle = $("#hero-title");
+  function fitTitle() {
+    if (!heroTitle) return;
+    heroTitle.style.fontSize = "";
+    if (window.innerWidth <= 900) return;
+    const box = heroTitle.parentElement.clientWidth;
+    let size = parseFloat(getComputedStyle(heroTitle).fontSize);
+    for (let i = 0; i < 30 && heroTitle.scrollWidth > box; i++) { size -= 1; heroTitle.style.fontSize = size + "px"; }
+  }
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+  fitTitle();
+  window.addEventListener("resize", fitTitle);
+
   /* ---------- Boussole interactive ---------- */
   function buildCompass(svg) {
     const C = 250;
@@ -209,7 +223,7 @@
   /* ---------- Explorer par secteur ---------- */
   const sectorGrid = $("#sector-grid");
   if (sectorGrid) {
-    const order = ["marketing", "commerce", "communication", "international", "management", "finance", "data", "luxe", "supply", "rh"];
+    const order = ["marketing", "commerce", "communication", "medias", "evenementiel", "international", "management", "finance", "banque", "assurance", "patrimoine", "immobilier", "data", "luxe", "supply", "rh"];
     sectorGrid.innerHTML = order.map((d) => {
       const n = D.formations.filter((f) => f.domaines.includes(d)).length;
       return `<a class="sector dom dom--${d}" href="formations.html?domaines=${d}">

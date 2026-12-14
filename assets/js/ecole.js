@@ -66,11 +66,11 @@
           <div class="prose">${paras.map((p) => `<p>${esc(p)}</p>`).join("") || `<p>${esc(m.label)} référencé·e par ATLAS.</p>`}</div>
 
           ${e.photos.length ? `<h3 style="margin:34px 0 6px">Le${e.photos.length > 1 ? "s" : ""} campus</h3>
-          <div class="gallery">${e.photos.map((p) => `<figure><img src="${p.thumb}" alt="Campus ${esc(e.court)}${p.ville ? " de " + esc(p.ville) : ""}" loading="lazy"><figcaption>${esc(p.ville || e.court)}</figcaption></figure>`).join("")}</div>` : ""}
+          <div class="gallery">${e.photos.map((p) => `<figure><img src="${p.thumb}" alt="Campus ${esc(e.court)}${p.ville ? " de " + esc(p.ville) : ""}" loading="lazy">${p.ville ? `<figcaption>${esc(p.ville)}</figcaption>` : ""}</figure>`).join("")}</div>` : ""}
 
           <div id="formations" style="scroll-margin-top:100px;margin-top:56px">
             <p class="eyebrow">Parcours & formations</p>
-            <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem)">${plural(fs.length, "formation", "formations")} <span class="script">après le BUT TC</span></h2>
+            <h2 style="font-size:clamp(1.8rem,3.4vw,2.6rem)">${plural(fs.length, "formation", "formations")} <span class="script">à explorer</span></h2>
             <p class="muted" style="margin-top:10px">Regroupées par domaine. Cliquez sur une formation pour la déplier : reconnaissance du diplôme, alternance, accès et candidature.</p>
             ${groupList.map(([d, list]) => `
               <div class="dom-group dom dom--${d}">

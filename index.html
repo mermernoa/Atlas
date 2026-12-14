@@ -21,10 +21,12 @@
       <img class="hero__ivy hero__ivy--l" src="assets/img/decor/lierre-gauche.svg" alt="" aria-hidden="true">
       <img class="hero__ivy hero__ivy--r" src="assets/img/decor/lierre-droit.svg" alt="" aria-hidden="true">
       <div class="wrap hero__grid">
-        <div>
+        <div class="hero__head">
           <p class="eyebrow eyebrow--clair">Orientation après un BUT TC</p>
           <h1 id="hero-title">Trouvez votre <span class="script">prochaine direction</span></h1>
-          <p class="hero__lead">Masters, Programmes Grande École, MSc et mastères : explorez les formations accessibles après votre BUT Techniques de commercialisation, école par école et ville par ville.</p>
+        </div>
+        <div class="hero__body">
+          <p class="hero__lead">Masters, Grandes Écoles, MSc et mastères accessibles après le BUT Techniques de commercialisation, partout en France.</p>
           <form class="search" id="hero-search" role="search">
             <label class="sr-only" for="hero-q">Rechercher une formation, une école ou une ville</label>
             <input id="hero-q" type="search" autocomplete="off" placeholder="Rechercher une formation, une école, une ville…">
@@ -41,13 +43,11 @@
           </div>
           <div class="hero__cta">
             <a class="btn btn--terra" href="questionnaire.html">Trouver ma voie en 10 questions</a>
-            <small>Un questionnaire pour faire le point, sans inscription.</small>
           </div>
           <div class="hero__stats" id="hero-stats"></div>
         </div>
         <div class="compass-wrap">
           <svg class="compass" id="compass" viewBox="0 0 500 500" role="img" aria-label="Boussole ATLAS"></svg>
-          <p class="compass__hint">la boussole suit votre curseur</p>
         </div>
       </div>
       <div class="hero__mountains" aria-hidden="true"><img src="assets/img/decor/montagnes-hero.svg" alt=""></div>
@@ -61,7 +61,7 @@
           <div>
             <p class="eyebrow">La carte des écoles</p>
             <h2 id="carte-title">Toute la France, <span class="script">d'un seul regard</span></h2>
-            <p class="lead">Chaque repère est une ville étape. Sélectionnez-la pour déplier les écoles qui s'y trouvent : présentation, campus, formations et alternance.</p>
+            <p class="lead">Chaque repère est une ville étape : cliquez pour voir ses écoles.</p>
           </div>
           <a class="btn btn--ghost" href="formations.html">Voir la liste des formations <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
@@ -76,7 +76,7 @@
           <div>
             <p class="eyebrow">Explorer par secteur</p>
             <h2 id="secteurs-title">Quel domaine <span class="script">vous attire ?</span></h2>
-            <p class="lead">Chaque formation est classée par domaine. Choisissez-en un pour voir toutes les formations correspondantes.</p>
+            <p class="lead">Choisissez un domaine pour voir ses formations.</p>
           </div>
         </div>
         <div class="sector-grid" id="sector-grid"></div>
@@ -89,7 +89,7 @@
         <div>
           <p class="eyebrow">Explorer par localisation</p>
           <h2 id="loc-title">Rester près de chez soi <span class="script">ou partir</span></h2>
-          <p class="lead">Amiens, les Hauts-de-France, l'Île-de-France ou toute la France : retrouvez les établissements de chaque zone.</p>
+          <p class="lead">Amiens, les Hauts-de-France, l'Île-de-France ou plus loin.</p>
         </div>
         <div class="loc-list" id="loc-list"></div>
       </div>
@@ -100,9 +100,9 @@
       <div class="wrap">
         <div class="section-head reveal">
           <div>
-            <p class="eyebrow">Quatre chemins possibles</p>
+            <p class="eyebrow">Six familles d'établissements</p>
             <h2 id="parcours-title">Choisissez votre <span class="script">territoire</span></h2>
-            <p class="lead">École de commerce, école de communication, IAE ou université : chaque voie a ses diplômes, ses coûts et son rythme. Commencez par celle qui vous ressemble.</p>
+            <p class="lead">Chaque voie a ses diplômes, ses coûts et son rythme.</p>
           </div>
         </div>
         <div class="types-grid" id="types-grid"></div>
@@ -116,10 +116,10 @@
           <div class="podium__card">
             <p class="eyebrow eyebrow--clair">Repères</p>
             <h3 id="top-title">Top 20 des écoles de commerce</h3>
-            <p>Les Programmes Grande École les plus reconnus, tous accessibles en admission parallèle après un Bac+3. Cliquez sur une école pour ouvrir sa fiche.</p>
+            <p>Les Programmes Grande École les plus reconnus, accessibles en admission parallèle après un Bac+3.</p>
             <p style="margin-top:18px"><a class="btn btn--clair btn--small" href="formations.html?type=commerce">Toutes les écoles de commerce</a></p>
           </div>
-          <p class="podium__note">Sélection ATLAS établie à partir des grands classements nationaux des Programmes Grande École (L'Étudiant, Le Figaro Étudiant, Challenges). L'ordre exact varie d'un palmarès à l'autre ; tous ces programmes délivrent un diplôme visé conférant le grade de Master.</p>
+          <p class="podium__note">Synthèse des classements L'Étudiant, Le Figaro Étudiant et Challenges : l'ordre varie selon les palmarès.</p>
         </div>
         <ol class="top-list" id="top-list"></ol>
       </div>
@@ -132,7 +132,7 @@
           <div>
             <p class="eyebrow eyebrow--clair">À ne pas confondre</p>
             <h2 id="mm-title">Master <span class="script">ou</span> Mastère ?</h2>
-            <p class="lead" style="color:rgba(245,240,230,.8)">Une lettre de différence, mais pas la même reconnaissance. Retournez les cartes pour comprendre.</p>
+            <p class="lead" style="color:rgba(245,240,230,.8)">Une lettre de différence, pas la même reconnaissance.</p>
           </div>
           <a class="btn btn--clair" href="diplomes.html">Le guide complet des diplômes</a>
         </div>
@@ -177,7 +177,7 @@
           <div>
             <p class="eyebrow">Préparer son admission</p>
             <h2 id="tests-title">TOEIC, Tage Mage <span class="script">&amp; concours</span></h2>
-            <p class="lead">Beaucoup d'écoles demandent l'un de ces tests, voire les deux. Anticipez-les dès le début de votre troisième année.</p>
+            <p class="lead">À anticiper dès le début de la troisième année.</p>
           </div>
         </div>
         <div class="types-grid" style="grid-template-columns:repeat(3,minmax(0,1fr))" id="tests-grid"></div>
@@ -191,7 +191,7 @@
           <div>
             <p class="eyebrow">Avec un Bac+3, vous pouvez aussi…</p>
             <h2 id="bac3-title">Le privé, le public, <span class="script">ou les deux</span></h2>
-            <p class="lead">Le BUT confère le grade de licence. Il ouvre la poursuite d'études, mais aussi l'emploi direct et de nombreux concours.</p>
+            <p class="lead">Le BUT confère le grade de licence : études, emploi ou concours.</p>
           </div>
           <a class="btn btn--ghost" href="apres-but-tc.html">Toutes les voies après le BUT TC</a>
         </div>
@@ -211,7 +211,7 @@
           <div>
             <p class="eyebrow">Boîte à outils</p>
             <h2 id="sites-title">Les sites officiels <span class="script">à connaître</span></h2>
-            <p class="lead">Les plateformes où l'on candidate, où l'on s'inscrit aux tests et où l'on trouve les informations de référence.</p>
+            <p class="lead">Candidatures, tests et informations de référence.</p>
           </div>
         </div>
         <div class="stamps" id="stamps"></div>
@@ -224,7 +224,7 @@
         <div class="cta-band reveal">
           <div>
             <h2>Votre <span class="script" style="color:#fff">carnet de bord</span> vous attend</h2>
-            <p>Ajoutez des écoles et des formations avec l'étoile ☆, suivez vos candidatures, prenez des notes et comparez vos favoris.</p>
+            <p>Ajoutez vos favoris avec l'étoile, suivez vos candidatures et comparez.</p>
           </div>
           <button class="btn btn--clair" type="button" data-open-carnet>Ouvrir mon carnet</button>
         </div>

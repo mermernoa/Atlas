@@ -19,6 +19,74 @@
   Object.assign(A, { $, $$, esc, fold, plural, params, D });
 
   /* ---------------------------------------------------------------------
+     Glossaire anglais -> français (recherche bilingue, sens des intitulés)
+     [expression anglaise, équivalent français] — du plus long au plus court
+     --------------------------------------------------------------------- */
+  const GLOSSARY = [
+    ["sustainable business strategy", "stratégie d'entreprise durable"], ["sustainable luxury management", "management du luxe durable"],
+    ["luxury fashion management", "management du luxe et de la mode"], ["management for sustainability", "management du développement durable"],
+    ["international marketing", "marketing international"], ["supply chain management", "gestion de la chaîne logistique"], ["luxury brand management", "management des marques de luxe"],
+    ["real estate management", "management immobilier"], ["international business development", "développement commercial international"],
+    ["corporate finance", "finance d'entreprise"], ["investment banking", "banque d'investissement"], ["wealth management", "gestion de patrimoine"],
+    ["private banking", "banque privée"], ["sustainable business", "entreprise durable"], ["luxury marketing", "marketing du luxe"],
+    ["data management", "gestion des données"], ["digital business", "commerce numérique"], ["digital strategy", "stratégie numérique"],
+    ["digital communication", "communication digitale"], ["digital supply chain", "chaîne logistique numérique"], ["data marketing", "marketing des données"],
+    ["marketing strategy", "stratégie marketing"], ["business strategy", "stratégie d'entreprise"], ["international strategy", "stratégie internationale"],
+    ["fashion management", "management de la mode"], ["innovation management", "management de l'innovation"], ["asset management", "gestion d'actifs"], ["financial markets", "marchés financiers"],
+    ["risk management", "gestion des risques"], ["events management", "management événementiel"], ["event management", "management événementiel"],
+    ["international business", "commerce international"], ["international trade", "commerce international"], ["international management", "management international"],
+    ["international finance", "finance internationale"], ["luxury management", "management du luxe"], ["hospitality management", "management hôtelier"],
+    ["business development", "développement commercial"], ["human resources", "ressources humaines"], ["digital marketing", "marketing digital"],
+    ["brand management", "gestion de marque"], ["sport management", "management du sport"], ["sports management", "management du sport"],
+    ["business analytics", "analyse de données"], ["data analytics", "analyse de données"], ["data science", "science des données"],
+    ["project management", "gestion de projet"], ["digital transformation", "transformation numérique"], ["social media", "réseaux sociaux"],
+    ["public relations", "relations publiques"], ["key account management", "gestion des grands comptes"], ["purchasing", "achats"],
+    ["procurement", "achats"], ["supply chain", "chaîne logistique"], ["real estate", "immobilier"], ["banking", "banque"], ["insurance", "assurance"],
+    ["hospitality", "hôtellerie"], ["tourism", "tourisme"], ["luxury", "luxe"], ["fashion", "mode"], ["entrepreneurship", "entrepreneuriat"],
+    ["strategy", "stratégie"], ["accounting", "comptabilité"], ["auditing", "audit"], ["sustainability", "développement durable"],
+    ["sustainable", "durable"], ["events", "événementiel"], ["wine", "vins"], ["food", "alimentation"], ["sales", "vente"], ["consulting", "conseil"],
+    ["innovation", "innovation"], ["communication", "communication"], ["leadership", "leadership"],
+  ].map(([en, fr]) => { const fe = fold(en), ff = fold(fr), w = (x) => new RegExp(`(^|[^a-z])${x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![a-z])`); return [en, fr, fe, ff, w(fe), w(ff)]; });
+  // Ajoute à un texte (déjà replié) les équivalents de l'autre langue
+  function bilingual(t) {
+    const extra = [];
+    GLOSSARY.forEach(([, , en, fr, ren, rfr]) => {
+      if (en === fr) return;
+      if (ren.test(t)) extra.push(fr);
+      else if (rfr.test(t)) extra.push(en);
+    });
+    return extra.length ? `${t} ${extra.join(" ")}` : t;
+  }
+  // Sens en français d'un intitulé entièrement en anglais (null sinon)
+  const EN_KEEP = { marketing: "marketing", finance: "finance", communication: "communication", innovation: "innovation", leadership: "leadership", digital: "numérique", data: "données", ai: "intelligence artificielle", negotiation: "négociation", entrepreneurship: "entrepreneuriat" };
+  function enFr(title) {
+    let t = ` ${fold(title).replace(/\(.*?\)/g, " ").replace(/[–—&|,/:+]/g, " ")} `;
+    t = t.replace(/\s+/g, " ");
+    if (GLOSSARY.some(([en, fr, fen, ffr]) => fen !== ffr && t.includes(` ${ffr} `))) return null; // déjà en français
+    t = t.replace(/ (programme grande ecole|master specialise|master of science|master in|msc in|msc|mba|ms|master|mastere|in) /g, "  ").replace(/ (programme grande ecole|master specialise|master of science|master in|msc in|msc|mba|ms|master|mastere|in) /g, "  ");
+    if (/ (de|des|du|et|la|le|les|en|au|aux|parcours|mention|grande|ecole|selon|catalogue|commercial|strategie|gestion|ingenierie) /.test(t)) return null;
+    const parts = [];
+    GLOSSARY.forEach(([, fr, fen]) => {
+      const i = t.indexOf(` ${fen} `);
+      if (i >= 0) { parts.push([i, fr, fen !== fold(fr)]); t = t.slice(0, i) + " ".repeat(fen.length + 1) + t.slice(i + fen.length + 1); }
+    });
+    let intl = false;
+    for (const w of t.split(/\s+/).filter(Boolean)) {
+      const i = t.indexOf(` ${w} `);
+      if (/^(and|of|for|the|management|business|\d.*)$/.test(w)) continue;
+      if (w === "international" || w === "global") { intl = true; continue; }
+      if (EN_KEEP[w]) { parts.push([i, EN_KEEP[w], EN_KEEP[w] !== w]); continue; }
+      return null; // mot non couvert : on ne traduit pas à moitié
+    }
+    if (!parts.some((p) => p[2]) && !(intl && parts.length)) return null;
+    const items = [...new Set(parts.sort((x, y) => x[0] - y[0]).map((p) => p[1]))];
+    let out = items.length > 1 ? `${items.slice(0, -1).join(", ")} et ${items[items.length - 1]}` : items[0];
+    if (intl && !/international/.test(out)) out += " à l'international";
+    return out.charAt(0).toUpperCase() + out.slice(1);
+  }
+  Object.assign(A, { GLOSSARY, bilingual, enFr });
+
+  /* ---------------------------------------------------------------------
      Index des données
      --------------------------------------------------------------------- */
   const ecoles = new Map(D.ecoles.map((e) => [e.id, e]));
@@ -35,8 +103,8 @@
     communication: { label: "École de communication", pluriel: "Écoles de communication", color: "#D47745", icon: "megaphone" },
     iae: { label: "IAE", pluriel: "IAE", color: "#7197A5", icon: "columns" },
     universite: { label: "Université", pluriel: "Universités", color: "#8A5A33", icon: "book" },
-    specialisee: { label: "École spécialisée", pluriel: "Écoles spécialisées", color: "#B08236", icon: "gem" },
-    autre: { label: "Autre établissement", pluriel: "Autres établissements", color: "#5E6B63", icon: "graduation" },
+    specialisee: { label: "École spécialisée", pluriel: "Écoles spécialisées", color: "#B08236", icon: "quill" },
+    autre: { label: "Autre établissement", pluriel: "Autres établissements", color: "#5E6B63", icon: "flag" },
   };
   A.TYPE_META = TYPE_META;
 
@@ -66,26 +134,26 @@
     pin: '<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
     calendar: '<rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
     notebook: '<path d="M6 3h11a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6z"/><path d="M6 3v18M3.5 7H6M3.5 12H6M3.5 17H6M10 8h5M10 11.5h5"/>',
-    compass: '<circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/>',
-    cap: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.4M21.5 9.5V15"/>',
+    compass: '<circle cx="12" cy="12" r="8.6"/><path d="M12 2.4v1.8M12 19.8v1.8M2.4 12h1.8M19.8 12h1.8"/><path d="m15.2 8.8-1.9 4.5-4.5 1.9 1.9-4.5z"/><circle cx="12" cy="12" r=".5"/>',
+    cap: '<path d="M2.8 9.6 12 5.2l9.2 4.4L12 14z"/><path d="M6.6 11.5v4.2c0 1.3 2.4 2.7 5.4 2.7s5.4-1.4 5.4-2.7v-4.2M21.2 9.6v4.8"/><path d="M21.2 14.4c-.5.8-.5 1.6 0 2.2.5-.6.5-1.4 0-2.2z"/>',
     megaphone: '<path d="M3.5 10.5v3a1 1 0 0 0 1 1H7l7 4.5v-14L7 9.5H4.5a1 1 0 0 0-1 1z"/><path d="M17.5 9a4 4 0 0 1 0 6M8 14.5l1.2 5"/>',
     columns: '<path d="M3 20.5h18M4.5 9.5h15M12 3.5 3.5 8h17zM6.5 10v8M10 10v8M14 10v8M17.5 10v8"/>',
     book: '<path d="M12 6.5C10 5 6.5 4.5 3.5 5v13c3-.5 6.5 0 8.5 1.5 2-1.5 5.5-2 8.5-1.5V5c-3-.5-6.5 0-8.5 1.5zM12 6.5v13"/>',
-    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3z"/>',
+    globe: '<circle cx="12" cy="12" r="8.6"/><path d="M3.8 9.3h16.4M3.8 14.7h16.4"/><path d="M12 3.4c-2.3 2.4-3.5 5.3-3.5 8.6s1.2 6.2 3.5 8.6c2.3-2.4 3.5-5.3 3.5-8.6S14.3 5.8 12 3.4z"/>',
     briefcase: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5.5A1.5 1.5 0 0 1 10.5 4h3A1.5 1.5 0 0 1 15 5.5V7M3 12.5h18"/>',
     clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
     check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
     x: '<path d="M7 7l10 10M17 7 7 17"/>',
     tilde: '<path d="M5 13c2-3 4-3 7 0s5 3 7 0"/>',
     info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.5"/>',
-    target: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/>',
-    handshake: '<path d="m11 7-2.5-2L3 9.5l5 5.5M13 7l2.5-2L21 9.5 16 15"/><path d="m8 15 2 2c.6.6 1.4.6 2 0l4-4M9.5 12.5 12 15M11.5 10.5l2.8 2.8M13 7l-3.5 3.5c-.6.6-.6 1.4 0 2"/>',
-    message: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
-    coins: '<ellipse cx="9" cy="7" rx="5.5" ry="2.5"/><path d="M3.5 7v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5V7"/><path d="M9.5 15.6c.9.3 2 .4 3 .4 3 0 5.5-1.1 5.5-2.5V9.5c-1-.6-2.2-.9-3.5-1M3.5 11v4c0 1.4 2.5 2.5 5.5 2.5"/>',
-    gem: '<path d="M6.5 4h11l3.5 5-9 11L3 9z"/><path d="M3 9h18M9.5 4 8 9l4 11 4-11-1.5-5"/>',
-    box: '<path d="m12 3 8.5 4.5v9L12 21l-8.5-4.5v-9z"/><path d="m3.5 7.5 8.5 4.5 8.5-4.5M12 12v9"/>',
-    users: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-3.5 3.2-6 6.5-6s6 2.5 6.5 6"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.5c2 .8 3.3 2.8 3.5 5.5"/>',
-    chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9.5 9.5h5v5h-5zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>',
+    target: '<circle cx="10.8" cy="13.2" r="7.4"/><circle cx="10.8" cy="13.2" r="3.4"/><path d="M10.8 13.2 19 5"/><path d="M15.9 4.6 19.2 4.8 19.4 8.1"/>',
+    handshake: '<path d="M3.9 12.4 11.4 4.9c.3-.3.7-.4 1-.4h6.4c.6 0 1 .4 1 1v6.4c0 .4-.1.7-.4 1l-7.5 7.5c-.6.6-1.5.6-2 0l-6-6c-.6-.6-.6-1.4 0-2z"/><circle cx="15.8" cy="8.2" r="1.4"/><path d="M15.8 6.8c-.2-1.6.4-3 1.8-3.6"/>',
+    message: '<path d="M4.4 6.3c0-1 .8-1.9 1.9-1.9h11.4c1 0 1.9.9 1.9 1.9v7.4c0 1-.9 1.9-1.9 1.9H10.3l-4.4 3.8v-3.8c-.8 0-1.5-.9-1.5-1.9z"/><path d="M8.3 8.9h7.4M8.3 12h4.6"/>',
+    coins: '<ellipse cx="9.5" cy="6.6" rx="5.3" ry="2.3"/><path d="M4.2 6.6v3.6c0 1.3 2.4 2.3 5.3 2.3s5.3-1 5.3-2.3V6.6"/><path d="M4.2 10.2v3.6c0 1.3 2.4 2.3 5.3 2.3"/><ellipse cx="15.2" cy="15.6" rx="4.6" ry="2"/><path d="M10.6 15.6v2.8c0 1.1 2.1 2 4.6 2s4.6-.9 4.6-2v-2.8"/>',
+    gem: '<path d="M6.8 4.4h10.4l3.4 4.7-8.6 10.6L3.4 9.1z"/><path d="M3.4 9.1h17.2M9.6 4.4 8.3 9.1 12 19.7l3.7-10.6-1.3-4.7"/>',
+    box: '<path d="M3.8 8.2 12 4l8.2 4.2v8.1L12 20.6l-8.2-4.3z"/><path d="M3.8 8.2 12 12.4l8.2-4.2M12 12.4v8.2M7.9 6.1l8.2 4.3"/>',
+    users: '<circle cx="9" cy="8.2" r="3.2"/><path d="M3 19.6c.6-3.3 3-5.6 6-5.6s5.4 2.3 6 5.6"/><path d="M15.6 5.2a3.2 3.2 0 0 1 0 6.1M17.6 14.6c1.8.8 3 2.6 3.4 5"/>',
+    chip: '<path d="M3.6 3.6v16.8h16.8"/><path d="m6.8 15.6 3.6-4.2 3 2.6 5.4-6.6"/><circle cx="18.8" cy="7.4" r=".9"/><path d="M6.8 18.2v.1M10.4 18.2v.1M13.4 18.2v.1M18.8 18.2v.1"/>',
     flag: '<path d="M5 21V4M5 4h11l-2 4 2 4H5"/>',
     language: '<path d="M4 5h8M8 3v2M10.5 5c-.8 4-3.4 7-6.5 8.5M6 8.5c1 2 2.8 3.6 5 4.5"/><path d="m13 21 4-10 4 10M14.5 17.5h5"/>',
     puzzle: '<path d="M9 4.5a2 2 0 0 1 4 0V6h4v4h1.5a2 2 0 0 1 0 4H17v4h-4v-1.5a2 2 0 0 0-4 0V18H5v-4h1.5a2 2 0 0 0 0-4H5V6h4z"/>',
@@ -96,14 +164,22 @@
     map: '<path d="m9 4-6 2.5v13.5l6-2.5 6 2.5 6-2.5V4l-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>',
     route: '<circle cx="6" cy="18" r="2.5"/><circle cx="18" cy="6" r="2.5"/><path d="M8.5 18H15a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h6.5" stroke-dasharray="2 2.5"/>',
     sparkle: '<path d="M12 3c.7 4.2 2.6 6.4 7 7-4.4.6-6.3 2.8-7 7-.7-4.2-2.6-6.4-7-7 4.4-.6 6.3-2.8 7-7z"/>',
-    graduation: '<path d="M2.5 9.5 12 5l9.5 4.5L12 14z"/><path d="M6.5 11.6V16c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.4"/>',
+    graduation: '<path d="M2.8 9.6 12 5.2l9.2 4.4L12 14z"/><path d="M6.6 11.5v4.2c0 1.3 2.4 2.7 5.4 2.7s5.4-1.4 5.4-2.7v-4.2"/>',
     trash: '<path d="M4 7h16M9.5 7V4.5h5V7M6.5 7l1 13h9l1-13"/>',
+    house: '<path d="M3.6 11.2 12 4.4l8.4 6.8"/><path d="M5.8 9.6v10h12.4v-10"/><path d="M10 19.6v-5.2h4v5.2"/><path d="M15.6 6.6V4.4h2v3.8"/>',
+    bank: '<path d="M3.4 9.2 12 4.4l8.6 4.8z"/><path d="M4.4 19.6h15.2M3.4 21h17.2M6.4 10.8v6.6M10 10.8v6.6M14 10.8v6.6M17.6 10.8v6.6"/>',
+    umbrella: '<path d="M3.4 12.2a8.6 8.6 0 0 1 17.2 0c-1-.9-2.4-.9-3.4 0-1-.9-2.4-.9-3.4 0-.5-.5-1.1-.8-1.8-.8s-1.3.3-1.8.8c-1-.9-2.4-.9-3.4 0-1-.9-2.4-.9-3.4 0z"/><path d="M12 11.4v6.8a1.9 1.9 0 0 1-3.8 0M12 3.6V2.4"/>',
+    tree: '<path d="M12 21.2v-7.6"/><path d="M12 13.6c-4.2 0-6.9-2.4-6.9-5.4S8 3 12 3s6.9 2.2 6.9 5.2-2.7 5.4-6.9 5.4z"/><path d="m12 17.2-2.8-2.4M12 15.6l2.4-1.9M8.2 21.2h7.6"/>',
+    bunting: '<path d="M2.8 5.6c6.1 3.2 12.3 3.2 18.4 0"/><path d="m5.4 6.9 1.2 4.8 2.7-3.9M10 8.1l2 4.6 2-4.6M14.7 7.8l2.7 3.9 1.2-4.8"/><path d="M12 12.7v8.1M9.6 20.8h4.8"/>',
+    camera: '<path d="M4.2 8.4h3l1.6-2.3h6.4l1.6 2.3h3c.6 0 1 .4 1 1v9.2c0 .6-.4 1-1 1H4.2c-.6 0-1-.4-1-1V9.4c0-.6.4-1 1-1z"/><circle cx="12" cy="13.8" r="3.3"/><path d="M17.8 10.6h.1"/>',
+    quill: '<path d="M20 4c-6.4.4-11.4 4.6-13.4 12.4"/><path d="M20 4c.4 6.4-4.2 10.6-10.6 11.6M9.6 15.6 6.6 16.4M4.4 20.4l2.2-4"/>',
+    mountain: '<path d="m2.8 19.2 6.4-11 3.6 6 2.4-3.8 6 8.8z"/><path d="m7.6 11 1.6 1.4 1.4-1.2"/>',
     hand: '<path d="M8 13V5.5a1.5 1.5 0 0 1 3 0V11M11 10.5V4a1.5 1.5 0 0 1 3 0v6.5M14 10.5V5.5a1.5 1.5 0 0 1 3 0V14c0 4-2.5 7-6.5 7-2.8 0-4.3-1.3-5.7-3.5L3 13.8a1.5 1.5 0 0 1 2.5-1.6L8 15"/>',
   };
-  const icon = (name, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ""}</svg>`;
+  const icon = (name, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[name] || ""}</svg>`;
   A.icon = icon;
 
-  const DOM_ICON = { marketing: "target", commerce: "handshake", international: "globe", communication: "message", finance: "coins", luxe: "gem", supply: "box", rh: "users", data: "chip", management: "compass" };
+  const DOM_ICON = { marketing: "target", commerce: "handshake", international: "globe", communication: "message", finance: "coins", luxe: "gem", supply: "box", rh: "users", data: "chip", management: "compass", immobilier: "house", banque: "bank", assurance: "umbrella", patrimoine: "tree", evenementiel: "bunting", medias: "camera" };
   A.DOM_ICON = DOM_ICON;
 
   /* ---------------------------------------------------------------------
@@ -188,7 +264,7 @@
      Composants HTML réutilisables
      --------------------------------------------------------------------- */
   function initials(name) {
-    const words = name.replace(/[–—(].*$/, "").split(/[\s’'-]+/).filter((w) => w && /[A-Za-zÀ-ÿ]/.test(w[0]));
+    const words = name.replace(/[–—(].*$/, "").replace(/([a-zà-ÿ])([A-Z])/g, "$1 $2").split(/[\s’'-]+/).filter((w) => w && /[A-Za-zÀ-ÿ]/.test(w[0]));
     const caps = words.filter((w) => w[0] === w[0].toUpperCase() && !/^(de|du|des|la|le|et|en)$/i.test(w));
     return (caps.length ? caps : words).slice(0, 3).map((w) => w[0]).join("").toUpperCase();
   }
@@ -196,7 +272,8 @@
     if (e.logo) return `<span class="logo-box ${cls}"><img src="${e.logo}" alt="Logo ${esc(e.court)}" loading="lazy" decoding="async"></span>`;
     const c = TYPE_META[e.type].color;
     const label = e.court.length <= 12 ? e.court : initials(e.nom);
-    return `<span class="logo-box logo-box--mono ${cls}" style="--c:${c}" aria-hidden="true">${esc(label)}</span>`;
+    // logo indisponible : ex-libris ATLAS (nom court + petite rose des vents), jamais un faux logo
+    return `<span class="logo-box logo-box--exlibris ${cls}" style="--c:${c}" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"><path d="M12 2.5 14 10l7.5 2-7.5 2-2 7.5-2-7.5-7.5-2 7.5-2z"/></svg><span>${esc(label)}</span></span>`;
   }
   A.logoBox = logoBox;
 
@@ -304,6 +381,7 @@
         ${showSchool ? logoBox(e) : ""}
         <div class="fold__main">
           <div class="fold__title">${esc(f.titre)}</div>
+          ${(() => { const tr = enFr(f.titre); return tr ? `<div class="ftrad">En français : ${esc(tr)}</div>` : ""; })()}
           ${showSchool ? `<div class="fcard__school">${esc(e.nom)} · ${icon("pin", "inline-ico")}${esc(f.lieu)}</div>` : `<div class="fcard__school">${icon("pin", "inline-ico")}${esc(f.lieu)}</div>`}
         </div>
         <div class="fold__side">${favBtn("formation", f.id, f.titre)}<span class="fold__chev">${icon("chevron")}</span></div>
@@ -552,7 +630,7 @@
   D.ecoles.forEach((e) => INDEX.push({ kind: "ecole", e, text: fold(`${e.nom} ${e.court} ${villesLabel(e, 20)} ${TYPE_META[e.type].label}`) }));
   D.formations.forEach((f) => {
     const e = ecoles.get(f.ecole);
-    INDEX.push({ kind: "formation", f, e, text: fold(`${f.titre} ${e.court} ${e.nom} ${f.lieu} ${f.diplomeLabel} ${f.domaines.map((d) => D.domaines[d].label).join(" ")} ${f.alternance.statut === "oui" ? "alternance" : ""}`) });
+    INDEX.push({ kind: "formation", f, e, text: bilingual(fold(`${f.titre} ${e.court} ${e.nom} ${f.lieu} ${f.diplomeLabel} ${f.domaines.map((d) => D.domaines[d].label).join(" ")} ${f.alternance.statut === "oui" ? "alternance" : ""}`)) });
   });
   Object.entries(D.villes).forEach(([id, v]) => INDEX.push({ kind: "ville", id, v, text: fold(`${v.nom} ${v.region}`) }));
   PAGES.forEach((p) => INDEX.push({ kind: "page", p, text: fold(`${p.t} ${p.k}`) }));
@@ -832,6 +910,7 @@
   let bookActive = { formations: null, ecoles: null };
 
   Carnet.addSearch = function (q) {
+    if (!consent.has("souvenirs")) return;
     q = String(q || "").trim();
     if (q.length < 2) return;
     const list = (this.state.recherches || []).filter((x) => x.toLowerCase() !== q.toLowerCase());
@@ -1146,21 +1225,25 @@
      --------------------------------------------------------------------- */
   const CONSENT_KEY = "atlas.consent.v1";
   const CONSENT_CATS = [
-    ["essentiels", "Essentiels", "Indispensables au fonctionnement : votre carnet d'exploration, vos préférences d'affichage et l'enregistrement de ce choix. Stockés uniquement sur votre appareil.", true],
-    ["mesure", "Mesure d'audience", "Statistiques de fréquentation anonymes pour améliorer ATLAS. Aucun outil de mesure n'est activé aujourd'hui : s'il en est ajouté un, il ne fonctionnera qu'avec votre accord.", false],
-    ["externes", "Contenus externes", "Contenus intégrés depuis d'autres sites (vidéos, cartes). ATLAS n'en charge aucun aujourd'hui ; ils ne seront affichés qu'avec votre accord.", false],
+    ["essentiels", "Essentiels", "Ton choix de cookies, ton carnet (favoris, notes, candidatures) et l'affichage des dates clés. Indispensables, stockés seulement sur ton appareil.", true],
+    ["souvenirs", "Mémoire de navigation", "Tes dernières recherches et la reprise du questionnaire là où tu t'es arrêté(e). Rien n'est transmis : tout reste sur ton appareil.", false],
   ];
   const consent = {
     get() { try { return JSON.parse(localStorage.getItem(CONSENT_KEY) || "null"); } catch (_) { return null; } },
     given() { return !!this.get(); },
     has(cat) { const c = this.get(); return cat === "essentiels" || !!(c && c[cat]); },
     set(choices) {
-      const v = Object.assign({ essentiels: true, mesure: false, externes: false }, choices, { essentiels: true, date: new Date().toISOString() });
+      const v = Object.assign({ essentiels: true, souvenirs: false }, choices, { essentiels: true, date: new Date().toISOString() });
       try { localStorage.setItem(CONSENT_KEY, JSON.stringify(v)); } catch (_) { /* navigation privée */ }
       document.dispatchEvent(new CustomEvent("atlas:consent", { detail: v }));
     },
   };
   A.consent = consent;
+  // Refus de la mémoire de navigation : on efface ce qui en relève
+  function forget() {
+    try { localStorage.removeItem("atlas.quiz.v1"); } catch (_) { /* */ }
+    if (Carnet.state && Carnet.state.recherches && Carnet.state.recherches.length) { Carnet.state.recherches = []; Carnet.save(); }
+  }
 
   function openCookies(force) {
     if (!force && consent.given()) return;
@@ -1177,11 +1260,11 @@
     m.innerHTML = `<div class="cookie-modal__backdrop"></div>
       <div class="cookie-card">
         <div class="cookie-card__art">
-          <img src="assets/img/boussole-biscuit.svg" alt="Biscuit en forme de boussole ATLAS" width="320" height="320">
+          <img src="assets/img/boussole-biscuit.png" alt="Biscuit en forme de boussole ATLAS" width="320" height="320">
         </div>
         <div class="cookie-card__body">
-          <h2 id="cookie-title">Avant de commencer l'exploration…</h2>
-          <p id="cookie-text">ATLAS utilise des cookies pour assurer le bon fonctionnement du site et, avec votre accord, améliorer votre expérience de navigation. Vous pouvez accepter tous les cookies, refuser les cookies non essentiels ou personnaliser vos préférences.</p>
+          <h2 id="cookie-title">Un cookie pour garder le cap ?</h2>
+          <p id="cookie-text">Avant de partir à la découverte de ton avenir, ATLAS utilise des cookies pour assurer le bon fonctionnement du site et, avec ton accord, améliorer ton expérience. À toi de choisir la direction !</p>
           <div class="cookie-prefs" id="cookie-prefs" hidden>
             ${CONSENT_CATS.map(([k, l, d, locked]) => `<label class="cookie-pref">
               <span><strong>${l}</strong><small>${d}</small></span>
@@ -1193,7 +1276,7 @@
             <button type="button" class="btn" data-consent="none">Tout refuser</button>
             <button type="button" class="btn btn--ghost" data-consent="custom" aria-expanded="false" aria-controls="cookie-prefs">Personnaliser mes choix</button>
           </div>
-          <p class="cookie-card__foot">Vous pouvez changer d'avis à tout moment avec « Gérer les cookies », en bas de chaque page. <a href="mentions-legales.html#cookies">En savoir plus</a></p>
+          <p class="cookie-card__foot">Aucune publicité, aucun suivi. Tu peux changer d'avis à tout moment via « Gérer les cookies », en bas de page. <a href="mentions-legales.html#cookies">En savoir plus</a></p>
         </div>
       </div>`;
     document.body.appendChild(m);
@@ -1210,8 +1293,8 @@
       const b = e.target.closest("[data-consent]");
       if (!b) return;
       const kind = b.dataset.consent;
-      if (kind === "all") { consent.set({ mesure: true, externes: true }); close(); }
-      else if (kind === "none") { consent.set({ mesure: false, externes: false }); close(); }
+      if (kind === "all") { consent.set({ souvenirs: true }); close(); }
+      else if (kind === "none") { consent.set({ souvenirs: false }); forget(); close(); }
       else {
         const prefs = $("#cookie-prefs", m);
         if (prefs.hidden) {
@@ -1224,6 +1307,7 @@
           const choice = {};
           $$(".cookie-pref input", m).forEach((i) => (choice[i.name] = i.checked));
           consent.set(choice);
+          if (!choice.souvenirs) forget();
           close();
         }
       }

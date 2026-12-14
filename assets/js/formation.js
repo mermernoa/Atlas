@@ -36,6 +36,7 @@
         <div>
           <nav class="breadcrumb" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span><a href="formations.html">Formations</a></span><span><a href="ecole.html?id=${e.id}">${esc(e.court)}</a></span></nav>
           <h1 style="font-size:clamp(1.9rem,4vw,3.2rem);max-width:22ch">${esc(f.titre)}</h1>
+          ${A.enFr(f.titre) ? `<p class="ftrad ftrad--hero">En français : ${esc(A.enFr(f.titre))}</p>` : ""}
           <p style="margin:12px 0 0;color:rgba(245,240,230,.85)">${esc(e.nom)} · ${esc(f.lieu)}</p>
           <div class="chips">
             <span class="chip chip--vert" style="background:#F5F0E6;color:#244536;border-color:#F5F0E6">${esc(f.diplomeLabel)}</span>
@@ -60,7 +61,7 @@
             <div><dt>Établissement</dt><dd><a href="ecole.html?id=${e.id}">${esc(e.nom)}</a> · ${esc(m.label)}</dd></div>
             <div><dt>Ville et campus</dt><dd>${esc(f.lieu)}</dd></div>
             <div><dt>Type de diplôme</dt><dd>${esc(f.diplomeLabel)}</dd></div>
-            <div><dt>Reconnaissance</dt><dd>${esc(f.reconnaissance)}<br><span class="muted">${esc(DIPLOMA_TEXT[f.diplome] || "")}</span> <a href="diplomes.html">Comprendre les diplômes</a></dd></div>
+            <div><dt>Reconnaissance</dt><dd>${esc(f.reconnaissance)}${f.rncp ? ` · <a href="https://www.francecompetences.fr/recherche/rncp/${esc(f.rncp)}/" target="_blank" rel="noopener">RNCP ${esc(f.rncp)}</a>` : ""}<br><span class="muted">${esc(DIPLOMA_TEXT[f.diplome] || "")}</span> <a href="diplomes.html">Comprendre les diplômes</a></dd></div>
             <div><dt>Admission après un BUT TC</dt><dd>${f.acces.label ? `<strong>${esc(f.acces.label)}.</strong> ` : ""}${esc(f.acces.detail || "Les conditions d'entrée figurent sur la page officielle de la formation.")}</dd></div>
             ${f.candidature ? `<div><dt>Comment candidater</dt><dd>${esc(f.candidature)}${f.monMaster ? ` <a href="https://www.monmaster.gouv.fr/" target="_blank" rel="noopener">Mon Master</a>` : ""}</dd></div>` : ""}
             <div><dt>Formation initiale ou alternance</dt><dd>${f.alternance.label ? `<strong>${esc(f.alternance.label)}.</strong> ` : ""}${esc(altText)} <a href="alternance.html">Initial ou alternance ?</a></dd></div>

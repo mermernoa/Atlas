@@ -463,7 +463,10 @@ def alternance(raw):
                                                "alternance indiquee", "formation en alternance"):
         detail = ""
     labels = {"oui": "Alternance possible", "parcours": "Alternance selon le parcours", "non": "Temps plein"}
-    return {"statut": status, "label": labels[status], "detail": detail}
+    label = labels[status]
+    if status == "parcours" and re.search(r"(seulement|uniquement|possible|oui) en m2|en m2 uniquement|^oui en m2|2e annee|deuxieme annee", t) and "certain" not in t:
+        label = "Alternance en 2e année"
+    return {"statut": status, "label": label, "detail": detail}
 
 
 def acces(raw):
@@ -501,7 +504,7 @@ DOMAINS = OrderedDict([
                        "commerce international, stratégie export et management interculturel.")),
     ("communication", ("Communication & médias", r"communication|publicit|médias?\b|media|relations publiques|journalis|contenu|content|éditorial|direction artistique|création|créati|événement|evenement|\bevent|audiovisuel|graphi|information",
                        "stratégie de communication, publicité, contenus, relations presse et événementiel.")),
-    ("finance", ("Finance & gestion", r"financ|audit|contrôle de gestion|comptab|banque|bank|patrimoine|wealth|investment|fintech|accounting|corporate finance|asset",
+    ("finance", ("Finance & gestion", r"financ|audit|contrôle de gestion|comptab|banque|bank|gestion de patrimoine|wealth|investment|fintech|accounting|corporate finance|asset",
                  "finance d'entreprise, contrôle de gestion, audit et marchés financiers.")),
     ("luxe", ("Luxe, sport & tourisme", r"luxe|luxury|\bmode\b|fashion|sport|touris|hospitality|hôtel|\bvins?\b|wine|food|culture|\bart\b|\barts\b|entertainment",
               "management des marques de luxe, du sport, de la culture, de l'hôtellerie et du tourisme.")),
@@ -511,10 +514,22 @@ DOMAINS = OrderedDict([
             "recrutement, gestion des talents et management des ressources humaines.")),
     ("data", ("Data & tech", r"\bdata\b|analytics|intelligence artificielle|\bia\b|\bai\b|systèmes d.information|cyber|\btech|technolog|transformation digitale|digital transformation|business analysis|decision intelligence|big data",
               "data, analytics, transformation numérique et innovation technologique.")),
+    ("immobilier", ("Immobilier", r"immobili|real estate|foncier|\bproperty\b|promotion immobili|\bproptech\b",
+                    "promotion, transaction, gestion et investissement immobiliers.")),
+    ("banque", ("Banque", r"banque|bancaire|\bbank|banking|\bcrédit\b",
+                "management bancaire, conseil clientèle, crédit et produits financiers.")),
+    ("assurance", ("Assurance", r"(?<!d')\bassurances?\b(?! qualité)|insurance|actuari",
+                   "assurance de biens et de personnes, gestion des risques et conseil.")),
+    ("patrimoine", ("Gestion de patrimoine", r"gestion de patrimoine|patrimoniale?s?\b|wealth|gestion de fortune|private bank|family office|\bcgp\b",
+                    "conseil patrimonial, gestion de fortune et investissement pour les particuliers.")),
+    ("evenementiel", ("Événementiel", r"[eé]v[eéè]nement|\bevents?\b|salons?\b|festival|\bmice\b",
+                      "conception, production et management d'événements.")),
+    ("medias", ("Médias & influence", r"médias?\b|\bmedia|influence|réseaux sociaux|social media|journalis|audiovisuel|création de contenu|content|community manag|podcast|\bpresse\b",
+                "médias, influence, réseaux sociaux, contenus et audiovisuel.")),
     ("management", ("Management & stratégie", r"management|stratégi|strategy|entrepreneur|innovation|conseil|consulting|projets?\b|project|leadership|organisation|administration|grande école|\bmim\b|gestion",
                     "stratégie d'entreprise, conseil, entrepreneuriat et pilotage de projets.")),
 ])
-PRIMARY_ORDER = ["luxe", "rh", "supply", "finance", "data", "communication", "international", "marketing", "commerce", "management"]
+PRIMARY_ORDER = ["immobilier", "patrimoine", "assurance", "banque", "evenementiel", "medias", "luxe", "rh", "supply", "finance", "data", "communication", "international", "marketing", "commerce", "management"]
 
 
 def domains_of(title, desc):
@@ -840,9 +855,21 @@ def cat_alternance(raw):
             if status == "non":
                 detail = "Formation à temps plein." if "temps plein" in t else ""
             labels = {"oui": "Alternance possible", "parcours": "Alternance selon le parcours", "non": "Temps plein"}
-            return {"statut": status, "label": labels[status], "detail": detail}
+            label = labels[status]
+            if status == "parcours" and detail and detail.startswith("Alternance possible en M2"):
+                label = "Alternance en 2e année"
+            return {"statut": status, "label": label, "detail": detail}
     # non renseigné dans le catalogue : rien n'est affiché comme acquis
     return {"statut": "nc", "label": "", "detail": ""}
+
+
+def cat_rncp(*cells):
+    """Numéro RNCP seulement s'il est publié sans réserve dans le catalogue."""
+    t = " ".join(cells)
+    m = re.search(r"RNCP\s*(\d{4,6})", t)
+    if not m or re.search(r"v[ée]rifi|expir|contr[ôo]l|annonc|renouvel|confirmer", t, re.I):
+        return ""
+    return m.group(1)
 
 
 def cat_reconnaissance(raw, dcode, title):
@@ -946,6 +973,8 @@ def merge_catalogue(rows, schools, alias, formations):
             matched += 1
             if debouches and not twin.get("debouches"):
                 twin["debouches"] = debouches
+            if cat_rncp(dipl, dnm) and not twin.get("rncp"):
+                twin["rncp"] = cat_rncp(dipl, dnm)
             continue
         places = cat_places(campus, sid)
         if places:
@@ -989,6 +1018,8 @@ def merge_catalogue(rows, schools, alias, formations):
             "scoreIae": bool(re.search(r"score iae", adm, re.I)),
             "liens": links,
         }
+        if cat_rncp(dipl, dnm):
+            f["rncp"] = cat_rncp(dipl, dnm)
         if debouches:
             f["debouches"] = debouches
         formations.append(f)
@@ -1181,6 +1212,16 @@ def main():
         del schools[sid]
 
     used_cities = sorted({c for s in schools.values() for c in s["villes"]}, key=list(CITIES).index)
+    # alternance réservée à la 2e année (M2 / 5e année) : on le dit explicitement
+    n_m2 = 0
+    for f in formations:
+        a = f["alternance"]
+        t = fold(a.get("detail") or "")
+        if a["statut"] in ("oui", "parcours") and re.search(r"\bm2\b|5e annee|2e annee|deuxieme annee|derniere annee", t) \
+                and not re.search(r"\bm1\b|des la 1re|1re et 2e|4e et 5e|4e annee|premiere annee|sur les 2|deux ans|24 mois|certains parcours", t):
+            a["statut"], a["label"] = "parcours", "Alternance en 2e année"
+            n_m2 += 1
+    print(f"alternance en 2e année seulement : {n_m2}")
     out = {
         "types": TYPES,
         "domaines": {k: {"label": v[0], "resume": v[2]} for k, v in DOMAINS.items()},
