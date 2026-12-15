@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Liste complète des formations — ATLAS</title>
   <meta name="description" content="La liste complète des formations accessibles après un BUT TC référencées par ATLAS : établissement, ville, diplôme, alternance et accès.">
   <meta name="theme-color" content="#244536">
@@ -43,11 +45,11 @@
     <section class="section section--tight" style="padding-top:36px">
       <div class="wrap">
         <div class="list-tools">
-          <form class="search" role="search" style="max-width:460px;flex:1;padding:4px 4px 4px 20px;box-shadow:inset 0 0 0 1.5px #d9c9a6" onsubmit="return false">
+          <form class="search" role="search" style="max-width:460px;flex:1;padding:4px 4px 4px 20px;box-shadow:inset 0 0 0 1.5px #d9c9a6">
             <label class="sr-only" for="lq">Filtrer la liste</label>
             <input id="lq" type="search" placeholder="Filtrer : formation, école, ville…" autocomplete="off">
           </form>
-          <div style="display:flex;gap:10px;align-items:center"><span class="catalog__count" id="count"></span><button class="btn btn--small btn--ghost" type="button" onclick="window.print()">Imprimer la liste</button></div>
+          <div style="display:flex;gap:10px;align-items:center"><span class="catalog__count" id="count"></span><button class="btn btn--small btn--ghost" type="button" data-print>Imprimer la liste</button></div>
         </div>
         <div class="table-wrap" style="border-radius:16px">
           <table class="full-list">
@@ -63,32 +65,6 @@
   <script src="assets/js/app.js"></script>
   <script src="assets/js/terrain.js"></script>
   <script src="assets/js/motion.js"></script>
-  <script>
-  (function () {
-    var A = window.ATLAS, D = A.D, esc = A.esc;
-    var order = ["commerce", "communication", "iae", "universite", "specialisee", "autre"];
-    document.getElementById("lead").textContent = D.formations.length + " formations dans " + D.ecoles.length + " établissements, classées par type d'établissement puis par école. Chaque ligne mène à la fiche détaillée.";
-    var rows = D.formations.slice().sort(function (a, b) {
-      var ea = A.ecoles.get(a.ecole), eb = A.ecoles.get(b.ecole);
-      return order.indexOf(ea.type) - order.indexOf(eb.type) || ea.nom.localeCompare(eb.nom, "fr") || a.titre.localeCompare(b.titre, "fr");
-    });
-    var text = new Map(rows.map(function (f) { var e = A.ecoles.get(f.ecole); return [f.id, A.fold(f.titre + " " + e.nom + " " + e.court + " " + f.lieu + " " + f.diplomeLabel)]; }));
-    function render(q) {
-      q = A.fold(q || "");
-      var html = "", cur = null, n = 0;
-      rows.forEach(function (f) {
-        if (q && text.get(f.id).indexOf(q) < 0) return;
-        var e = A.ecoles.get(f.ecole);
-        if (e.type !== cur) { cur = e.type; html += '<tr class="group"><th colspan="6">' + A.TYPE_META[cur].pluriel + "</th></tr>"; }
-        n++;
-        html += "<tr><td><a href=\"formation.html?id=" + f.id + "\">" + esc(f.titre) + "</a></td><td><a href=\"ecole.html?id=" + e.id + "\">" + esc(e.court) + "</a></td><td class=\"hide-sm\">" + esc(f.lieu) + "</td><td class=\"hide-sm\">" + esc(f.diplomeLabel) + "<br><small>" + esc(f.reconnaissance) + "</small></td><td>" + esc(f.alternance.label) + "</td><td class=\"hide-sm\">" + esc(f.acces.label || "Non précisé") + "</td></tr>";
-      });
-      document.getElementById("rows").innerHTML = html || '<tr><td colspan="6">Aucune formation ne correspond à ce filtre.</td></tr>';
-      document.getElementById("count").innerHTML = "<strong>" + n + "</strong> formations";
-    }
-    document.getElementById("lq").addEventListener("input", function (e) { render(e.target.value); });
-    render("");
-  })();
-  </script>
+  <script src="assets/js/pages/liste.js"></script>
 </body>
 </html>

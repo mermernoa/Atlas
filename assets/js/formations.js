@@ -68,8 +68,10 @@
     },
   };
 
-  const type = params.get("type");
-  const intro = INTRO[type];
+  // paramètres d'URL : on ne garde que des valeurs connues (pas de clés héritées comme "constructor")
+  const own = (o, k) => k != null && Object.prototype.hasOwnProperty.call(o, k);
+  const type = own(TYPE_META, params.get("type")) ? params.get("type") : null;
+  const intro = own(INTRO, type) ? INTRO[type] : null;
   if (intro) {
     document.title = `${TYPE_META[type].pluriel} après le BUT TC — ATLAS`;
     $("#hero-eyebrow").textContent = intro.eyebrow;
@@ -103,6 +105,11 @@
     sort: params.get("sort") || "pertinence",
   };
   if (F.ecole && !A.ecoles.has(F.ecole)) F.ecole = "";
+  [["types", TYPE_META], ["domaines", D.domaines], ["diplomes", D.diplomes]].forEach(([k, ref]) => { F[k] = new Set([...F[k]].filter((v) => own(ref, v))); });
+  if (!["oui", "parcours"].includes(F.alt)) F.alt = "";
+  if (!REGIONS.includes(F.region)) F.region = "";
+  if (!own(D.villes, F.ville)) F.ville = "";
+  if (F.q.length > 120) F.q = F.q.slice(0, 120);
 
   const count = (pred) => D.formations.filter(pred).length;
   const opt = (name, value, label, checked, n, extra = "") => `<label class="fopt"><input type="checkbox" name="${name}" value="${value}" ${checked ? "checked" : ""}>${extra}<span>${label}</span><span class="n">${n}</span></label>`;
@@ -231,6 +238,7 @@
   /* ---------- Événements ---------- */
   renderFilters();
   $("#cat-q").value = F.q;
+  if (![...$("#sort").options].some((o) => o.value === F.sort)) F.sort = "pertinence";
   $("#sort").value = F.sort;
 
   $("#filters").addEventListener("change", (e) => {

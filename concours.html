@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Les concours après un BUT TC — ATLAS</title>
   <meta name="description" content="ECRICOME Tremplin Bac+3, Passerelle, admissions sur titre, concours de la fonction publique : modalités, établissements concernés et échéances.">
   <meta name="theme-color" content="#244536">
@@ -82,14 +84,6 @@
   <script src="assets/js/app.js"></script>
   <script src="assets/js/terrain.js"></script>
   <script src="assets/js/motion.js"></script>
-  <script>
-  (function () {
-    var A = window.ATLAS, esc = A.esc;
-    var rows = A.D.ecoles.filter(function (e) { return e.admission; }).sort(function (a, b) { return (a.rang || 99) - (b.rang || 99); }).map(function (e) {
-      return '<tr><td><a href="ecole.html?id=' + e.id + '" style="display:inline-flex;gap:10px;align-items:center">' + A.logoBox(e).replace('class="logo-box', 'style="width:48px;height:34px" class="logo-box') + esc(e.court) + '</a></td><td>' + esc(e.admission.voie) + '</td></tr>';
-    });
-    document.getElementById("req").innerHTML = "<thead><tr><th>Établissement</th><th>Voie d'admission après un Bac+3</th></tr></thead><tbody>" + rows.join("") + "</tbody>";
-  })();
-  </script>
+  <script src="assets/js/pages/concours.js"></script>
 </body>
 </html>

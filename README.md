@@ -79,3 +79,27 @@ Prévisualiser en local : `python3 -m http.server` puis ouvrir http://localhost:
 - Vert profond `#244536`, crème `#F5F0E6`, terracotta `#D47745`, bleu ardoise `#7197A5`.
 - Titres : Extenda 80 Peta si la police est installée, sinon **Archivo** (gras, élargi). Texte et interface : **DM Sans**. Accents manuscrits ponctuels : Symphony, sinon **Pinyon Script** (jamais dans le carnet, pour la lisibilité).
   Pour utiliser les polices commerciales de la charte, ajouter leurs fichiers dans `assets/fonts/` et compléter les règles `@font-face` `Extenda 80 Peta` / `Symphony` en tête de `atlas.css`.
+
+## Mise en ligne et sécurité
+
+Le site est publié avec **GitHub Pages** (dépôt public, publication depuis la branche par défaut, dossier racine ; `.nojekyll` désactive Jekyll).
+
+Sécurité mise en place :
+
+- **Politique de sécurité du contenu (CSP)** sur chaque page (balise `<meta http-equiv="Content-Security-Policy">`) : scripts, polices et images ne peuvent venir que du site lui-même ; aucun script en ligne (ceux des pages sont dans `assets/js/pages/`), aucun plugin, aucun envoi de formulaire vers un autre site.
+- **Aucun service tiers** : pas de CDN, de police Google, de mesure d'audience ni de compte utilisateur. Le carnet et le questionnaire restent dans le navigateur du visiteur.
+- **Paramètres d'URL filtrés** : seules les valeurs connues (types, domaines, villes, régions…) sont acceptées ; tout le texte affiché est échappé.
+- Liens externes ouverts avec `rel="noopener"`, politique de référent `strict-origin-when-cross-origin`, page `404.html`, `robots.txt` et `sitemap.xml`.
+- GitHub Pages ne permet pas d'ajouter des en-têtes HTTP (X-Frame-Options, HSTS…) : la CSP en balise meta couvre l'essentiel, et HTTPS est imposé par l'option *Enforce HTTPS*.
+
+### Nom de domaine atlas-orientation.com (OVHcloud)
+
+1. **GitHub** → *Settings* du compte → *Pages* → *Add a domain* : saisir `atlas-orientation.com`. GitHub affiche un enregistrement TXT (`_github-pages-challenge-<compte>`) à créer chez OVH. Cette vérification empêche quiconque d'utiliser le domaine sur un autre compte GitHub.
+2. **OVHcloud** → *Noms de domaine* → `atlas-orientation.com` → *Zone DNS* :
+   - supprimer les enregistrements `A`, `AAAA` et `CNAME` existants sur `atlas-orientation.com` et `www` (page de parking OVH) ;
+   - ajouter 4 enregistrements `A` pour le domaine nu : `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` ;
+   - ajouter 4 enregistrements `AAAA` : `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` ;
+   - ajouter un `CNAME` pour `www` vers `mermernoa.github.io.` (avec le point final) ;
+   - ajouter le `TXT` de vérification donné à l'étape 1.
+3. **GitHub** → dépôt *Atlas* → *Settings* → *Pages* → *Custom domain* : saisir `atlas-orientation.com`, enregistrer, puis cocher **Enforce HTTPS** dès que le certificat est prêt (de quelques minutes à 24 h). GitHub ajoute alors un fichier `CNAME` à la racine du dépôt.
+4. Facultatif mais conseillé chez OVH : activer **DNSSEC** et le **verrouillage du domaine** (protection contre le transfert), et la double authentification sur les comptes OVH et GitHub.

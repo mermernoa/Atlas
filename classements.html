@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Classements des écoles de commerce — ATLAS</title>
   <meta name="description" content="Les classements de référence des écoles de commerce (L'Étudiant, Le Figaro Étudiant) : résultats publiés, dates, méthodologie et sources, et la sélection ATLAS.">
   <meta name="theme-color" content="#244536">
@@ -74,15 +76,6 @@
   <script src="assets/js/app.js"></script>
   <script src="assets/js/terrain.js"></script>
   <script src="assets/js/motion.js"></script>
-  <script>
-  (function () {
-    var A = window.ATLAS, esc = A.esc;
-    var pin = function (c) { return '<svg viewBox="0 0 44 52" aria-hidden="true"><path d="M22 1C10.4 1 1 10.2 1 21.6 1 36 22 51 22 51s21-15 21-29.4C43 10.2 33.6 1 22 1z" fill="' + c + '"/></svg>'; };
-    document.getElementById("top-list").innerHTML = A.D.top20.map(function (id, i) {
-      var e = A.ecoles.get(id); if (!e) return "";
-      return '<li class="top-item"><a href="ecole.html?id=' + id + '"><span class="rank">' + pin(i < 3 ? "#D47745" : i < 10 ? "#244536" : "#7197A5") + (i + 1) + '</span>' + A.logoBox(e) + '<span><strong>' + esc(e.nom) + '</strong><small>' + esc(A.villesLabel(e, 3)) + '</small></span>' + A.icon("arrow", "go") + '</a></li>';
-    }).join("");
-  })();
-  </script>
+  <script src="assets/js/pages/classements.js"></script>
 </body>
 </html>

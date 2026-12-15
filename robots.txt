@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /tools/
+Disallow: /data/
+
+Sitemap: https://atlas-orientation.com/sitemap.xml
