@@ -57,6 +57,7 @@
     const ecs = Object.entries(S.ecoles).map(([id, v]) => ({ id, v, e: A.ecoles.get(id) })).filter((x) => x.e).sort((a, b) => a.v.ajoute - b.v.ajoute);
     $("#fav-ecoles").innerHTML = ecs.length ? ecs.map(({ id, v, e }) => `<article class="fav-card" style="border-left:4px solid ${STATUS_COLOR[v.statut] || "#7197A5"}">
         <div class="fav-card__top">${A.logoBox(e)}<div style="flex:1;min-width:0"><h3>${esc(e.nom)}</h3><small>${TYPE_META[e.type].label} · ${esc(A.villesLabel(e))}</small></div>${A.favBtn("ecole", id, e.court)}</div>
+        ${A.admissionBlock(e, null)}
         <label class="sr-only" for="n-e-${id}">Notes sur ${esc(e.court)}</label>
         <textarea id="n-e-${id}" data-note data-kind="ecole" data-id="${id}" placeholder="Mes notes…">${esc(v.note || "")}</textarea>
         <div class="fav-card__foot">${statusSelect("ecole", id, v)}<a class="btn btn--small btn--ghost" href="ecole.html?id=${id}">Fiche ${icon("arrow")}</a></div>
@@ -65,7 +66,8 @@
     const fos = Object.entries(S.formations).map(([id, v]) => ({ id, v, f: A.formations.get(id) })).filter((x) => x.f).sort((a, b) => a.v.ajoute - b.v.ajoute);
     $("#fav-formations").innerHTML = fos.length ? fos.map(({ id, v, f }) => { const e = A.ecoles.get(f.ecole); return `<article class="fav-card dom dom--${f.domaines[0]}" style="border-left:4px solid ${STATUS_COLOR[v.statut] || "#7197A5"}">
         <div class="fav-card__top">${A.logoBox(e)}<div style="flex:1;min-width:0"><h3>${esc(f.titre)}</h3><small>${esc(e.court)} · ${esc(f.lieu)}</small></div>${A.favBtn("formation", id, f.titre)}</div>
-        <div style="display:flex;flex-wrap:wrap;gap:6px">${A.domChip(f.domaines[0])}<span class="chip chip--vert">${esc(f.diplomeLabel)}</span>${A.altChip(f.alternance.statut, f.alternance.label)}</div>
+        <div class="fav-card__chips">${A.domChip(f.domaines[0])}<span class="chip chip--vert">${esc(f.diplomeLabel)}</span>${A.altChip(f.alternance.statut, f.alternance.label)}</div>
+        ${A.admissionBlock(e, f)}
         <label class="sr-only" for="n-f-${id}">Notes</label>
         <textarea id="n-f-${id}" data-note data-kind="formation" data-id="${id}" placeholder="Mes notes…">${esc(v.note || "")}</textarea>
         <div class="fav-card__foot">${statusSelect("formation", id, v)}<a class="btn btn--small btn--ghost" href="formations.html?ecole=${e.id}&amp;open=${id}">Détails ${icon("arrow")}</a></div>
@@ -97,7 +99,18 @@
         ${row("Accès après le BUT TC", (f) => esc(f.acces.label || "—"))}
         ${row("Candidature", (f) => esc(f.candidature || "—"))}
         ${row("Statut", (f) => esc(STATUTS[(S.formations[f.id] || {}).statut] || ""))}
-      </tbody></table></div>`;
+      </tbody></table></div>
+      <div class="cmp-cards">${fs.map((f) => { const e = A.ecoles.get(f.ecole); return `<article class="cmp-card">
+        <h3>${esc(f.titre)}</h3><p class="cmp-card__sub">${esc(e.nom)} · ${esc(f.lieu)}</p>
+        <dl>
+          <div><dt>Diplôme</dt><dd><strong>${esc(f.diplomeLabel)}</strong>${f.reconnaissance ? `<small>${esc(f.reconnaissance)}</small>` : ""}</dd></div>
+          <div><dt>Type</dt><dd>${esc(TYPE_META[e.type].label)}</dd></div>
+          <div><dt>Domaine</dt><dd class="cmp-card__chips">${f.domaines.map(A.domChip).join(" ")}</dd></div>
+          <div><dt>Alternance</dt><dd>${A.altChip(f.alternance.statut, f.alternance.label) || "—"}</dd></div>
+          <div><dt>Accès après le BUT TC</dt><dd>${esc(f.acces.label || "—")}</dd></div>
+          <div><dt>Candidature</dt><dd>${esc(f.candidature || "—")}</dd></div>
+          <div><dt>Statut</dt><dd>${esc(STATUTS[(S.formations[f.id] || {}).statut] || "")}</dd></div>
+        </dl></article>`; }).join("")}</div>`;
   }
 
   /* ---------- Checklist ---------- */

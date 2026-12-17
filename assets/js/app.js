@@ -283,6 +283,71 @@
   }
   A.villesLabel = villesLabel;
 
+  /* ---------------------------------------------------------------------
+     Admission et candidature d'un établissement (ou d'une formation).
+     Uniquement des informations et liens déjà vérifiés dans les données :
+     - modalités : voie d'admission de l'école, sinon modalités de candidature
+       de ses formations ;
+     - liens : page « Admissions » officielle si elle est sur le domaine de
+       l'école, plateforme nationale Mon Master pour les masters concernés,
+       sinon le site officiel de l'école. Rien n'est inventé ni déduit.
+     --------------------------------------------------------------------- */
+  const hostOf = (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (_) { return ""; } };
+  const brandOf = (h) => { const p = h.split("."); return p.length > 1 ? p[p.length - 2] : ""; };
+  const ADM_RE = /admission|candidat|apply|inscri|concours/i;
+  function admissionInfo(e, f) {
+    const fs = f ? [f] : (formationsParEcole.get(e.id) || []);
+    const site = e.site && /^https:\/\//.test(e.site) ? e.site : "";
+    const brand = brandOf(hostOf(site));
+    const links = [];
+    const seen = new Set();
+    const add = (kind, label, url) => { if (!url || seen.has(url)) return; seen.add(url); links.push({ kind, label, url }); };
+    // page d'admission officielle : sur le domaine de l'école, et dont l'adresse parle bien d'admission
+    // ou de candidature ; on garde la plus citée par les formations de l'école
+    const cand = new Map();
+    fs.forEach((x) => (x.liens || []).forEach((l) => {
+      const h = hostOf(l.url);
+      if (/^Admissions/.test(l.label) && /^https:\/\//.test(l.url) && h.includes(".") && brand && brandOf(h) === brand && ADM_RE.test(l.url)) cand.set(l.url, (cand.get(l.url) || 0) + 1);
+    }));
+    const best = [...cand.entries()].sort((a, b) => b[1] - a[1])[0];
+    if (best) add("admissions", "Page admissions officielle", best[0]);
+    if (f) (f.liens || []).forEach((l) => { if (l.label === "Page officielle de la formation" && /^https:\/\//.test(l.url) && !/iae-france\.fr\/les-formations/.test(l.url)) add("formation", "Page officielle de la formation", l.url); });
+    const monMaster = fs.some((x) => x.monMaster);
+    const scoreIae = fs.some((x) => x.scoreIae);
+    if (monMaster) add("monmaster", "Candidater sur Mon Master", "https://monmaster.gouv.fr/");
+    if (site && !links.some((l) => l.kind === "admissions")) add("site", "Site officiel de l'école", site);
+    // modalités
+    let texte = "";
+    if (f) texte = f.candidature || "";
+    else if (e.admission && e.admission.voie) texte = e.admission.voie;
+    else {
+      const c = new Map();
+      fs.forEach((x) => { if (x.candidature) c.set(x.candidature, (c.get(x.candidature) || 0) + 1); });
+      const top = [...c.entries()].sort((a, b) => b[1] - a[1]);
+      if (top.length) texte = top[0][0] + (top.length > 1 ? " Les modalités peuvent varier selon la formation." : "");
+    }
+    const tests = [];
+    ((!f && e.admission && e.admission.tests) || []).forEach((t) => tests.push(t));
+    if (scoreIae) tests.push("Score IAE-Message");
+    if (monMaster) tests.unshift("Mon Master");
+    return { texte, tests: [...new Set(tests)], links, hasLink: links.length > 0 };
+  }
+  A.admissionInfo = admissionInfo;
+  // Bloc HTML réutilisé dans le carnet (page et livre)
+  A.admissionBlock = function (e, f, opts = {}) {
+    const a = admissionInfo(e, f);
+    const ico = { admissions: "external", formation: "external", monmaster: "external", site: "external" };
+    const txt = a.texte
+      ? `<p class="adm__txt">${esc(a.texte)}</p>`
+      : `<p class="adm__txt adm__txt--none">${a.hasLink ? "Modalités non détaillées par ATLAS : consulte la page officielle ci-dessous." : "Aucune information d'admission fiable disponible pour le moment."}</p>`;
+    return `<div class="adm${opts.compact ? " adm--compact" : ""}">
+      <div class="adm__head"><span class="adm__ico" aria-hidden="true">${icon("compass")}</span><strong>Admission et candidature</strong></div>
+      ${a.tests.length ? `<div class="adm__tags">${a.tests.map((t) => `<span>${esc(t)}</span>`).join("")}</div>` : ""}
+      ${txt}
+      ${a.links.length ? `<div class="adm__links">${a.links.map((l) => `<a class="adm__link adm__link--${l.kind}" href="${esc(l.url)}" target="_blank" rel="noopener" data-adm-link data-adm-kind="${l.kind}" data-ecole="${esc(e.id)}">${esc(l.label)}${icon(ico[l.kind])}</a>`).join("")}</div>` : ""}
+    </div>`;
+  };
+
   const ALT_CLASS = { oui: "chip--ok", parcours: "chip--partiel", non: "chip--non" };
   function altChip(statut, label) {
     if (!statut || statut === "nc") return "";
@@ -1076,6 +1141,7 @@
         <div class="book__sub">${isF ? esc(x.f.diplomeLabel) + " · " + esc(e.court) : TYPE_META[e.type].label}</div>
         <h3>${esc(x.name)}</h3>
         <p class="meta">${isF ? [x.f.lieu, x.f.alternance.label, x.f.reconnaissance].filter(Boolean).map(esc).join(" · ") : `${plural(e.nbFormations, "formation", "formations")} · ${esc(villesLabel(e))}`}</p>
+        ${A.admissionBlock(e, isF ? x.f : null, { compact: true })}
         <div class="book__statuts" role="group" aria-label="Suivi de la candidature">${statuts}</div>
         <label class="sr-only" for="book-note">Mes notes</label>
         <textarea id="book-note" class="book__note" data-kind="${x.kind}" data-id="${x.id}" placeholder="Mes notes : portes ouvertes, contacts, impressions…">${esc(x.v.note || "")}</textarea>

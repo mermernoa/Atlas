@@ -2396,3 +2396,99 @@ body[data-page="accueil"] .quiz-strip { background: #1a3329; }
   .cookie-card__close { top: 10px; right: 10px; width: 44px; height: 44px; }
   .letter__close { width: 44px; height: 44px; }
 }
+
+/* V4 — Bloc « Admission et candidature » (carnet : page et livre) */
+.adm { border-radius: 14px; background: #fff; border: 1px solid #e6d9bf; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.adm__head { display: flex; align-items: center; gap: 8px; color: var(--vert); font-size: .9rem; }
+.adm__head strong { font-weight: 700; }
+.adm__ico { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--vert); color: var(--creme); flex: none; }
+.adm__ico svg { width: 16px; height: 16px; }
+.adm__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.adm__tags span { font-size: .74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; background: color-mix(in srgb, var(--terracotta) 13%, #fff); color: var(--terracotta-fonce); border: 1px solid color-mix(in srgb, var(--terracotta) 30%, transparent); }
+.adm__txt { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--encre-douce); }
+.adm__txt--none { font-style: italic; }
+.adm__links { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm__link { display: inline-flex; align-items: center; gap: 6px; font-size: .82rem; font-weight: 600; padding: 7px 12px; border-radius: 999px; text-decoration: none; background: var(--vert); color: var(--creme); line-height: 1.2; }
+.adm__link svg { width: 14px; height: 14px; flex: none; }
+.adm__link:hover { background: var(--terracotta); color: #fff; }
+.adm__link--site, .adm__link--formation { background: transparent; color: var(--vert); border: 1.5px solid var(--vert); }
+.adm__link--site:hover, .adm__link--formation:hover { background: var(--vert); color: var(--creme); }
+.adm--compact { padding: 10px 12px 12px; margin: 10px 0; background: rgba(255, 255, 255, .6); }
+.adm--compact .adm__txt { font-size: .8rem; }
+.fav-card__chips { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* V4 — Pied de page sur tablette et téléphone : la règle de grille à 4 colonnes
+   (plus haut, hors media query) écrasait la version 2 colonnes et faisait déborder la page */
+@media (max-width: 860px) { .site-footer__grid { grid-template-columns: 1fr 1fr; } .site-footer__grid > :first-child { grid-column: 1 / -1; } }
+
+/* V4 — Comparateur en fiches empilées (affichées sur téléphone uniquement) */
+.cmp-cards { display: none; }
+
+/* =====================================================================
+   V4 — Carnet de bord : version téléphone (≤ 760 px). L'ordinateur est inchangé.
+   ===================================================================== */
+@media (max-width: 760px) {
+  body[data-page="carnet"] .section--tight { padding: 36px 0; }
+  body[data-page="carnet"] .section { padding: 44px 0; }
+  body[data-page="carnet"] .section-head { margin-bottom: 18px; gap: 12px; }
+  body[data-page="carnet"] .section-head h2 { font-size: 1.85rem; }
+  body[data-page="carnet"] .section-head .btn { min-height: 44px; padding: 10px 18px; font-size: .9rem; }
+
+  /* En-tête : avatar et prénom sur une ligne, texte en dessous, actions pleine largeur */
+  body[data-page="carnet"] .profile-head { grid-template-columns: 64px 1fr; gap: 14px 16px; align-items: center; }
+  body[data-page="carnet"] .profile-head > div:nth-child(2) { display: contents; }
+  body[data-page="carnet"] .profile-head .eyebrow { grid-column: 2; grid-row: 1; align-self: end; margin: 0 !important; }
+  body[data-page="carnet"] .avatar { width: 64px; height: 64px; font-size: 1.6rem; grid-row: 1 / span 2; box-shadow: 0 0 0 4px rgba(245, 240, 230, .18); }
+  body[data-page="carnet"] .avatar svg { width: 40px; height: 40px; }
+  body[data-page="carnet"] .name-input { grid-column: 2; grid-row: 2; width: 100%; min-width: 0; font-size: 1.7rem; align-self: start; }
+  body[data-page="carnet"] .profile-head p:last-child { grid-column: 1 / -1; margin: 4px 0 0 !important; font-size: .9rem !important; }
+  body[data-page="carnet"] .section-tools { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 20px !important; }
+  body[data-page="carnet"] .section-tools .btn { width: 100%; justify-content: center; min-height: 48px; }
+
+  /* Statistiques : 4 pastilles compactes */
+  body[data-page="carnet"] #stats { gap: 10px; }
+  body[data-page="carnet"] .stat-card { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+  body[data-page="carnet"] .stat-card strong { font-size: 1.6rem; flex: none; }
+  body[data-page="carnet"] .stat-card span { font-size: .78rem; line-height: 1.25; }
+
+  /* Fiches favoris */
+  body[data-page="carnet"] .fav-grid { grid-template-columns: 1fr; gap: 14px; }
+  body[data-page="carnet"] .fav-card { padding: 14px 14px 16px; gap: 12px; }
+  body[data-page="carnet"] .fav-card__top { display: grid; grid-template-columns: 56px 1fr 44px; gap: 12px; align-items: start; }
+  body[data-page="carnet"] .fav-card__top .logo-box { width: 56px; height: 42px; padding: 4px; }
+  body[data-page="carnet"] .fav-card__top > div { min-width: 0; }
+  body[data-page="carnet"] .fav-card h3 { font-size: 1rem; line-height: 1.25; overflow-wrap: anywhere; }
+  body[data-page="carnet"] .fav-card__top small { display: block; margin-top: 3px; line-height: 1.35; }
+  body[data-page="carnet"] .fav-card__top .fav-btn { width: 44px; height: 44px; margin: -6px -6px 0 0; }
+  body[data-page="carnet"] .adm { padding: 12px; }
+  body[data-page="carnet"] .adm__txt { font-size: .88rem; }
+  body[data-page="carnet"] .adm__links { flex-direction: column; }
+  body[data-page="carnet"] .adm__link { justify-content: center; min-height: 44px; font-size: .88rem; padding: 10px 14px; text-align: center; }
+  body[data-page="carnet"] .fav-card textarea { min-height: 52px; font-size: 1.15rem; }
+  body[data-page="carnet"] .fav-card__foot { display: grid; grid-template-columns: 1fr auto; gap: 10px; }
+  body[data-page="carnet"] .fav-card__foot .status-select { width: 100%; min-width: 0; min-height: 44px; font-size: .9rem; }
+  body[data-page="carnet"] .fav-card__foot .btn { min-height: 44px; }
+
+  /* Comparateur : fiches empilées plutôt qu'un tableau coupé */
+  body[data-page="carnet"] #compare-out .table-wrap { display: none; }
+  body[data-page="carnet"] .cmp-cards { display: grid; gap: 12px; }
+  .cmp-card { background: var(--creme-clair); border: 1px solid #e2d5bb; border-radius: var(--r-m); padding: 16px; }
+  .cmp-card h3 { font-size: 1rem; line-height: 1.25; }
+  .cmp-card__sub { margin: 4px 0 10px; font-size: .8rem; color: var(--encre-douce); }
+  .cmp-card dl { margin: 0; display: grid; gap: 0; }
+  .cmp-card dl > div { display: grid; grid-template-columns: 112px 1fr; gap: 10px; padding: 9px 0; border-top: 1px dashed #dccfb2; }
+  .cmp-card dt { font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; color: var(--terracotta-fonce); padding-top: 2px; }
+  .cmp-card dd { margin: 0; font-size: .86rem; color: var(--encre); min-width: 0; }
+  .cmp-card dd small { display: block; color: var(--encre-douce); font-size: .76rem; }
+  .cmp-card__chips { display: flex; flex-wrap: wrap; gap: 4px; }
+  .cmp-card dd .chip { white-space: normal; max-width: 100%; }
+  body[data-page="carnet"] .compare-pick button { text-align: left; border-radius: 14px; padding: 9px 12px; min-height: 44px; }
+
+  /* Checklist : le score passe sous l'intitulé, rien n'est coupé */
+  body[data-page="carnet"] .checklist label { grid-template-columns: 26px 1fr; row-gap: 8px; padding: 12px; }
+  body[data-page="carnet"] .checklist label > span:last-child:not(:empty) { grid-column: 2; }
+  body[data-page="carnet"] .checklist label > span:last-child:empty { display: none; }
+  body[data-page="carnet"] .score-input { width: 130px; min-height: 40px; font-size: 1rem; }
+
+  body[data-page="carnet"] .notes-area { min-height: 180px; }
+}
