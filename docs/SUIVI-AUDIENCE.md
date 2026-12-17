@@ -1,7 +1,18 @@
 # Mesure d'audience ATLAS — Google Tag Manager + Google Analytics 4
 
 Conteneur GTM : **GTM-NM827MRK**
-Propriété GA4 : à relier (voir « Ce qu'il reste à configurer »). Aucun identifiant `G-…` n'est écrit dans le code du site : il se règle uniquement dans GTM.
+Propriété GA4 : **G-VZP24QY4JV**, relevé dans la version publiée du conteneur (version 1, vérifiée le 17 décembre 2026). Aucun identifiant n'est écrit dans le code du site : tout se règle dans GTM.
+
+### État du conteneur constaté (version publiée n° 1)
+
+| Élément | Présent ? | Conséquence |
+|---|---|---|
+| Balise Google `G-VZP24QY4JV` (toutes les pages) | ✅ | les visites (`page_view`) et la provenance UTM sont déjà mesurées dès que le visiteur accepte |
+| Mesure améliorée : pages vues **avec changements d'historique** | ⚠️ activé | le catalogue met à jour l'adresse quand on filtre → **faux `page_view` en double** : à désactiver (§ 3.1, étape 4) |
+| Mesure améliorée : **recherche sur le site** (paramètre `q`) | ⚠️ activé | **`view_search_results` en double** avec celui du site : à désactiver (§ 3.1, étape 4) |
+| Mesure améliorée : formulaires | activé | sans intérêt ici, à désactiver |
+| Balise « Événement GA4 » pour les 8 événements ATLAS | ❌ absente | **les événements du site n'arrivent pas encore dans GA4** : à créer (§ 3.2, b à d) |
+| Événements clés | seulement `purchase` (réglage par défaut) | marquer `questionnaire_complete` (§ 3.3) |
 
 ---
 
@@ -61,11 +72,11 @@ Tous les événements portent aussi `page_area` (nom de la page, ex. `formations
 
 ## 3. Ce qu'il reste à configurer (GTM et GA4)
 
-### 3.1 Créer ou retrouver la propriété GA4
+### 3.1 Régler la propriété GA4 (G-VZP24QY4JV)
 
-1. [analytics.google.com](https://analytics.google.com) → **Administration** (roue dentée) → **Créer** → **Propriété** (fuseau : France, devise : euro).
-2. **Flux de données** → **Ajouter un flux** → **Web** → URL `https://atlas-orientation.com`, nom « ATLAS ».
-3. Copier l'**ID de mesure** (`G-XXXXXXXXXX`), affiché en haut à droite du flux.
+1. [analytics.google.com](https://analytics.google.com) → choisir la propriété dont le flux Web a l'ID **G-VZP24QY4JV** → **Administration** (roue dentée, en bas à gauche).
+2. **Flux de données** → cliquer le flux Web. Vérifier que l'URL est `https://atlas-orientation.com` (la corriger sinon).
+3. L'ID de mesure affiché doit être `G-VZP24QY4JV`.
 4. Dans le même flux → **Mesure améliorée** → roue dentée :
    - garder **Pages vues**, puis **Afficher les paramètres avancés** → décocher **« Changements de page basés sur les événements de l'historique de navigation »** (sinon le catalogue, qui met à jour l'adresse quand on filtre, créerait de faux `page_view`) ;
    - **désactiver « Recherche sur le site »** (le site envoie déjà son propre `view_search_results` ; sinon chaque recherche compterait double) ;
@@ -76,11 +87,10 @@ Tous les événements portent aussi `page_area` (nom de la page, ex. `formations
 
 ### 3.2 Configurer GTM (tagmanager.google.com → conteneur GTM-NM827MRK)
 
-**a) Balise Google (GA4)**, qui envoie aussi le `page_view` :
-- Balises → **Nouvelle** → **Balise Google** → ID de la balise : `G-XXXXXXXXXX` (l'ID copié à l'étape 3.1).
+**a) Balise Google (GA4) — existe déjà** (ID `G-VZP24QY4JV`), elle envoie le `page_view` :
+- Balises → ouvrir la balise Google existante → vérifier le déclencheur **Initialization - All Pages** (ou All Pages).
 - **Paramètres de configuration** → ajouter `cookie_expires` = `34128000` (395 jours ≈ 13 mois, la durée maximale recommandée par la CNIL).
-- Déclencheur : **Initialization - All Pages** (Initialisation - Toutes les pages).
-- Nom : « GA4 - Balise Google ». **Une seule** balise de ce type doit exister.
+- **Ne pas en créer une seconde** : une seule balise Google doit exister, sinon chaque page serait comptée deux fois.
 
 **b) Variables de la couche de données** (Variables → Variables définies par l'utilisateur → Nouvelle → **Variable de couche de données**) : créez-en une par paramètre, en gardant le même nom :
 `quiz_name`, `results_count`, `results_source`, `search_term`, `item_type`, `item_id`, `item_name`, `ecole_id`, `ecole_name`, `ecole_type`, `formation_id`, `formation_name`, `view_source`, `link_type`, `link_url`, `link_domain`, `page_area` (nommez-les par ex. `DLV - ecole_name`).
@@ -91,7 +101,7 @@ Tous les événements portent aussi `page_area` (nom de la page, ex. `formations
 - Cocher **Utiliser la correspondance d'expressions régulières**. Nom : « Événements ATLAS ».
 
 **d) Balise d'événement GA4** :
-- Balises → Nouvelle → **Google Analytics : événement GA4** → ID de mesure : `G-XXXXXXXXXX`.
+- Balises → Nouvelle → **Google Analytics : événement GA4** → ID de mesure : `G-VZP24QY4JV`.
 - Nom de l'événement : `{{Event}}` (variable intégrée « Event » ; l'activer dans Variables → Configurer si besoin).
 - **Paramètres d'événement** : une ligne par paramètre, ex. `ecole_name` → `{{DLV - ecole_name}}` (les 17 de la liste ci-dessus).
 - Déclencheur : « Événements ATLAS ». Nom : « GA4 - Événements ATLAS ».
@@ -184,5 +194,7 @@ Pour un tableau sur mesure : **Explorer → Exploration libre**.
 5. **Temps réel** : Rapports → Temps réel → la visite apparaît en quelques secondes.
 6. **UTM** : ouvrir le lien Instagram en navigation privée, accepter, puis dans DebugView cliquer le `page_view` : `campaign_source = instagram`, `campaign_medium = social`. Le lendemain, la visite apparaît dans « Source/support de la session ».
 7. **Retrait de l'accord** : « Gérer les cookies » → désactiver « Mesure d'audience » → Enregistrer. Les cookies `_ga` disparaissent (F12 → Application → Cookies) et plus aucun événement n'est envoyé.
+
+Test en conditions réelles avec le conteneur publié (17 décembre 2026) : aucune requête Google avant l'accord ; après « Tout accepter », un seul chargement de `gtm.js?id=GTM-NM827MRK`, un seul `page_view` dont l'adresse contient bien `utm_source=qr_code&utm_medium=offline&utm_campaign=atlas`, consentement transmis `gcs=G101` (mesure accordée, publicité refusée), cookies `_ga` et `_ga_VZP24QY4JV` déposés, aucune violation de la politique de sécurité. Sur le catalogue, la configuration actuelle de GA4 ajoute un **second `page_view` quand on filtre** et un événement `form_start` : c'est exactement ce que corrigent les réglages du § 3.1, étape 4.
 
 Tests automatiques réalisés avant mise en ligne (navigateur Chromium, 32 vérifications) : pas de GTM ni d'événement sans accord, croix = refus, conteneur chargé une fois, UTM conservés (y compris quand le catalogue réécrit l'adresse), chaque événement envoyé une seule fois avec ses paramètres, aucune réponse du questionnaire ni prénom transmis, vues de fiche transmises seulement après acceptation sur la page, effacement des cookies `_ga` au retrait de l'accord.
