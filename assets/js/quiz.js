@@ -223,6 +223,7 @@
   let ans = EMPTY();
   let step = 0;
   let view = "intro"; // intro | map | results
+  let runId = 0; // n° de parcours terminé sur cette page (évite les vues de résultats en double)
   let interacted = false;
   const expanded = new Set(); // étapes dont toutes les options sont affichées
   const store = () => (A.consent && A.consent.has("souvenirs") ? localStorage : sessionStorage);
@@ -605,6 +606,7 @@
   function renderResults() {
     setView("results");
     const { results, excluded, excludedAll } = compute();
+    A.track("view_search_results", { results_source: "questionnaire", results_count: results.length }, { once: true, key: "quiz-" + runId, pageView: true });
     const all = steps();
     const top = results.slice(0, shown);
     const EXCL = { lieu: "La localisation", type: "Le type d'établissement", reco: "La reconnaissance du diplôme", alternance: "Le rythme de formation", budget: "Le budget", admission: "Les épreuves d'admission", acces: "L'entrée à Bac+4 ou en M2" };
@@ -705,7 +707,7 @@
   const top0 = () => window.scrollTo({ top: Math.max(0, section.offsetTop - 80), behavior: reduced ? "auto" : "smooth" });
   root.addEventListener("click", (e) => {
     interacted = true;
-    if (e.target.closest("[data-start]")) { step = 0; save(); renderStep({ unfold: true }); top0(); return; }
+    if (e.target.closest("[data-start]")) { A.track("questionnaire_start", { quiz_name: "atlas_orientation" }); step = 0; save(); renderStep({ unfold: true }); top0(); return; }
     const o = e.target.closest(".q-opt");
     if (o) return toggle(o.dataset.q, o.dataset.v);
     const mo = e.target.closest("[data-more-opts]");
@@ -722,7 +724,12 @@
         if (step === 0) { renderIntro(); save(); top0(); return; }
         step--;
       } else if (step < all.length - 1) step++;
-      else { view = "results"; shown = FIRST; save(); renderResults(); top0(); return; }
+      else {
+        view = "results"; shown = FIRST; save(); runId++;
+        // conversion principale : aucune réponse n'est transmise, seulement le nombre de résultats
+        A.track("questionnaire_complete", { quiz_name: "atlas_orientation", results_count: compute().results.length });
+        renderResults(); top0(); return;
+      }
       save();
       renderStep();
       top0();

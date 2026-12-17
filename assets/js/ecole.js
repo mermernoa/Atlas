@@ -13,6 +13,7 @@
   }
 
   document.title = `${e.nom} — ATLAS`;
+  A.schoolViewEvent(e);
   const m = TYPE_META[e.type];
   const fs = (A.formationsParEcole.get(e.id) || []).slice();
   const photo = e.photos[0];

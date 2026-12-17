@@ -16,6 +16,12 @@
   const fold = (s) => String(s || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const plural = (n, one, many) => `${n} ${n > 1 ? many : one}`;
   const params = new URLSearchParams(location.search);
+  // Paramètres de campagne (utm_*) : jamais retirés de l'adresse quand une page réécrit
+  // ses filtres, pour que Google Analytics puisse lire la source de la visite.
+  A.keepCampaignParams = (target) => {
+    params.forEach((v, k) => { if (/^utm_[a-z_]{1,20}$/.test(k) && v.length <= 100 && !target.has(k)) target.set(k, v); });
+    return target;
+  };
   Object.assign(A, { $, $$, esc, fold, plural, params, D });
 
   /* ---------------------------------------------------------------------
@@ -217,6 +223,49 @@
      Carnet (favoris, notes, statuts) — stockage local du navigateur
      --------------------------------------------------------------------- */
   const KEY = "atlas.carnet.v1";
+  /* ---------------------------------------------------------------------
+     Mesure d'audience : envoi d'événements (voir assets/js/analytics.js).
+     Rien n'est envoyé sans l'accord « Mesure d'audience ». Seuls des identifiants
+     publics (écoles, formations) sont transmis, jamais de donnée personnelle.
+     --------------------------------------------------------------------- */
+  const pageArea = () => (location.pathname.split("/").pop().replace(/\.html$/, "") || "index").slice(0, 40);
+  const track = (name, params, opts) => (typeof window.ATLAS_TRACK === "function" ? window.ATLAS_TRACK(name, Object.assign({ page_area: pageArea() }, params), opts) : false);
+  A.track = track;
+  // Clics vers les pages d'admission / de candidature des établissements
+  const ADM_LINK_RE = /admission|candidat|apply|inscri|mon ?master/i;
+  function onOutboundClick(e) {
+    if (e.type === "auxclick" && e.button !== 1) return;
+    const a = e.target.closest && e.target.closest("a[href]");
+    if (!a) return;
+    let u;
+    try { u = new URL(a.href, location.href); } catch (_) { return; }
+    if (!/^https?:$/.test(u.protocol) || u.host === location.host) return;
+    const holder = a.closest("[data-ecole]");
+    const ecoleId = a.dataset.ecole || (holder && holder.dataset.ecole) || (/\/ecole(\.html)?$/.test(location.pathname) ? params.get("id") : "") || "";
+    let type = a.dataset.admKind || "";
+    if (!type) {
+      if (/(^|\.)monmaster\.gouv\.fr$/.test(u.hostname)) type = "monmaster";
+      else if (ADM_LINK_RE.test(a.textContent) || ADM_LINK_RE.test(u.pathname + u.hostname)) type = "admissions";
+    }
+    if (!type) return; // les autres liens sortants sont mesurés par GA4 (« clics sortants »)
+    const ec = ecoles.get(ecoleId);
+    track("admission_link_click", { link_type: type, link_url: u.origin + u.pathname, link_domain: u.hostname.replace(/^www\./, ""), ecole_id: ec ? ec.id : undefined, ecole_name: ec ? ec.nom : undefined }, { key: u.href });
+  }
+  document.addEventListener("click", onOutboundClick, true);
+  document.addEventListener("auxclick", onOutboundClick, true);
+
+  // Vue détaillée d'une formation (fiche ou carte dépliée) / d'une école : une fois par page
+  function formationViewEvent(id, source) {
+    const f = formations.get(id); const e = f && ecoles.get(f.ecole);
+    if (f) track("formation_detail_view", { formation_id: f.id, formation_name: f.titre, ecole_id: e && e.id, ecole_name: e && e.nom, view_source: source }, { once: true, key: f.id, pageView: source === "fiche" });
+  }
+  A.formationViewEvent = formationViewEvent;
+  A.schoolViewEvent = (e) => track("school_detail_view", { ecole_id: e.id, ecole_name: e.nom, ecole_type: e.type }, { once: true, key: e.id, pageView: true });
+  function favEvent(name, kind, id) {
+    if (kind === "ecole") { const e = ecoles.get(id); track(name, { item_type: "ecole", item_id: id, item_name: e && e.nom, ecole_id: id, ecole_type: e && e.type }); }
+    else { const f = formations.get(id); const e = f && ecoles.get(f.ecole); track(name, { item_type: "formation", item_id: id, item_name: f && f.titre, formation_id: id, formation_name: f && f.titre, ecole_id: e && e.id, ecole_name: e && e.nom }); }
+  }
+
   const Carnet = {
     state: { ecoles: {}, formations: {}, profil: { prenom: "" }, checklist: {}, scores: {}, notes: "", compare: [], recherches: [] },
     listeners: [],
@@ -238,10 +287,12 @@
     has(kind, id) { return !!this.bucket(kind)[id]; },
     toggle(kind, id) {
       const b = this.bucket(kind);
-      if (b[id]) { delete b[id]; this.save(); return false; }
-      b[id] = { ajoute: Date.now(), statut: "explorer", note: "" };
+      const was = !!b[id];
+      if (was) delete b[id];
+      else b[id] = { ajoute: Date.now(), statut: "explorer", note: "" };
       this.save();
-      return true;
+      favEvent(was ? "remove_from_favorites" : "add_to_favorites", kind, id);
+      return !was;
     },
     update(kind, id, patch) {
       const b = this.bucket(kind);
@@ -440,7 +491,7 @@
     const acc = f.acces.code ? `<span class="chip ${f.acces.code === "bac3" ? "chip--vert-clair" : "chip--terra"}">${icon(f.acces.code === "bac3" ? "check" : "info")}${esc(f.acces.label)}</span>` : "";
     const links = f.liens.map((l) => `<a class="btn btn--small btn--ghost" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${icon("external")}</a>`).join("");
     const altText = f.alternance.detail || ({ oui: "L'alternance est possible pour cette formation.", parcours: "L'alternance est proposée sur certains parcours ou spécialités : renseignez-vous sur le rythme auprès de l'établissement.", non: "Formation suivie à temps plein.", nc: "Le rythme (initial ou alternance) est précisé sur la page officielle de la formation." }[f.alternance.statut]);
-    return `<article class="fold fcard dom dom--${d0}" data-formation="${f.id}" id="formation-${f.id}">
+    return `<article class="fold fcard dom dom--${d0}" data-formation="${f.id}" data-ecole="${e.id}" id="formation-${f.id}">
       <div class="fcard__band">${icon(DOM_ICON[d0])}${esc(dm.label)}${others.length ? `<span class="more">+ ${esc(others.join(", "))}</span>` : ""}</div>
       <div class="fold__head" role="button" tabindex="0" aria-expanded="false">
         ${showSchool ? logoBox(e) : ""}
@@ -487,6 +538,7 @@
     card.classList.toggle("is-open", open);
     const head = $(".fold__head", card);
     if (head) head.setAttribute("aria-expanded", String(open));
+    if (open && card.dataset.formation) formationViewEvent(card.dataset.formation, "catalogue");
     if (open) {
       setTimeout(() => {
         const r = card.getBoundingClientRect();
@@ -1304,13 +1356,15 @@
   const CONSENT_CATS = [
     ["essentiels", "Essentiels", "Ton choix de cookies, ton carnet (favoris, notes, candidatures) et l'affichage des dates clés. Indispensables, stockés seulement sur ton appareil.", true],
     ["souvenirs", "Mémoire de navigation", "Tes dernières recherches et la reprise du questionnaire là où tu t'es arrêté(e). Rien n'est transmis : tout reste sur ton appareil.", false],
+    ["mesure", "Mesure d'audience", "Statistiques de fréquentation avec Google Analytics (via Google Tag Manager) : pages vues, provenance des visites, utilisation du questionnaire et du carnet. Jamais tes réponses, ton prénom ni tes notes. Aucune publicité.", false],
   ];
   const consent = {
     get() { try { return JSON.parse(localStorage.getItem(CONSENT_KEY) || "null"); } catch (_) { return null; } },
-    given() { return !!this.get(); },
+    // un choix enregistré avant l'ajout de la mesure d'audience doit être redemandé
+    given() { const c = this.get(); return !!(c && "mesure" in c); },
     has(cat) { const c = this.get(); return cat === "essentiels" || !!(c && c[cat]); },
     set(choices) {
-      const v = Object.assign({ essentiels: true, souvenirs: false }, choices, { essentiels: true, date: new Date().toISOString() });
+      const v = Object.assign({ essentiels: true, souvenirs: false, mesure: false }, choices, { essentiels: true, date: new Date().toISOString() });
       try { localStorage.setItem(CONSENT_KEY, JSON.stringify(v)); } catch (_) { /* navigation privée */ }
       document.dispatchEvent(new CustomEvent("atlas:consent", { detail: v }));
     },
@@ -1354,7 +1408,7 @@
             <button type="button" class="btn" data-consent="none">Tout refuser</button>
             <button type="button" class="btn btn--ghost" data-consent="custom" aria-expanded="false" aria-controls="cookie-prefs">Personnaliser mes choix</button>
           </div>
-          <p class="cookie-card__foot">Aucune publicité, aucun suivi. Tu peux changer d'avis à tout moment via « Gérer les cookies », en bas de page. <a href="mentions-legales.html#cookies">En savoir plus</a></p>
+          <p class="cookie-card__foot">Aucune publicité. La mesure d'audience n'est activée qu'avec ton accord. Tu peux changer d'avis à tout moment via « Gérer les cookies », en bas de page. <a href="mentions-legales.html#cookies">En savoir plus</a></p>
         </div>
       </div>`;
     document.body.appendChild(m);
@@ -1371,9 +1425,9 @@
       const b = e.target.closest("[data-consent]");
       if (!b) return;
       const kind = b.dataset.consent;
-      if (kind === "all") { consent.set({ souvenirs: true }); close(); }
+      if (kind === "all") { consent.set({ souvenirs: true, mesure: true }); close(); }
       // Fermer (croix ou Échap) vaut refus des cookies facultatifs : seuls les essentiels restent actifs
-      else if (kind === "none" || kind === "close") { consent.set({ souvenirs: false }); forget(); close(); }
+      else if (kind === "none" || kind === "close") { consent.set({ souvenirs: false, mesure: false }); forget(); close(); }
       else {
         const prefs = $("#cookie-prefs", m);
         if (prefs.hidden) {

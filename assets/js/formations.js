@@ -188,6 +188,7 @@
 
   let page = 1;
   const PER = 24;
+  let searchTimer;
   function render({ keepPage = false } = {}) {
     if (!keepPage) page = 1;
     const list = filtered();
@@ -198,6 +199,12 @@
       : `<div class="empty-state" style="grid-column:1/-1">${A.compassRoseSVG(80)}<h3>Aucune formation sur ce cap</h3><p>Essayez d'élargir les filtres ou un autre mot-clé.</p><button class="btn btn--small" type="button" id="reset2">Réinitialiser les filtres</button></div>`;
     $("#more").hidden = list.length <= shown.length;
     $("#more").textContent = `Afficher plus de formations (${list.length - shown.length} restantes)`;
+    // Mesure d'audience : recherche par mot-clé, envoyée quand la saisie est terminée
+    clearTimeout(searchTimer);
+    if (F.q && !keepPage) {
+      const term = F.q.toLowerCase(), n = list.length;
+      searchTimer = setTimeout(() => A.track("view_search_results", { results_source: "recherche", search_term: term, results_count: n }, { once: true, key: "q-" + term, pageView: true }), 1500);
+    }
     renderActive();
     syncURL();
     A.refreshFavs();
@@ -231,6 +238,7 @@
     if (F.ville) p.set("ville", F.ville);
     if (F.ecole) p.set("ecole", F.ecole);
     if (F.sort !== "pertinence") p.set("sort", F.sort);
+    A.keepCampaignParams(p); // les paramètres utm_* restent dans l'adresse pour la mesure d'audience
     const qs = p.toString();
     history.replaceState(null, "", qs ? `?${qs}` : location.pathname);
   }

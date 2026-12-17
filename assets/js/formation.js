@@ -12,6 +12,7 @@
   const e = A.ecoles.get(f.ecole);
   const m = TYPE_META[e.type];
   document.title = `${f.titre} · ${e.court} — ATLAS`;
+  A.formationViewEvent(f.id, "fiche");
   const photo = e.photos[0];
   const publicFees = (e.type === "iae" || e.type === "universite" || e.id === "celsa") && e.id !== "dauphine";
   const DIPLOMA_TEXT = {

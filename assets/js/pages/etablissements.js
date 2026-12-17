@@ -30,6 +30,7 @@
     if (state.zone !== "france") u.set("zone", state.zone);
     if (state.type) u.set("type", state.type);
     if (state.q) u.set("q", state.q);
+    A.keepCampaignParams(u);
     history.replaceState(null, "", u.toString() ? "?" + u : location.pathname);
     A.refreshFavs();
   }

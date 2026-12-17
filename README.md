@@ -28,7 +28,11 @@ Le bouton **Mon carnet** ouvre le carnet en cuir sur toutes les pages (onglets M
 
 ### Cookies
 
-Au premier passage, la fenêtre « Un cookie pour garder le cap ? » demande le consentement (Tout accepter / Tout refuser / Personnaliser mes choix). Deux catégories seulement, stockées sur l'appareil : **essentiels** (choix de cookies, carnet, dates clés) et **mémoire de navigation** (dernières recherches, reprise du questionnaire), activée uniquement avec accord ; sans elle, le questionnaire n'est gardé que le temps de l'onglet (`sessionStorage`). Le choix est stocké sous `atlas.consent.v1` et modifiable via « Gérer les cookies » en pied de page. L'illustration est `assets/img/boussole-biscuit.png` (biscuit-boussole fourni, fond détouré).
+Au premier passage, la fenêtre « Un cookie pour garder le cap ? » demande le consentement (Tout accepter / Tout refuser / Personnaliser mes choix ; la croix vaut « continuer sans accepter »). Trois catégories : **essentiels** (choix de cookies, carnet, dates clés), **mémoire de navigation** (dernières recherches, reprise du questionnaire ; sans elle, le questionnaire n'est gardé que le temps de l'onglet) et **mesure d'audience** (Google Analytics 4 via Google Tag Manager, chargé seulement après accord). Le choix est stocké sous `atlas.consent.v1` et modifiable via « Gérer les cookies » en pied de page. L'illustration est `assets/img/boussole-biscuit.png`.
+
+### Mesure d'audience
+
+Conteneur **GTM-NM827MRK**, chargé par `assets/js/analytics.js` uniquement après accord, avec le mode Consentement v2. Événements, configuration GTM / GA4, liens UTM, QR code et vérifications : voir **[docs/SUIVI-AUDIENCE.md](docs/SUIVI-AUDIENCE.md)**. QR code des affiches : `docs/qr/`.
 
 ## Arborescence
 
@@ -86,8 +90,8 @@ Le site est publié avec **GitHub Pages** (dépôt public, publication depuis la
 
 Sécurité mise en place :
 
-- **Politique de sécurité du contenu (CSP)** sur chaque page (balise `<meta http-equiv="Content-Security-Policy">`) : scripts, polices et images ne peuvent venir que du site lui-même ; aucun script en ligne (ceux des pages sont dans `assets/js/pages/`), aucun plugin, aucun envoi de formulaire vers un autre site.
-- **Aucun service tiers** : pas de CDN, de police Google, de mesure d'audience ni de compte utilisateur. Le carnet et le questionnaire restent dans le navigateur du visiteur.
+- **Politique de sécurité du contenu (CSP)** sur chaque page (balise `<meta http-equiv="Content-Security-Policy">`) : scripts, polices et images ne peuvent venir que du site lui-même, plus les seuls domaines Google nécessaires à GTM / GA4 (`*.googletagmanager.com`, `*.google-analytics.com`, `*.analytics.google.com`, et ceux du mode Aperçu de GTM) ; aucun script en ligne (ceux des pages sont dans `assets/js/pages/`), aucun plugin, aucun envoi de formulaire vers un autre site.
+- **Un seul service tiers, sur accord** : Google Tag Manager / Google Analytics, chargés uniquement si le visiteur accepte la mesure d'audience. Pas de CDN, de police Google ni de compte utilisateur. Le carnet et le questionnaire restent dans le navigateur du visiteur.
 - **Paramètres d'URL filtrés** : seules les valeurs connues (types, domaines, villes, régions…) sont acceptées ; tout le texte affiché est échappé.
 - Liens externes ouverts avec `rel="noopener"`, politique de référent `strict-origin-when-cross-origin`, page `404.html`, `robots.txt` et `sitemap.xml`.
 - GitHub Pages ne permet pas d'ajouter des en-têtes HTTP (X-Frame-Options, HSTS…) : la CSP en balise meta couvre l'essentiel, et HTTPS est imposé par l'option *Enforce HTTPS*.

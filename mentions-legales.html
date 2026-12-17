@@ -3,12 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com https://tagmanager.google.com; style-src 'self' 'unsafe-inline' https://tagmanager.google.com https://fonts.googleapis.com; img-src 'self' data: blob: https://*.google-analytics.com https://*.googletagmanager.com https://ssl.gstatic.com https://www.gstatic.com; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.googletagmanager.com; media-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Mentions légales — ATLAS</title>
   <meta name="theme-color" content="#244536">
   <link rel="icon" href="assets/img/logo-atlas.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/atlas.css">
+  <script src="assets/js/analytics.js"></script>
 </head>
 <body data-page="">
   <div id="site-header"></div>
@@ -30,10 +31,22 @@
         <p>Le site est hébergé par GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://github.com" target="_blank" rel="noopener">github.com</a>). Le nom de domaine atlas-orientation.com est enregistré auprès d'OVH SAS, 2 rue Kellermann, 59100 Roubaix, France.</p>
 
         <h2 id="cookies">Données personnelles et cookies</h2>
-        <p>ATLAS ne demande aucune inscription et ne collecte aucune donnée personnelle. Le site n'utilise ni cookie publicitaire, ni outil de mesure d'audience.</p>
-        <p>Lors de votre première visite, une fenêtre vous permet d'accepter, de refuser ou de personnaliser les cookies. ATLAS n'utilise que deux catégories, toutes deux stockées sur votre appareil : les <strong>essentiels</strong> (votre choix de cookies, votre carnet, l'affichage des dates clés) et la <strong>mémoire de navigation</strong> (dernières recherches, reprise du questionnaire), activée seulement avec votre accord. Le site reste entièrement utilisable si vous refusez. Votre choix peut être modifié à tout moment avec le lien « Gérer les cookies » en bas de chaque page.</p>
+        <p>ATLAS ne demande aucune inscription et ne collecte aucune donnée permettant de vous identifier directement. Le site n'utilise aucun cookie publicitaire.</p>
+        <p>Lors de votre première visite, une fenêtre vous permet d'accepter, de refuser ou de personnaliser les cookies. Fermer cette fenêtre avec la croix revient à continuer sans accepter : seuls les cookies essentiels sont alors utilisés. ATLAS utilise trois catégories :</p>
+        <ul>
+          <li>les <strong>essentiels</strong> (votre choix de cookies, votre carnet, l'affichage des dates clés), stockés sur votre appareil et indispensables au fonctionnement du site ;</li>
+          <li>la <strong>mémoire de navigation</strong> (dernières recherches, reprise du questionnaire), stockée sur votre appareil et activée seulement avec votre accord ;</li>
+          <li>la <strong>mesure d'audience</strong>, activée seulement avec votre accord (voir ci-dessous).</li>
+        </ul>
+        <p>Le site reste entièrement utilisable si vous refusez. Votre choix est conservé sur votre appareil et peut être modifié ou retiré à tout moment avec le lien « Gérer les cookies » en bas de chaque page.</p>
+        <h3 id="mesure-audience">Mesure d'audience (Google Analytics)</h3>
+        <p>Si vous l'acceptez, ATLAS mesure la fréquentation du site avec Google Analytics 4, chargé par Google Tag Manager (services de Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irlande). Ces outils ne sont chargés qu'après votre accord ; sans accord, aucune requête n'est envoyée à Google.</p>
+        <p>Données mesurées : pages consultées, provenance de la visite (lien direct, QR code, réseau social, moteur de recherche), type d'appareil et de navigateur, ville ou région approximative, et quelques actions sur le site : démarrage et fin du questionnaire, nombre de résultats affichés, écoles et formations ajoutées au carnet ou consultées, clics vers les pages d'admission des établissements, mots-clés saisis dans la recherche du catalogue. Vos réponses au questionnaire, votre prénom, vos notes et le contenu de votre carnet ne sont jamais transmis. Aucune publicité ni aucun croisement avec d'autres données n'est réalisé.</p>
+        <p>Finalité : connaître l'audience d'ATLAS et améliorer le site. Base légale : votre consentement. Google Analytics dépose des cookies (<code>_ga</code>, <code>_ga_*</code>) conservés 13 mois au maximum ; les données d'audience sont conservées 14 mois dans Google Analytics. Google peut traiter ces données hors de l'Union européenne, dans le cadre du Data Privacy Framework UE–États-Unis. Si vous retirez votre accord, la mesure s'arrête immédiatement et les cookies <code>_ga</code> sont supprimés.</p>
+        <p>Vous disposez d'un droit d'accès, de rectification, d'effacement et d'opposition, que vous pouvez exercer en écrivant à <a href="mailto:atlasorientation.tc@gmail.com">atlasorientation.tc@gmail.com</a>, ainsi que du droit d'introduire une réclamation auprès de la CNIL (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>).</p>
+        <h3>Votre carnet</h3>
         <p>Votre carnet (écoles et formations favorites, statuts de candidature, notes, checklist, prénom saisi) est enregistré uniquement dans le stockage local de votre navigateur, sur votre appareil. Il n'est jamais transmis à l'équipe ATLAS ni à un tiers. Vous pouvez l'effacer à tout moment depuis la page « Mon carnet de bord » ou en supprimant les données du site dans votre navigateur.</p>
-        <p>Les polices, images et scripts sont hébergés sur le site lui-même : aucune requête n'est envoyée à un service tiers lors de votre visite. Comme tout hébergeur, GitHub peut enregistrer l'adresse IP des visiteurs dans ses journaux techniques, à des fins de sécurité et de bon fonctionnement du service.</p>
+        <p>Les polices, images et scripts du site sont hébergés sur le site lui-même ; seuls Google Tag Manager et Google Analytics, si vous les avez acceptés, sont chargés depuis les serveurs de Google. Comme tout hébergeur, GitHub peut enregistrer l'adresse IP des visiteurs dans ses journaux techniques, à des fins de sécurité et de bon fonctionnement du service.</p>
 
         <h2>Informations sur les formations</h2>
         <p>Les informations présentées (formations, alternance, modalités d'admission, dates de concours) sont issues des sites officiels des établissements et des organisateurs de concours. Elles sont fournies à titre indicatif : seules les informations publiées par les établissements et les organisateurs font foi. Pour signaler une erreur ou une mise à jour, écrivez à <a href="mailto:atlasorientation.tc@gmail.com">atlasorientation.tc@gmail.com</a>.</p>
