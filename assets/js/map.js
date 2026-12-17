@@ -30,7 +30,7 @@
       <div class="atlas-map__stage">
         <div class="atlas-map__toolbar" role="group" aria-label="Filtrer la carte par type d'établissement">
           <button type="button" class="filter-chip" data-type="tous" aria-pressed="true"><span class="dot" style="--c:var(--terracotta)">${icon("compass")}</span>Tous <span class="n"></span></button>
-          ${typeKeys.map((k) => `<button type="button" class="filter-chip" data-type="${k}" aria-pressed="false" title="${TYPE_META[k].pluriel}"><span class="dot" style="--c:${TYPE_META[k].color}">${icon(TYPE_META[k].icon)}</span>${{ commerce: "Commerce", communication: "Communication", iae: "IAE", universite: "Universités" }[k]} <span class="n"></span></button>`).join("")}
+          ${typeKeys.map((k) => `<button type="button" class="filter-chip" data-type="${k}" aria-pressed="false" title="${TYPE_META[k].pluriel}"><span class="dot" style="--c:${TYPE_META[k].color}">${icon(TYPE_META[k].icon)}</span>${{ commerce: "Commerce", communication: "Communication", iae: "IAE", universite: "Universités", specialisee: "Spécialisées", autre: "Autres" }[k] || TYPE_META[k].pluriel} <span class="n"></span></button>`).join("")}
         </div>
         <div style="position:relative;flex:1;display:flex">
           <svg class="map" viewBox="${G.viewBox.join(" ")}" role="img" aria-label="Carte de France des écoles et formations"></svg>

@@ -551,6 +551,10 @@
           <div class="nav__item"><a class="nav__link nav__link--quiz" href="questionnaire.html"${cur("questionnaire")}>Trouver ma voie</a></div>
         </nav>
         <div class="header-actions">
+          <a class="header-quiz" href="questionnaire.html"${cur("questionnaire")}>
+            <span class="header-quiz__ico" aria-hidden="true">${icon("compass")}</span>
+            <span class="header-quiz__txt"><span class="header-quiz__t">Trouver ma voie</span><span class="header-quiz__s">Le questionnaire en 10 questions</span></span>
+          </a>
           <button class="icon-btn" type="button" data-open-search aria-label="Rechercher">${icon("search")}</button>
           <button class="carnet-btn" type="button" data-open-carnet aria-label="Ouvrir mon carnet d'exploration">
             <span class="carnet-btn__ico">${icon("notebook")}</span><span class="carnet-btn__label">Mon carnet</span>
@@ -559,7 +563,14 @@
           <button class="icon-btn menu-toggle" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu">${icon("menu")}</button>
         </div>
       </div>
-    </header>`;
+    </header>${page === "questionnaire" ? "" : `
+    <div class="quiz-strip">
+      <a class="quiz-strip__btn" href="questionnaire.html">
+        <span class="quiz-strip__ico" aria-hidden="true">${icon("compass")}</span>
+        <span class="quiz-strip__txt"><strong>Trouver ma voie</strong><small>Le questionnaire en 10 questions</small></span>
+        <span class="quiz-strip__go" aria-hidden="true">${icon("arrow")}</span>
+      </a>
+    </div>`}`;
     const slot = $("#site-header");
     if (slot) slot.outerHTML = html;
 
@@ -1259,6 +1270,7 @@
     m.setAttribute("aria-describedby", "cookie-text");
     m.innerHTML = `<div class="cookie-modal__backdrop"></div>
       <div class="cookie-card">
+        <button type="button" class="cookie-card__close" data-consent="close" aria-label="Fermer et continuer sans accepter les cookies facultatifs" title="Continuer sans accepter">${icon("close")}</button>
         <div class="cookie-card__art">
           <img src="assets/img/boussole-biscuit.png" alt="Biscuit en forme de boussole ATLAS" width="320" height="320">
         </div>
@@ -1294,7 +1306,8 @@
       if (!b) return;
       const kind = b.dataset.consent;
       if (kind === "all") { consent.set({ souvenirs: true }); close(); }
-      else if (kind === "none") { consent.set({ souvenirs: false }); forget(); close(); }
+      // Fermer (croix ou Échap) vaut refus des cookies facultatifs : seuls les essentiels restent actifs
+      else if (kind === "none" || kind === "close") { consent.set({ souvenirs: false }); forget(); close(); }
       else {
         const prefs = $("#cookie-prefs", m);
         if (prefs.hidden) {
@@ -1314,6 +1327,7 @@
     });
     // Le choix est obligatoire : on garde le focus dans la fenêtre
     m.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") { e.stopPropagation(); $(".cookie-card__close", m).click(); return; }
       if (e.key !== "Tab") return;
       const f = $$("button, input:not([disabled]), a[href]", m).filter((x) => x.offsetParent !== null);
       if (!f.length) return;

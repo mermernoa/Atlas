@@ -1,9 +1,8 @@
 /* ATLAS — animations de tout le site.
    - fine barre de progression de lecture sous l'en-tête ;
    - contenus qui apparaissent au défilement (blocs, puis cartes et listes en cascade) ;
-   - titres de section qui se lèvent mot par mot ;
-   - chiffres clés qui défilent jusqu'à leur valeur ;
-   - boutons légèrement aimantés par le curseur.
+   (V4 : apparitions en fondu court, sans montée mot par mot, sans chiffres
+   qui défilent ni boutons aimantés, pour supprimer tout effet de tremblement.)
    Rien n'est masqué sans JavaScript ; tout est désactivé si le mouvement est réduit. */
 (function () {
   "use strict";
@@ -39,7 +38,6 @@
       io.unobserve(el);
       el.style.setProperty("--m-i", Math.min(i, 6));
       requestAnimationFrame(() => el.classList.add("is-in"));
-      countUp(el);
       // une fois arrivé, l'élément retrouve ses styles et transitions d'origine
       let done = false;
       const clean = () => {
@@ -49,7 +47,7 @@
         el.style.removeProperty("--m-i");
       };
       el.addEventListener("transitionend", (e) => { if (e.target === el && e.propertyName === "translate") clean(); });
-      setTimeout(clean, 1700 + Math.min(i, 6) * 70);
+      setTimeout(clean, 1000 + Math.min(i, 6) * 50);
     });
   }, { rootMargin: "0px 0px -3% 0px", threshold: 0 });
 
@@ -144,9 +142,12 @@
     }, { rootMargin: "0px 0px -8% 0px" });
     hio.observe(h);
   }
-  main.querySelectorAll("h2").forEach(splitWords);
+  // V4 : la montée mot par mot des titres est désactivée (effet de tremblement) ;
+  // les titres apparaissent en fondu avec leur bloc.
+  void splitWords;
 
-  /* ---------- Chiffres clés ---------- */
+  /* ---------- Chiffres clés (désactivé en V4 : la largeur variable faisait trembler la ligne) ---------- */
+  void countUp;
   const NUM_SEL = ".kpis strong, .big, .num, .dash-grid strong, .badges strong";
   function countUp(root) {
     const els = root.matches(NUM_SEL) ? [root] : [...root.querySelectorAll(NUM_SEL)];
@@ -169,18 +170,5 @@
     });
   }
 
-  /* ---------- Boutons aimantés (souris uniquement) ---------- */
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
-    document.addEventListener("pointermove", (e) => {
-      const b = e.target.closest && e.target.closest(".btn, .carnet-btn, .search__btn");
-      if (!b) return;
-      const r = b.getBoundingClientRect();
-      const x = ((e.clientX - r.left) / r.width - .5) * 6, y = ((e.clientY - r.top) / r.height - .5) * 5;
-      b.style.translate = `${x.toFixed(1)}px ${y.toFixed(1)}px`;
-      if (!b.dataset.mMag) {
-        b.dataset.mMag = "1";
-        b.addEventListener("pointerleave", () => { b.style.translate = ""; }, { once: false });
-      }
-    }, { passive: true });
-  }
+  /* V4 : boutons aimantés retirés (le bouton bougeait sous le curseur). */
 })();

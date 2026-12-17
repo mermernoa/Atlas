@@ -79,9 +79,9 @@
     $("#hero-lead").textContent = intro.lead;
     $("#crumb").textContent = TYPE_META[type].pluriel;
     $("#type-intro").hidden = false;
-    $("#type-facts").innerHTML = intro.facts.map(([c, seal, h, p]) => `<div class="badge-card reveal"><div class="seal" style="--c:${c}"><span>${esc(seal)}</span></div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
+    $("#type-facts").innerHTML = intro.facts.map(([c, seal, h, p]) => `<div class="badge-card reveal"><div class="seal" style="--c:${c}"><span>${seal.split(" · ").map(esc).join("<br>")}</span></div><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join("");
     // le texte du tampon reste toujours à l'intérieur du cercle
-    $$("#type-facts .seal > span").forEach((sp) => { let fs = 11.8; while (fs > 8 && (sp.scrollWidth > sp.clientWidth + 0.5 || sp.offsetHeight > 62)) { fs -= 0.4; sp.style.fontSize = fs + "px"; } });
+    $$("#type-facts .seal > span").forEach((sp) => { let fs = 14; while (fs > 10 && (sp.scrollWidth > sp.clientWidth + 0.5 || sp.offsetHeight > 70)) { fs -= 0.5; sp.style.fontSize = fs + "px"; } });
     const schools = D.ecoles.filter((e) => e.type === type).sort((a, b) => (a.rang || 99) - (b.rang || 99) || a.nom.localeCompare(b.nom, "fr"));
     const lbl = { commerce: "écoles de commerce", communication: "écoles de communication", iae: "IAE", universite: "universités", specialisee: "écoles spécialisées", autre: "établissements" }[type];
     $("#schools-title").innerHTML = `${schools.length} ${lbl} <span class="script">sur la carte</span>`;
