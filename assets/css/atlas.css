@@ -2516,3 +2516,9 @@ body[data-page="accueil"] .quiz-strip { background: #1a3329; }
 /* la croix des cookies reste visible si la fenêtre défile (petits écrans, choix détaillés) */
 .cookie-card__close { position: sticky; top: 14px; right: auto; float: right; margin: 14px 14px -60px 0; }
 @media (max-width: 520px) { .cookie-card__close { top: 10px; right: auto; margin: 10px 10px -54px 0; } }
+
+/* V4 — Bouton « Afficher plus » : peut passer sur deux lignes (débordait à 375 px) */
+.load-more .btn { white-space: normal; max-width: 100%; text-align: center; justify-content: center; }
+/* V4 — Tampons « sites officiels » : une adresse longue ne fait plus déborder la grille */
+.stamps > * { min-width: 0; }
+.stamp__in a, .stamp__in small, .stamp__url { overflow-wrap: anywhere; }
