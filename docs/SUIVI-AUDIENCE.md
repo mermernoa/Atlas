@@ -87,6 +87,8 @@ Tous les événements portent aussi `page_area` (nom de la page, ex. `formations
 
 ### 3.2 Configurer GTM (tagmanager.google.com → conteneur GTM-NM827MRK)
 
+**Raccourci : import du fichier prêt à l'emploi.** Le fichier [`docs/gtm/atlas-evenements-gtm.json`](gtm/atlas-evenements-gtm.json) contient les étapes b, c et d ci-dessous (17 variables, le déclencheur « Événements ATLAS », la balise « GA4 - Événements ATLAS »). Dans GTM : **Administration → Importer un conteneur** → choisir le fichier → espace de travail **Existant** (Default Workspace) → option **Fusionner** puis **Renommer les tags, déclencheurs et variables en conflit** → Confirmer. Il reste alors les étapes a (facultative), e et g. Le détail manuel est conservé ci-dessous.
+
 **a) Balise Google (GA4) — existe déjà** (ID `G-VZP24QY4JV`), elle envoie le `page_view` :
 - Balises → ouvrir la balise Google existante → vérifier le déclencheur **Initialization - All Pages** (ou All Pages).
 - **Paramètres de configuration** → ajouter `cookie_expires` = `34128000` (395 jours ≈ 13 mois, la durée maximale recommandée par la CNIL).
